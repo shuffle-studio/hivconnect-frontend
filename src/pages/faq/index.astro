@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/ui/Header.astro';
+import PageHero from '../../components/pages/PageHero.astro';
 import Footer from '../../components/ui/Footer.astro';
 import { fetchFAQsByCategory, extractTextFromLexical, renderLexicalToHTML } from '../../lib/api';
 
@@ -36,29 +37,7 @@ const categoryLabels: Record<string, string> = {
 
   <main id="main-content" class="flex-1">
     <!-- Hero Section -->
-    <section class="relative bg-gradient-to-br from-primary-600 to-secondary-600 py-16">
-      <div class="absolute inset-0 opacity-30">
-        <img
-          src="/HIV Treatment Website/Shutterstock Pictures/shutterstock_576882187.jpg"
-          alt=""
-          class="w-full h-full object-cover"
-          loading="eager"
-        />
-      </div>
-      <div class="absolute inset-0 bg-black bg-opacity-40"></div>
-      <div class="absolute inset-0 bg-gradient-to-b from-black/20 via-black/30 to-black/40"></div>
-
-      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-4xl mx-auto">
-          <h1 class="text-4xl lg:text-5xl font-bold text-white mb-6 drop-shadow-lg">
-            Frequently Asked Questions
-          </h1>
-          <p class="text-xl lg:text-2xl text-white mb-8 drop-shadow-md">
-            Get answers to common questions about HIV/AIDS services, testing, treatment, and support resources.
-          </p>
-        </div>
-      </div>
-    </section>
+    <PageHero title="Questions people ask" lead="Answers about testing, treatment, services and support." />
 
     <!-- FAQ Content -->
     <section class="py-16 bg-stone-50">

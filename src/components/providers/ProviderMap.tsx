@@ -53,7 +53,7 @@ const ProviderMap: React.FC<Props> = ({ providers, filteredProviders }) => {
           // Determine service type and marker color
           const getMarkerColor = (provider: Provider) => {
             if (provider.services.medical_care.hiv_treatment) return '#0D9488'; // Teal for treatment
-            if (provider.services.prevention.hiv_testing) return '#EA580C'; // Coral/orange for testing
+            if (provider.services.prevention.hiv_testing) return '#4A7AC0'; // Blue for testing
             if (provider.services.support_services.case_management) return '#16a34a'; // Green for support
             return '#6b7280'; // Gray for general services
           };
@@ -88,7 +88,7 @@ const ProviderMap: React.FC<Props> = ({ providers, filteredProviders }) => {
               <span className="text-gray-700">HIV Treatment</span>
             </div>
             <div className="flex items-center space-x-2">
-              <div className="w-3 h-3 rounded-full bg-orange-600"></div>
+              <div className="w-3 h-3 rounded-full bg-secondary-500"></div>
               <span className="text-gray-700">HIV Testing</span>
             </div>
             <div className="flex items-center space-x-2">

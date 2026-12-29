@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/ui/Header.astro';
+import PageHero from '../../components/pages/PageHero.astro';
 import Footer from '../../components/ui/Footer.astro';
 import EventsCalendar from '../../components/events/EventsCalendar';
 import { fetchUpcomingEvents, fetchPastEvents } from '../../lib/api';
@@ -34,17 +35,11 @@ const today = new Date().toISOString();
 <BaseLayout title={title} description={description}>
   <Header />
   <main id="main-content">
+    <PageHero title="Events" lead="Meetings, health fairs, support groups and community events." />
     <div class="min-h-screen bg-stone-50 py-12">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <!-- Header -->
-        <div class="mb-10 text-center">
-          <h1 class="text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl mb-4">
-            Events & Calendar
-          </h1>
-          <p class="text-xl text-gray-600 max-w-3xl mx-auto">
-            Join us for upcoming meetings, health fairs, support groups, and community events
-          </p>
-        </div>
+        
 
         {error && (
           <div class="mb-8 rounded-lg bg-primary-50 p-4 text-primary-800">

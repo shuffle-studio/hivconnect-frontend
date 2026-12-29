@@ -1,0 +1,23 @@
+---
+/** The calm header every page shares. Buttons and links go in the slot. */
+interface Props { title: string; lead?: string }
+const { title, lead } = Astro.props;
+---
+<section class="page-hero">
+  <div class="page-hero-in">
+    <h1>{title}</h1>
+    {lead && <p>{lead}</p>}
+    {Astro.slots.has('default') && <div class="page-hero-links"><slot /></div>}
+  </div>
+</section>
+
+<style is:global>
+  .page-hero { background: #E6EFFA; color: #14213D; padding: 2.5rem 0 2.75rem; }
+  .page-hero-in { max-width: 80rem; margin: 0 auto; padding: 0 1rem; }
+  .page-hero h1 { color: #14213D; font-size: clamp(2.25rem, 6vw, 3.5rem); font-weight: 700; line-height: 1.08; letter-spacing: -.015em; text-wrap: balance; }
+  .page-hero p { font-size: 1.25rem; line-height: 1.5; max-width: 42rem; margin-top: .875rem; }
+  .page-hero-links { display: flex; flex-wrap: wrap; align-items: center; gap: .875rem 1.75rem; margin-top: 1.5rem; font-size: 1.125rem; }
+  .page-hero-links a:not(.btn-primary) { color: #0F766E; text-decoration: underline; text-underline-offset: .2em; }
+  @media (min-width: 40rem) { .page-hero-in { padding: 0 1.5rem; } }
+  @media (min-width: 64rem) { .page-hero { padding: 3.5rem 0 3.75rem; } .page-hero-in { padding: 0 2rem; } }
+</style>

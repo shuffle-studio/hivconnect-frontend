@@ -17,18 +17,19 @@ export default {
           800: '#115E59',  // Hover states — 8.06:1 (AAA)
           900: '#134E4A',
         },
-        // Warm Coral/Orange — human warmth, inviting, approachable
+        // Blue from the Council's mark. It was orange, which read as red and green
+        // next to the teal. Red is kept for crisis and emergency links.
         secondary: {
-          50:  '#FFF7ED',
-          100: '#FFEDD5',
-          200: '#FED7AA',
-          300: '#FDBA74',
-          400: '#FB923C',
-          500: '#F97316',
-          600: '#C2410C',  // 4.5:1 or better on white (WCAG AA text)
-          700: '#C2410C',  // Buttons & text — 5.18:1 (AA) ← SECONDARY ACTION
-          800: '#9A3412',
-          900: '#7C2D12',
+          50:  '#F0F5FC',
+          100: '#DCE7F6',
+          200: '#BBD0EC',
+          300: '#92B2DE',
+          400: '#6A94CF',
+          500: '#4A7AC0',
+          600: '#2F5C9E',  // 6.6:1 on white
+          700: '#284F88',
+          800: '#1F3E6B',
+          900: '#182F51',
         },
         // Warm Gold — highlights, featured items
         accent: {

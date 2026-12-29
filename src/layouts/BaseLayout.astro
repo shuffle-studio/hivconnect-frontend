@@ -11,7 +11,7 @@ export interface Props {
   calm?: boolean;
 }
 
-const { title, description, type = 'website', image, calm = false } = Astro.props;
+const { title, description, type = 'website', image, calm = true } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 // Link previews need a full address. Pages without their own image share the
 // branded one (public/share-image.png, 1200x630).

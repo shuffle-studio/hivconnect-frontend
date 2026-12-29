@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/ui/Header.astro';
+import PageHero from '../components/pages/PageHero.astro';
 import Footer from '../components/ui/Footer.astro';
 import { fetchPages, fetchPageBySlug, renderLexicalToHTML, type Page } from '../lib/api';
 
@@ -37,33 +38,7 @@ const ogImage = page.meta?.image?.url || page.featuredImage?.url;
 
   <main id="main-content" class="flex-1">
     <!-- Hero Section (if featured image exists) -->
-    {page.featuredImage && (
-      <section class="relative bg-gradient-to-br from-primary-600 to-secondary-600 py-16">
-        <div class="absolute inset-0 opacity-30">
-          <img
-            src={page.featuredImage.url}
-            alt={page.featuredImage.alt || ''}
-            class="w-full h-full object-cover"
-            loading="eager"
-          />
-        </div>
-        <div class="absolute inset-0 bg-black bg-opacity-40"></div>
-        <div class="absolute inset-0 bg-gradient-to-b from-black/20 via-black/30 to-black/40"></div>
-
-        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="text-center max-w-4xl mx-auto">
-            <h1 class="text-4xl lg:text-5xl font-bold text-white mb-6 drop-shadow-lg">
-              {page.title}
-            </h1>
-            {page.excerpt && (
-              <p class="text-xl lg:text-2xl text-white mb-8 drop-shadow-md">
-                {page.excerpt}
-              </p>
-            )}
-          </div>
-        </div>
-      </section>
-    )}
+    {page.featuredImage && <PageHero title={page.title} lead={page.excerpt} />}
 
     <!-- Content Section -->
     <section class="py-16 bg-stone-50">

@@ -265,3 +265,5 @@
     width: 280px !important;
   }
 }
+/* Long email addresses wrap on small phones. */
+a[href^="mailto:"] { overflow-wrap: anywhere; }

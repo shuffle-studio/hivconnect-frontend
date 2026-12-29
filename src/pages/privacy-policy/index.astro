@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/ui/Header.astro';
+import PageHero from '../../components/pages/PageHero.astro';
 import Footer from '../../components/ui/Footer.astro';
 
 const title = "Privacy Policy - HIV Connect Central NJ";
@@ -12,16 +13,7 @@ const description = "Learn how HIV Connect Central NJ protects your privacy and 
   
   <main id="main-content" class="flex-1">
     <!-- Hero Section -->
-    <section class="bg-gradient-to-br from-primary-50 to-secondary-50 py-12">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-4xl mx-auto text-center">
-          <h1 class="text-4xl lg:text-5xl font-bold text-gray-900 mb-6">Privacy Policy</h1>
-          <p class="text-xl text-gray-700">
-            Your privacy and confidentiality are our highest priorities. Learn how we protect your personal health information.
-          </p>
-        </div>
-      </div>
-    </section>
+    <PageHero title="Privacy Policy" lead="Your privacy and confidentiality are our highest priorities. Learn how we protect your personal health information." />
 
     <!-- Content Section -->
     <section class="py-16">
