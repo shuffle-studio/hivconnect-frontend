@@ -9,9 +9,11 @@ export interface Props {
   image?: string;
   /** Quieter crisis bar, same numbers, for pages read in a hard moment. */
   calm?: boolean;
+  /** For pages only staff open. */
+  noindex?: boolean;
 }
 
-const { title, description, type = 'website', image, calm = true } = Astro.props;
+const { title, description, type = 'website', image, calm = true, noindex = false } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 // Link previews need a full address. Pages without their own image share the
 // branded one (public/share-image.png, 1200x630).
@@ -33,6 +35,7 @@ const currentLanguage = getCurrentLanguage(Astro.currentLocale);
   <title>{title} | HIV Connect Central NJ</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonicalURL} />
+  {noindex && <meta name="robots" content="noindex" />}
   
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content={type} />
@@ -120,7 +123,10 @@ const currentLanguage = getCurrentLanguage(Astro.currentLocale);
   </div>
   
   <slot />
-  
 
+  <script>
+    // Only inside the admin's preview pane.
+    if (window.parent !== window) import('../lib/live-preview');
+  </script>
 </body>
 </html>

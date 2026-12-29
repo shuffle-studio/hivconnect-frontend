@@ -267,3 +267,6 @@
 }
 /* Long email addresses wrap on small phones. */
 a[href^="mailto:"] { overflow-wrap: anywhere; }
+
+/* Layout classes like .flex would otherwise show these. */
+[data-live-show][hidden], [data-preview-note][hidden] { display: none !important; }
