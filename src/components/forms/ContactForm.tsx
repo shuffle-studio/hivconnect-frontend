@@ -159,7 +159,7 @@ export default function ContactForm() {
             onChange={(e) => update({ firstName: e.target.value })}
             className="form-input"
           />
-          {errors.firstName && <p className="text-red-500 text-sm mt-1">{errors.firstName}</p>}
+          {errors.firstName && <p className="text-red-700 text-sm mt-1">{errors.firstName}</p>}
         </div>
         <div>
           <label htmlFor="last-name" className="form-label">Last Name *</label>
@@ -171,7 +171,7 @@ export default function ContactForm() {
             onChange={(e) => update({ lastName: e.target.value })}
             className="form-input"
           />
-          {errors.lastName && <p className="text-red-500 text-sm mt-1">{errors.lastName}</p>}
+          {errors.lastName && <p className="text-red-700 text-sm mt-1">{errors.lastName}</p>}
         </div>
       </div>
 
@@ -185,7 +185,7 @@ export default function ContactForm() {
           onChange={(e) => update({ email: e.target.value })}
           className="form-input"
         />
-        {errors.email && <p className="text-red-500 text-sm mt-1">{errors.email}</p>}
+        {errors.email && <p className="text-red-700 text-sm mt-1">{errors.email}</p>}
       </div>
 
       <div>
@@ -234,7 +234,7 @@ export default function ContactForm() {
           <option value="planning-council">Planning Council information</option>
           <option value="other">Other</option>
         </select>
-        {errors.inquiryType && <p className="text-red-500 text-sm mt-1">{errors.inquiryType}</p>}
+        {errors.inquiryType && <p className="text-red-700 text-sm mt-1">{errors.inquiryType}</p>}
       </div>
 
       <div>
@@ -248,7 +248,7 @@ export default function ContactForm() {
           className="form-input"
           placeholder="Please tell us how we can help you..."
         ></textarea>
-        {errors.message && <p className="text-red-500 text-sm mt-1">{errors.message}</p>}
+        {errors.message && <p className="text-red-700 text-sm mt-1">{errors.message}</p>}
       </div>
 
       <div className="bg-stone-50 rounded-lg p-4">
@@ -264,17 +264,17 @@ export default function ContactForm() {
           />
           <span className="text-sm text-gray-700">I understand that my information will be kept confidential and used only to respond to my inquiry. *</span>
         </label>
-        {errors.consentGiven && <p className="text-red-500 text-sm mt-1">{errors.consentGiven}</p>}
+        {errors.consentGiven && <p className="text-red-700 text-sm mt-1">{errors.consentGiven}</p>}
       </div>
 
       {siteKey && (
         <div>
           <div ref={turnstileContainerRef}></div>
-          {errors.turnstile && <p className="text-red-500 text-sm mt-1">{errors.turnstile}</p>}
+          {errors.turnstile && <p className="text-red-700 text-sm mt-1">{errors.turnstile}</p>}
         </div>
       )}
 
-      {errors.form && <p className="text-red-500 text-sm">{errors.form}</p>}
+      {errors.form && <p className="text-red-700 text-sm">{errors.form}</p>}
 
       <div>
         <button type="submit" disabled={submitting} className="btn-primary w-full disabled:opacity-60">

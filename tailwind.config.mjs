@@ -12,7 +12,7 @@ export default {
           300: '#5EEAD4',
           400: '#2DD4BF',
           500: '#14B8A6',
-          600: '#0D9488',  // Decorative — 3.75:1 (AA large text, UI components)
+          600: '#0B7A70',  // 4.5:1 or better on white (WCAG AA text)
           700: '#0F766E',  // Buttons & text — 5.47:1 (AA all text) ← PRIMARY ACTION
           800: '#115E59',  // Hover states — 8.06:1 (AAA)
           900: '#134E4A',
@@ -25,7 +25,7 @@ export default {
           300: '#FDBA74',
           400: '#FB923C',
           500: '#F97316',
-          600: '#EA580C',  // Decorative — 3.56:1
+          600: '#C2410C',  // 4.5:1 or better on white (WCAG AA text)
           700: '#C2410C',  // Buttons & text — 5.18:1 (AA) ← SECONDARY ACTION
           800: '#9A3412',
           900: '#7C2D12',
@@ -49,7 +49,7 @@ export default {
           100: '#DCFCE7',
           200: '#BBF7D0',
           500: '#22C55E',
-          600: '#16A34A',
+          600: '#15803D',  // 4.5:1 or better on white (WCAG AA text)
           700: '#15803D',
           800: '#166534',
         },
@@ -57,7 +57,7 @@ export default {
         warning: {
           50: '#FFFBEB',
           500: '#F59E0B',
-          600: '#D97706',
+          600: '#B45309',  // 4.5:1 or better on white (WCAG AA text)
           700: '#B45309',
         },
         // Error — RED STAYS RED for actual crisis/emergency elements only

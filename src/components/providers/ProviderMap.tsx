@@ -38,15 +38,15 @@ const ProviderMap: React.FC<Props> = ({ providers, filteredProviders }) => {
               html: `
                 <div style="
                   background-color: ${color};
-                  width: 20px;
-                  height: 20px;
+                  width: 26px;
+                  height: 26px;
                   border-radius: 50%;
                   border: 3px solid white;
                   box-shadow: 0 2px 4px rgba(0,0,0,0.3);
                 "></div>
               `,
-              iconSize: [20, 20],
-              iconAnchor: [10, 10],
+              iconSize: [26, 26],
+              iconAnchor: [13, 13],
             });
           };
 
@@ -155,6 +155,9 @@ const ProviderMap: React.FC<Props> = ({ providers, filteredProviders }) => {
                 key={`${provider.id}-${locationIndex}`}
                 position={[location.coordinates.lat, location.coordinates.lng]}
                 icon={createCustomIcon(getMarkerColor(provider))}
+                title={provider.name}
+                alt={provider.name}
+                eventHandlers={{ add: (e: any) => e.target.getElement()?.setAttribute('aria-label', provider.name) }}
               >
                 <Popup>
                   <div className="p-2 min-w-[200px]">

@@ -407,7 +407,7 @@ export default function PlanningCouncilForm() {
           <div className="mt-6">
             <div ref={turnstileContainerRef}></div>
             {errors.turnstile && (
-              <p className="text-red-500 text-sm mt-1">{errors.turnstile}</p>
+              <p className="text-red-700 text-sm mt-1">{errors.turnstile}</p>
             )}
           </div>
         )}
