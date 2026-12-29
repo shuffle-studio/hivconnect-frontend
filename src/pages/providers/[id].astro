@@ -321,19 +321,21 @@ const description = provider.description || `Comprehensive HIV care and support 
                 <div>
                   <p class="font-medium text-gray-900">Address</p>
                   <address class="not-italic text-gray-700">
-                    {location.address}<br/>
-                    {location.city}, {location.county.charAt(0).toUpperCase() + location.county.slice(1)} County, NJ {location.zip_code}
+                    {location.address}{location.city.trim() !== 'Various' && <br/>}
+                    {location.city.trim() !== 'Various' && `${location.city.trim()}, ${location.county.charAt(0).toUpperCase() + location.county.slice(1)} County, NJ ${location.zip_code}`}
                   </address>
-                  <div class="mt-2">
-                    <a 
-                      href={`https://maps.google.com/maps?daddr=${location.coordinates.lat},${location.coordinates.lng}`}
-                      target="_blank" 
-                      rel="noopener noreferrer"
-                      class="text-primary-600 hover:text-primary-700 font-medium text-sm"
-                    >
-                      Get Directions →
-                    </a>
-                  </div>
+                  {location.city.trim() !== 'Various' && (
+                    <div class="mt-2">
+                      <a
+                        href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${location.address}, ${location.city.trim()}, NJ ${location.zip_code}`)}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-primary-600 hover:text-primary-700 font-medium text-sm"
+                      >
+                        Get Directions →
+                      </a>
+                    </div>
+                  )}
                 </div>
               </div>
             </div>
