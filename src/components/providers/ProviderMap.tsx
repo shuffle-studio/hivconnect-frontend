@@ -84,15 +84,15 @@ const ProviderMap: React.FC<Props> = ({ providers, filteredProviders }) => {
           <h3 className="text-lg font-semibold text-gray-900 mb-2">Provider Locations</h3>
           <div className="flex flex-wrap gap-4 text-sm">
             <div className="flex items-center space-x-2">
-              <div className="w-3 h-3 rounded-full bg-teal-600"></div>
+              <div className="w-3 h-3 rounded-full" style={{ backgroundColor: '#0D9488' }}></div>
               <span className="text-gray-700">HIV Treatment</span>
             </div>
             <div className="flex items-center space-x-2">
-              <div className="w-3 h-3 rounded-full bg-secondary-500"></div>
+              <div className="w-3 h-3 rounded-full" style={{ backgroundColor: '#4A7AC0' }}></div>
               <span className="text-gray-700">HIV Testing</span>
             </div>
             <div className="flex items-center space-x-2">
-              <div className="w-3 h-3 rounded-full bg-green-600"></div>
+              <div className="w-3 h-3 rounded-full" style={{ backgroundColor: '#16a34a' }}></div>
               <span className="text-gray-700">Support Services</span>
             </div>
           </div>
