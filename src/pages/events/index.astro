@@ -36,8 +36,8 @@ const today = new Date().toISOString();
 <BaseLayout title={title} description={description}>
   <Header />
   <main id="main-content">
-    <PageHero title="Events" lead="Meetings, health fairs, support groups and community events." photo={photos.woodbridge} tint="#FDEFDC" />
-    <div class="min-h-screen bg-stone-50 py-12">
+    <PageHero title="Events" lead="Meetings, health fairs, support groups and community events." photo={photos.woodbridge} />
+    <div class="min-h-screen bg-primary-50 py-8">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <!-- Header -->
         
@@ -50,7 +50,7 @@ const today = new Date().toISOString();
         )}
 
         {!error && allEvents.length === 0 && (
-          <div class="text-center py-12">
+          <div class="text-center py-8">
             <p class="text-gray-600 text-lg">No events currently scheduled. Check back soon!</p>
           </div>
         )}
@@ -64,7 +64,7 @@ const today = new Date().toISOString();
           even if the calendar fails to hydrate. Copy is lifted from the site's
           own FAQ answer on joining, so the two pages say the same thing.
         -->
-        <section class="mt-14 rounded-lg bg-primary-700 px-6 py-10 sm:px-10 sm:py-12">
+        <section class="mt-14 rounded-lg bg-primary-700 px-6 py-10 sm:px-10 sm:py-8">
           <div class="mx-auto max-w-3xl text-center">
             <h2 class="text-2xl font-bold text-white sm:text-3xl">
               Want a say in how HIV services are delivered here?

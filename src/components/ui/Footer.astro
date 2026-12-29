@@ -1,111 +1,51 @@
 ---
-// Footer component with essential links and compliance information
+// The phone numbers, the way around, and the legal lines.
+import Icon from './Icon.astro';
+const groups: [string, [string, string][]][] = [
+  ['Testing and prevention', [['HIV testing', '/get-tested/'], ['Test at home', '/get-tested/at-home/'], ['PrEP', '/treatment-care/prep/'], ['PEP, after exposure', '/treatment-care/pep/']]],
+  ['Treatment', [['Just tested positive', '/just-diagnosed/'], ['HIV treatment', '/treatment-care/hiv-treatment/'], ['Find a clinic', '/find-services/'], ['Help paying for care', '/treatment-care/paying-for-care/']]],
+  ['Support', [['A case manager', '/support-resources/case-management/'], ['Housing and bills', '/support-resources/housing/'], ['Mental health', '/support-resources/mental-health/'], ['All support', '/support-resources/']]],
+  ['About', [['About us', '/about/'], ['Join the Council', '/planning-council-application/'], ['Questions', '/faq/'], ['Contact', '/contact/']]],
+];
+const legal: [string, string][] = [['Privacy', '/privacy-policy/'], ['Terms', '/terms-of-service/'], ['Accessibility', '/accessibility/']];
 ---
-
-<footer id="footer" class="bg-gray-900 text-white mt-auto" role="contentinfo" aria-label="Site footer with contact information and links">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-    <div class="grid grid-cols-1 md:grid-cols-5 gap-8">
-      <!-- Organization Info -->
-      <div class="col-span-1 md:col-span-2">
-        <div class="flex items-center space-x-3 mb-4">
-          <img
-            src="/HIV Treatment Website/MSHTGA Logo v2.png"
-            alt="MSHTGA - Middlesex Somerset Hunterdon HIV Health Service Planning Council"
-            class="w-12 h-12 object-contain"
-            loading="lazy"
-          />
-          <div>
-            <h2 class="text-xl font-bold text-white">HIV Connect</h2>
-            <p class="text-gray-300 text-sm">Central New Jersey</p>
-          </div>
-        </div>
-        <p class="text-gray-300 mb-4 max-w-md">
-          Connecting people to comprehensive HIV care, support, and resources across Middlesex, Somerset, and Hunterdon counties. 
-          All services are confidential and many are free regardless of insurance status.
-        </p>
-        <div class="flex flex-wrap gap-3">
-          <a href="tel:988" class="bg-error-600 hover:bg-error-700 px-4 py-2 rounded font-medium transition-colors text-sm">
-            Crisis: 988
-          </a>
-          <a href="tel:18006242377" class="bg-primary-600 hover:bg-primary-700 px-4 py-2 rounded font-medium transition-colors text-sm">
-            HIV Info: 1-800-624-2377
-          </a>
-        </div>
-      </div>
-      
-      <!-- Testing & Prevention -->
-      <div>
-        <h3 class="text-lg font-semibold mb-4 text-white">Testing & Prevention</h3>
-        <ul class="space-y-2">
-          <li><a href="/get-tested" class="text-gray-300 hover:text-white transition-colors">HIV Testing</a></li>
-          <li><a href="/treatment-care/prep/" class="text-gray-300 hover:text-white transition-colors">PrEP Services</a></li>
-          <li><a href="/treatment-care/pep/" class="text-gray-300 hover:text-white transition-colors">PEP: After Exposure</a></li>
-          <li><a href="/get-tested/at-home/" class="text-gray-300 hover:text-white transition-colors">At-Home Testing</a></li>
-        </ul>
-      </div>
-      
-      <!-- Treatment & Care -->
-      <div>
-        <h3 class="text-lg font-semibold mb-4 text-white">Treatment & Care</h3>
-        <ul class="space-y-2">
-          <li><a href="/treatment-care/hiv-treatment/" class="text-gray-300 hover:text-white transition-colors">HIV Treatment</a></li>
-          <li><a href="/find-services" class="text-gray-300 hover:text-white transition-colors">Find Providers</a></li>
-          <li><a href="/treatment-care/paying-for-care/" class="text-gray-300 hover:text-white transition-colors">Help Paying for Care</a></li>
-          <li><a href="/just-diagnosed/" class="text-gray-300 hover:text-white transition-colors">Just Diagnosed</a></li>
-        </ul>
-      </div>
-      
-      <!-- Support & Resources -->
-      <div>
-        <h3 class="text-lg font-semibold mb-4 text-white">Support & Resources</h3>
-        <ul class="space-y-2">
-          <li class="text-xs uppercase tracking-wider text-gray-400 font-semibold pt-2 pb-1">Support Services</li>
-          <li><a href="/support-resources/case-management/" class="text-gray-300 hover:text-white transition-colors">Case Management</a></li>
-          <li><a href="/support-resources/housing/" class="text-gray-300 hover:text-white transition-colors">Housing and Bills</a></li>
-          <li><a href="/support-resources/mental-health/" class="text-gray-300 hover:text-white transition-colors">Mental Health</a></li>
-          <li><a href="/support-resources/food/" class="text-gray-300 hover:text-white transition-colors">Food</a></li>
-          <li class="text-xs uppercase tracking-wider text-gray-400 font-semibold pt-3 pb-1">Info & Resources</li>
-          <li><a href="/resources" class="text-gray-300 hover:text-white transition-colors">External Resources</a></li>
-          <li><a href="/faq" class="text-gray-300 hover:text-white transition-colors">FAQs</a></li>
-          <li class="text-xs uppercase tracking-wider text-gray-400 font-semibold pt-3 pb-1">Get Involved</li>
-          <li><a href="/planning-council-application" class="text-primary-300 hover:text-primary-200 transition-colors font-medium">Join Planning Council</a></li>
-          <li><a href="/about" class="text-gray-300 hover:text-white transition-colors">About Us</a></li>
-          <li><a href="/contact" class="text-gray-300 hover:text-white transition-colors">Contact</a></li>
-        </ul>
-      </div>
+<footer id="footer" role="contentinfo" aria-label="Site footer">
+  <div class="in">
+    <div class="who">
+      <p class="name"><img src="/HIV Treatment Website/MSHTGA Logo v2.png" alt="" width="40" height="40" loading="lazy" />HIV Connect</p>
+      <p>HIV testing, care and support in Middlesex, Somerset and Hunterdon counties.</p>
+      <p class="nums">
+        <a href="tel:18006242377"><Icon name="phone" />1-800-624-2377, HIV hotline</a>
+        <a href="tel:988"><Icon name="message" />988, call or text in a crisis</a>
+      </p>
     </div>
-    
-    <!-- Bottom Section -->
-    <div class="border-t border-gray-800 mt-8 pt-8">
-      <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-        <!-- Legal Links -->
-        <div class="flex flex-wrap justify-center md:justify-start gap-x-6 gap-y-1 text-sm">
-          <a href="/privacy-policy" class="inline-block py-1 text-gray-300 hover:text-white transition-colors">Privacy Policy</a>
-          <a href="/terms-of-service" class="inline-block py-1 text-gray-300 hover:text-white transition-colors">Terms of Service</a>
-          <a href="/accessibility" class="inline-block py-1 text-gray-300 hover:text-white transition-colors">Accessibility</a>
-          <a href="/contact" class="inline-block py-1 text-gray-300 hover:text-white transition-colors">Contact Us</a>
-        </div>
-      </div>
-      
-      <!-- Copyright -->
-      <div class="text-center mt-6 text-sm text-gray-400 space-y-3">
-        <div class="border-t border-gray-800 pt-6">
-          <p>&copy; {new Date().getFullYear()} HIV Connect Central NJ. Funded by the Ryan White HIV/AIDS Program.</p>
-          <p class="mt-1">This website is supported by the Health Resources and Services Administration (HRSA).</p>
-        </div>
-        <div class="flex items-center justify-center gap-2 pt-2 border-t border-gray-800/50">
-          <span class="text-gray-300">Made with</span>
-          <span class="text-primary-400 text-base">♪</span>
-          <span class="text-gray-300">by</span>
-          <a href="https://shufflestudio.io" target="_blank" rel="noopener noreferrer" 
-             class="inline-flex items-center gap-1 text-primary-400 hover:text-primary-300 transition-colors font-medium">
-            Shuffle Studio
-            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-            </svg>
-          </a>
-        </div>
-      </div>
+    <nav aria-label="Footer">
+      {groups.map(([name, links]) => (
+        <div><h2>{name}</h2><ul>{links.map(([label, href]) => <li><a href={href}>{label}</a></li>)}</ul></div>
+      ))}
+    </nav>
+    <div class="fine">
+      <p>&copy; {new Date().getFullYear()} HIV Connect Central NJ. Funded by the Ryan White HIV/AIDS Program and supported by the Health Resources and Services Administration (HRSA).</p>
+      <p class="legal">{legal.map(([label, href]) => <a href={href}>{label}</a>)}<span>Made by <a href="https://shufflestudio.io" rel="noopener">Shuffle Studio</a></span></p>
     </div>
   </div>
 </footer>
+<style>
+  footer { background: #2E1440; color: #fff; margin-top: auto; line-height: 1.5; }
+  .in { max-width: 70rem; margin: 0 auto; padding: 2.25rem 1.25rem 1.5rem; display: grid; gap: 1.75rem; }
+  .name { display: flex; align-items: center; gap: .625rem; font-size: 1.25rem; font-weight: 700; margin-bottom: .5rem; }
+  .name img { width: 2.5rem; height: 2.5rem; object-fit: contain; background: #fff; border-radius: 50%; padding: .2rem; }
+  .who { max-width: 22rem; }
+  .nums { margin-top: .75rem; }
+  .nums a { display: flex; align-items: center; gap: .5rem; padding: .25rem 0; font-weight: 600; }
+  nav { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem 1.5rem; }
+  h2 { color: #fff; font-size: 1rem; font-weight: 700; margin-bottom: .25rem; }
+  li a { display: inline-block; padding: .2rem 0; color: #E9DDF0; }
+  a:hover { text-decoration: underline; text-underline-offset: .2em; }
+  .fine { border-top: 1px solid #5B3A70; padding-top: 1rem; font-size: .9375rem; color: #E9DDF0; display: grid; gap: .5rem; }
+  .legal { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
+  .legal > a, .legal span a { display: inline-block; padding: .2rem 0; }
+  .legal span a { text-decoration: underline; text-underline-offset: .2em; }
+  @media (min-width: 48rem) { nav { grid-template-columns: repeat(4, 1fr); } }
+  @media (min-width: 64rem) { .in { grid-template-columns: 17rem 1fr; column-gap: 4rem; } .fine { grid-column: 1 / -1; } }
+</style>

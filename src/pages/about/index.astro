@@ -14,10 +14,10 @@ const counties = [
   { name: 'Hunterdon', photo: photos.clinton },
 ];
 const links = [
-  { t: 'The Planning Council', n: 'What it decides, and how to join', href: '/about/planning-council/', color: '#F2962E', tint: '#FDEFDC' },
-  { t: 'The Ryan White Program', n: 'Where the money comes from', href: '/about/ryan-white/', color: '#4A7AC0', tint: '#E6EFFA' },
-  { t: 'One woman\u2019s story', n: 'In her own words, and on video', href: '/about/community-story/', color: '#8A5FA6', tint: '#F1E9F6' },
-  { t: 'Events', n: 'Meetings, groups and health fairs', href: '/events/', color: '#D05545', tint: '#FCE8E4' },
+  { t: 'The Planning Council', n: 'What it decides, and how to join', href: '/about/planning-council/', color: '#F2962E' },
+  { t: 'The Ryan White Program', n: 'Where the money comes from', href: '/about/ryan-white/', color: '#4A7AC0' },
+  { t: 'One woman\u2019s story', n: 'In her own words, and on video', href: '/about/community-story/', color: '#8A5FA6' },
+  { t: 'Events', n: 'Meetings, groups and health fairs', href: '/events/', color: '#D05545' },
 ];
 const title = 'About us';
 const description = 'Who runs HIV Connect: the HIV Health Services Planning Council for Middlesex, Somerset and Hunterdon counties.';
@@ -26,7 +26,7 @@ const description = 'Who runs HIV Connect: the HIV Health Services Planning Coun
   <Header />
   <main id="main-content" class="pg">
     <p class="draft">Preview for the Planning Council. The wording and photos still need the Council's review.</p>
-    <PageHero title="We're your neighbors" lead="HIV Connect is run by the HIV Health Services Planning Council for three New Jersey counties. We want everyone here to be able to get care, whatever they earn." photo={photos.waterfront} slotName="about" tint="#F8F3D6" />
+    <PageHero title="We're your neighbors" lead="HIV Connect is run by the HIV Health Services Planning Council for three New Jersey counties. We want everyone here to be able to get care, whatever they earn." photo={photos.waterfront} slotName="about" />
     <div class="wrap">
       <section class="part" aria-labelledby="where-h">
         <h2 id="where-h">Where we help</h2>
@@ -37,7 +37,7 @@ const description = 'Who runs HIV Connect: the HIV Health Services Planning Coun
       <section class="part" aria-labelledby="more-h">
         <h2 id="more-h">Get to know us</h2>
         <ul class="tiles">
-          {links.map((l) => <li><a href={l.href} style={`background:${l.tint}`}><Person color={l.color} class="tile-person" /><span><strong>{l.t}</strong><span>{l.n}</span></span></a></li>)}
+          {links.map((l) => <li><a href={l.href}><Person color={l.color} class="tile-person" /><span><strong>{l.t}</strong><span>{l.n}</span></span></a></li>)}
         </ul>
       </section>
     </div>
@@ -50,7 +50,7 @@ const description = 'Who runs HIV Connect: the HIV Health Services Planning Coun
   .counties h3 { margin-bottom: .5rem; }
   .tiles { display: grid; gap: .875rem; margin-top: 1rem; }
   .pg .tiles a { display: grid; grid-template-columns: 4rem 1fr; gap: 1rem; align-items: center; padding: 1.125rem 1.25rem; border-radius: .75rem; color: var(--ink); text-decoration: none; }
-  .tiles strong { display: block; font-family: 'Source Serif 4', Georgia, serif; font-size: 1.375rem; line-height: 1.25; }
+  .tiles strong { display: block; font-size: 1.375rem; line-height: 1.25; }
   .tiles a:hover strong, .tiles a:focus-visible strong { text-decoration: underline; text-underline-offset: .2em; }
   .tiles :global(.tile-person) { width: 4rem; height: auto; }
   @media (min-width: 48rem) { .counties { grid-template-columns: repeat(3, 1fr); } .tiles { grid-template-columns: 1fr 1fr; } }

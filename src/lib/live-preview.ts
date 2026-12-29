@@ -1,6 +1,9 @@
 // The admin's preview pane shows this site in a frame and sends the form as
 // someone types. This paints those values onto the page. It loads only inside
 // a frame, and listens only to the admin.
+import { prettyHours } from './hours';
+import { prettyPhone } from './phone';
+
 const ADMIN = new URL(import.meta.env.PUBLIC_PAYLOAD_URL || 'https://login.hivconnectcentralnj.com').origin;
 const TYPE = 'payload-live-preview';
 
@@ -8,11 +11,12 @@ const get = (data: any, path: string) => path.split('.').reduce((v, key) => v?.[
 const all = <T extends HTMLElement>(selector: string) => [...document.querySelectorAll<T>(selector)];
 
 function paintText(data: any) {
-  for (const el of all('[data-live]')) el.textContent = String(get(data, el.dataset.live!) ?? '').trim();
+  for (const el of all('[data-live]')) {
+    const value = String(get(data, el.dataset.live!) ?? '').trim();
+    el.textContent = /phone/.test(el.dataset.live!) ? prettyPhone(value) : value;
+  }
   for (const el of all('[data-live-hours]')) {
-    const day = el.dataset.liveHours!;
-    const hours = String(get(data, `hours.${day}`) ?? '').trim() || 'Closed';
-    el.textContent = `${day[0].toUpperCase()}${day.slice(1)}: ${hours}`;
+    el.textContent = prettyHours(get(data, `hours.${el.dataset.liveHours}`));
   }
   for (const el of all('[data-live-show]')) el.hidden = !get(data, el.dataset.liveShow!);
   for (const el of all<HTMLAnchorElement>('[data-live-href]')) {

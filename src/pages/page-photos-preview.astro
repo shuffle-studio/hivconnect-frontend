@@ -53,7 +53,7 @@ const cards = await Promise.all(pages.map(async ([slot, name, photo]) => ({
   h1 { font-size: 2rem; font-weight: 700; }
   ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr)); gap: 2rem 1.5rem; margin-top: 1.5rem; }
   h2 { font-size: 1.125rem; font-weight: 600; margin-bottom: .5rem; }
-  img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: .75rem; background: #E6EFFA; }
+  img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: .75rem; background: var(--paper); }
   img.home[src^='/favicon'] { object-fit: contain; }
   [data-which] { font-size: .875rem; font-weight: 600; margin-top: .5rem; }
   .cap { font-size: .875rem; }

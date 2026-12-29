@@ -24,6 +24,12 @@
 - Lead with one or two sentences and the next step. Fold the rest behind a heading that says what's inside.
 - Always in view: phone numbers to call, 988, and anything with a time limit, like PEP within 72 hours.
 
+## How it looks
+
+- **Color:** plum acts (buttons, links), navy is text, marigold is for anything that can't wait. Red stays inside the Council's mark and in form errors. The names live in `src/styles/global.css`.
+- **Type:** Atkinson Hyperlegible Next, made by the Braille Institute for low vision, served from this site.
+- **Icons:** Tabler, added by name in `src/components/ui/Icon.astro`.
+
 ## Words
 
 | Use | Instead of |

@@ -1,3 +1,4 @@
+import { emailSuggestion } from '../../../lib/email-check';
 import type { FormData } from '../PlanningCouncilForm';
 
 interface Step1PersonalInfoProps {
@@ -62,7 +63,7 @@ export default function Step1PersonalInfo({ formData, updateFormData, errors, ma
             type="text"
             value={formData.firstName}
             onChange={(e) => handleInputChange('firstName', e.target.value)}
-            className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+            className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500 ${
               errors.firstName ? 'border-red-500' : 'border-gray-300'
             }`}
           />
@@ -78,7 +79,7 @@ export default function Step1PersonalInfo({ formData, updateFormData, errors, ma
             type="text"
             value={formData.lastName}
             onChange={(e) => handleInputChange('lastName', e.target.value)}
-            className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+            className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500 ${
               errors.lastName ? 'border-red-500' : 'border-gray-300'
             }`}
           />
@@ -93,7 +94,7 @@ export default function Step1PersonalInfo({ formData, updateFormData, errors, ma
           <select
             value={formData.birthMonth}
             onChange={(e) => handleInputChange('birthMonth', e.target.value)}
-            className="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500"
             aria-label="Birth month"
           >
             <option value="">Month</option>
@@ -105,7 +106,7 @@ export default function Step1PersonalInfo({ formData, updateFormData, errors, ma
           <select
             value={formData.birthDay}
             onChange={(e) => handleInputChange('birthDay', e.target.value)}
-            className="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500"
             aria-label="Birth day"
           >
             <option value="">Day</option>
@@ -117,7 +118,7 @@ export default function Step1PersonalInfo({ formData, updateFormData, errors, ma
           <select
             value={formData.birthYear}
             onChange={(e) => handleInputChange('birthYear', e.target.value)}
-            className="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500"
             aria-label="Birth year"
           >
             <option value="">Year</option>
@@ -138,7 +139,7 @@ export default function Step1PersonalInfo({ formData, updateFormData, errors, ma
             placeholder="Street Address" aria-label="Street Address" autoComplete="address-line1"
             value={formData.streetAddress}
             onChange={(e) => handleInputChange('streetAddress', e.target.value)}
-            className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+            className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500 ${
               errors.streetAddress ? 'border-red-500' : 'border-gray-300'
             }`}
           />
@@ -151,7 +152,7 @@ export default function Step1PersonalInfo({ formData, updateFormData, errors, ma
             placeholder="Address Line 2" aria-label="Address Line 2" autoComplete="address-line2"
             value={formData.addressLine2}
             onChange={(e) => handleInputChange('addressLine2', e.target.value)}
-            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500"
           />
         </div>
         
@@ -162,7 +163,7 @@ export default function Step1PersonalInfo({ formData, updateFormData, errors, ma
               placeholder="City" aria-label="City" autoComplete="address-level2"
               value={formData.city}
               onChange={(e) => handleInputChange('city', e.target.value)}
-              className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+              className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500 ${
                 errors.city ? 'border-red-500' : 'border-gray-300'
               }`}
             />
@@ -173,7 +174,7 @@ export default function Step1PersonalInfo({ formData, updateFormData, errors, ma
             <select
               value={formData.state}
               onChange={(e) => handleInputChange('state', e.target.value)}
-              className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+              className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500 ${
                 errors.state ? 'border-red-500' : 'border-gray-300'
               }`}
               aria-label="State"
@@ -192,7 +193,7 @@ export default function Step1PersonalInfo({ formData, updateFormData, errors, ma
               placeholder="ZIP Code" aria-label="ZIP Code" autoComplete="postal-code"
               value={formData.zipCode}
               onChange={(e) => handleInputChange('zipCode', e.target.value)}
-              className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+              className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500 ${
                 errors.zipCode ? 'border-red-500' : 'border-gray-300'
               }`}
             />
@@ -206,7 +207,7 @@ export default function Step1PersonalInfo({ formData, updateFormData, errors, ma
             placeholder="Country" aria-label="Country" autoComplete="country-name"
             value={formData.country}
             onChange={(e) => handleInputChange('country', e.target.value)}
-            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500"
           />
         </div>
       </div>
@@ -222,11 +223,19 @@ export default function Step1PersonalInfo({ formData, updateFormData, errors, ma
             type="email"
             value={formData.email}
             onChange={(e) => handleInputChange('email', e.target.value)}
-            className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+            className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500 ${
               errors.email ? 'border-red-500' : 'border-gray-300'
             }`}
           />
           {errors.email && <p className="text-red-700 text-sm mt-1">{errors.email}</p>}
+          {emailSuggestion(formData.email) && (
+            <p className="text-sm mt-1" role="status">
+              Did you mean{' '}
+              <button type="button" className="underline font-semibold text-primary-700" onClick={() => handleInputChange('email', emailSuggestion(formData.email)!)}>
+                {emailSuggestion(formData.email)}
+              </button>?
+            </p>
+          )}
         </div>
         
         <div>
@@ -238,7 +247,7 @@ export default function Step1PersonalInfo({ formData, updateFormData, errors, ma
             type="email"
             value={formData.confirmEmail}
             onChange={(e) => handleInputChange('confirmEmail', e.target.value)}
-            className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+            className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500 ${
               errors.confirmEmail ? 'border-red-500' : 'border-gray-300'
             }`}
           />
@@ -255,7 +264,7 @@ export default function Step1PersonalInfo({ formData, updateFormData, errors, ma
             type="tel"
             value={formData.homePhone}
             onChange={(e) => handleInputChange('homePhone', e.target.value)}
-            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500"
           />
         </div>
         
@@ -266,7 +275,7 @@ export default function Step1PersonalInfo({ formData, updateFormData, errors, ma
             type="tel"
             value={formData.cellPhone}
             onChange={(e) => handleInputChange('cellPhone', e.target.value)}
-            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500"
           />
         </div>
         
@@ -277,7 +286,7 @@ export default function Step1PersonalInfo({ formData, updateFormData, errors, ma
             type="text"
             value={formData.bestTimeToCall}
             onChange={(e) => handleInputChange('bestTimeToCall', e.target.value)}
-            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500"
           />
         </div>
       </div>
@@ -323,7 +332,7 @@ export default function Step1PersonalInfo({ formData, updateFormData, errors, ma
                 type="text"
                 value={formData.employers}
                 onChange={(e) => handleInputChange('employers', e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500"
               />
             </div>
             
@@ -334,7 +343,7 @@ export default function Step1PersonalInfo({ formData, updateFormData, errors, ma
                 type="text"
                 value={formData.jobTitle}
                 onChange={(e) => handleInputChange('jobTitle', e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500"
               />
             </div>
             
@@ -345,14 +354,14 @@ export default function Step1PersonalInfo({ formData, updateFormData, errors, ma
                 placeholder="Street Address" aria-label="Company street address"
                 value={formData.companyAddress}
                 onChange={(e) => handleInputChange('companyAddress', e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500"
               />
               <input
                 type="text"
                 placeholder="Address Line 2" aria-label="Company address line 2"
                 value={formData.companyAddressLine2}
                 onChange={(e) => handleInputChange('companyAddressLine2', e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500"
               />
               <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
                 <input
@@ -360,12 +369,12 @@ export default function Step1PersonalInfo({ formData, updateFormData, errors, ma
                   placeholder="City" aria-label="Company city"
                   value={formData.companyCity}
                   onChange={(e) => handleInputChange('companyCity', e.target.value)}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500"
                 />
                 <select
                   value={formData.companyState}
                   onChange={(e) => handleInputChange('companyState', e.target.value)}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500"
                   aria-label="Company state"
                 >
                   <option value="">State</option>
@@ -378,7 +387,7 @@ export default function Step1PersonalInfo({ formData, updateFormData, errors, ma
                   placeholder="ZIP Code" aria-label="Company ZIP Code"
                   value={formData.companyZipCode}
                   onChange={(e) => handleInputChange('companyZipCode', e.target.value)}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500"
                 />
               </div>
             </div>

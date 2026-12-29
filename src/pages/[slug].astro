@@ -41,12 +41,12 @@ const ogImage = page.meta?.image?.url || page.featuredImage?.url;
     {page.featuredImage && <PageHero title={page.title} lead={page.excerpt} />}
 
     <!-- Content Section -->
-    <section class="py-16 bg-stone-50">
+    <section class="py-9 bg-primary-50">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <!-- Title (if no featured image) -->
         {!page.featuredImage && (
-          <div class="text-center mb-12">
-            <h1 class="text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
+          <div class="text-center mb-7">
+            <h1 class="text-4xl font-bold text-gray-900 mb-4">
               {page.title}
             </h1>
             {page.excerpt && (
@@ -84,7 +84,7 @@ const ogImage = page.meta?.image?.url || page.featuredImage?.url;
     </section>
 
     <!-- CTA Section (optional - can be customized per page) -->
-    <section class="bg-white py-16">
+    <section class="bg-white py-9">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <h2 class="text-3xl font-bold text-gray-900 mb-4">
           Need Help or Have Questions?
@@ -96,7 +96,7 @@ const ogImage = page.meta?.image?.url || page.featuredImage?.url;
           <a href="/find-services" class="btn-primary">
             Find Services
           </a>
-          <a href="/contact" class="btn-secondary">
+          <a href="/contact" class="btn-outline">
             Contact Us
           </a>
           <a href="tel:732-937-5288" class="btn-outline">
@@ -161,13 +161,13 @@ const ogImage = page.meta?.image?.url || page.featuredImage?.url;
   }
 
   .prose a {
-    color: #0F766E; /* primary-700 teal */
+    color: var(--plum); /* primary-700 teal */
     text-decoration: underline;
     font-weight: 500;
   }
 
   .prose a:hover {
-    color: #115E59; /* primary-800 */
+    color: var(--plum-dark); /* primary-800 */
   }
 
   .prose strong {
@@ -176,7 +176,7 @@ const ogImage = page.meta?.image?.url || page.featuredImage?.url;
   }
 
   .prose blockquote {
-    border-left: 4px solid #0D9488; /* primary-600 teal */
+    border-left: 4px solid var(--plum);
     padding-left: 1rem;
     font-style: italic;
     color: #57534E; /* stone-600 */

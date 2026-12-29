@@ -134,7 +134,7 @@ const places = providers.map((p) => {
   .chips label { position: relative; cursor: pointer; }
   .chips input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
   .chips span { display: block; padding: .5rem 1rem; border: 2px solid var(--ink); border-radius: 2rem; font-size: 1.0625rem; }
-  .chips label:hover span { background: var(--sky); }
+  .chips label:hover span { background: var(--paper); }
   .chips input:checked + span { background: var(--ink); color: #fff; }
   .chips input:focus-visible + span { outline: 3px solid #4A7AC0; outline-offset: 3px; }
   .county { display: flex; align-items: center; gap: .75rem; margin-top: 1.25rem; }
@@ -142,12 +142,12 @@ const places = providers.map((p) => {
   #count { margin-top: 1.5rem; font-weight: 600; }
   .pg #list .places { margin-top: .5rem; }
   .place-more { grid-column: 1 / -1; }
-  .place-more summary { display: inline-block; cursor: pointer; padding: .375rem 0; font-weight: 600; color: var(--teal); }
+  .place-more summary { display: inline-block; cursor: pointer; padding: .375rem 0; font-weight: 600; color: var(--plum); }
   .place-more summary::before { content: '+'; display: inline-block; width: 1.125rem; }
   .place-more[open] summary::before { content: '\2212'; }
   .place-more .links { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin-top: .5rem; }
   #all { margin-top: 1.5rem; padding: .75rem 1.5rem; border: 2px solid var(--ink); border-radius: .5rem; font-weight: 600; }
-  #all:hover { background: var(--sky); }
+  #all:hover { background: var(--paper); }
   #none { padding-top: 1rem; }
 </style>
 

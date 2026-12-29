@@ -120,14 +120,14 @@ try {
 </script>
 
 <style>
-  .home { --ink: #14213D; --sky: #E6EFFA; --teal: #0F766E; --line: #C3CBD9; color: var(--ink); font-size: 1.125rem; line-height: 1.6; }
+  .home { color: var(--ink); font-size: 1.125rem; line-height: 1.6; }
   .home h1, .home h2 { color: var(--ink); text-wrap: balance; }
   .wrap { max-width: 70rem; margin: 0 auto; padding: 0 1.25rem; }
-  .draft { background: #FEF3C7; text-align: center; font-size: .9375rem; padding: .5rem 1.25rem; }
+  .draft { background: var(--butter); text-align: center; font-size: .9375rem; padding: .5rem 1.25rem; }
 
-  .open { background: var(--sky); padding: 2.5rem 0 3rem; }
+  .open { background: var(--paper); padding: 1.75rem 0 2.25rem; }
   .open-grid { display: grid; gap: 2.5rem; }
-  .open h1 { font-size: clamp(2.375rem, 7vw, 4rem); font-weight: 700; line-height: 1.05; letter-spacing: -.015em; margin-bottom: 1rem; }
+  .open h1 { font-size: clamp(2.25rem, 6vw, 3.5rem); font-weight: 700; line-height: 1.05; letter-spacing: -.015em; margin-bottom: 1rem; }
   .lead { max-width: 38rem; font-size: 1.1875rem; }
   .hands-fig { justify-self: center; text-align: center; font-size: .875rem; }
   .hands { width: 16rem; height: 16rem; object-fit: cover; border-radius: 50%; }
@@ -135,7 +135,7 @@ try {
   .home :global(.home-circle) { width: 16rem; height: auto; justify-self: center; }
 
   .doors { margin-top: 1.75rem; border-top: 2px solid var(--ink); }
-  .doors li { border-bottom: 1px solid #9FB0CC; }
+  .doors li { border-bottom: 1px solid var(--line); }
   .doors a { display: grid; grid-template-columns: 3.75rem 1fr; align-items: center; gap: 1rem; padding: .75rem .25rem; }
   .home :global(.door-person) { width: 3.75rem; height: auto; }
   @media (prefers-reduced-motion: no-preference) {
@@ -150,32 +150,32 @@ try {
   }
   @keyframes hop { 0%, 100% { transform: none; } 40% { transform: translateY(-9px) rotate(-7deg); } 70% { transform: translateY(0) rotate(5deg); } }
   @keyframes hop-again { 0%, 100% { transform: none; } 40% { transform: translateY(-9px) rotate(7deg); } 70% { transform: translateY(0) rotate(-5deg); } }
-  .doors strong { display: block; font-family: 'Source Serif 4', Georgia, serif; font-size: 1.4375rem; line-height: 1.25; }
+  .doors strong { display: block; font-size: 1.4375rem; line-height: 1.25; }
   .next { display: block; font-size: 1.0625rem; }
   .doors a:hover strong, .doors a:focus-visible strong { text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 2px; }
   .doors a:hover { background: #fff; }
 
-  .talk { background: var(--ink); color: #fff; padding: 2.75rem 0; }
+  .talk { background: var(--plum); color: #fff; padding: 2rem 0; }
   .home .talk h2 { color: #fff; }
   .talk-grid { display: grid; gap: 1.5rem; }
-  .home h2 { font-size: clamp(1.75rem, 4.5vw, 2.375rem); font-weight: 700; margin-bottom: .625rem; }
+  .home h2 { font-size: clamp(1.625rem, 4vw, 2.125rem); font-weight: 700; margin-bottom: .625rem; }
   .talk p { max-width: 34rem; }
   .talk ul { display: flex; flex-wrap: wrap; gap: .875rem; align-content: center; }
   .call, .text { display: inline-block; font-weight: 600; padding: .875rem 1.5rem; border-radius: .5rem; border: 2px solid #fff; }
-  .call { background: #fff; color: var(--ink); }
+  .call { background: #fff; color: var(--plum); }
   .text { color: #fff; }
-  .call:hover, .text:hover { background: #F2C97E; border-color: #F2C97E; color: var(--ink); }
+  .call:hover, .text:hover { background: var(--butter); border-color: var(--butter); color: var(--ink); }
 
-  .meet { padding: 3.5rem 0; }
+  .meet { padding: 2.5rem 0; }
   .meet-grid { display: grid; gap: 1.5rem; }
   .meet p + p { margin-top: .75rem; }
   .meet ul { border-top: 1px solid var(--line); }
   .meet li { padding: 1rem 0; border-bottom: 1px solid var(--line); }
   .meet li span { display: block; }
   .meet li a { font-weight: 600; font-size: 1.1875rem; }
-  .meet a, .council a { color: var(--teal); text-decoration: underline; text-underline-offset: .2em; }
+  .meet a, .council a { color: var(--plum); text-decoration: underline; text-underline-offset: .2em; }
 
-  .council { padding: 3.5rem 0 4rem; }
+  .council { padding: 2.5rem 0 2.75rem; }
   .meet + .council { padding-top: 0; }
   .council .wrap > * { max-width: 40rem; }
   .council p + p { margin-top: 1rem; }

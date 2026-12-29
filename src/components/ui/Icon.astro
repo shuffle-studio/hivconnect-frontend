@@ -1,0 +1,44 @@
+---
+/**
+ * Every icon on the site comes from Tabler (tabler.io/icons, MIT, updated
+ * often). To use a new one, import its file and add it to the list. Only the
+ * ones named here are shipped. They are decoration: put the meaning in words.
+ */
+import alert from '@tabler/icons/outline/alert-triangle.svg?raw';
+import back from '@tabler/icons/outline/arrow-left.svg?raw';
+import accessible from '@tabler/icons/outline/accessible.svg?raw';
+import book from '@tabler/icons/outline/book.svg?raw';
+import briefcase from '@tabler/icons/outline/briefcase.svg?raw';
+import calendar from '@tabler/icons/outline/calendar-event.svg?raw';
+import check from '@tabler/icons/outline/check.svg?raw';
+import chevron from '@tabler/icons/outline/chevron-down.svg?raw';
+import clipboard from '@tabler/icons/outline/clipboard-list.svg?raw';
+import clock from '@tabler/icons/outline/clock.svg?raw';
+import close from '@tabler/icons/outline/x.svg?raw';
+import download from '@tabler/icons/outline/download.svg?raw';
+import external from '@tabler/icons/outline/external-link.svg?raw';
+import eye from '@tabler/icons/outline/eye.svg?raw';
+import file from '@tabler/icons/outline/file-text.svg?raw';
+import flask from '@tabler/icons/outline/flask.svg?raw';
+import heart from '@tabler/icons/outline/heart-handshake.svg?raw';
+import home from '@tabler/icons/outline/home.svg?raw';
+import info from '@tabler/icons/outline/info-circle.svg?raw';
+import keyboard from '@tabler/icons/outline/keyboard.svg?raw';
+import mail from '@tabler/icons/outline/mail.svg?raw';
+import menu from '@tabler/icons/outline/menu-2.svg?raw';
+import message from '@tabler/icons/outline/message-circle.svg?raw';
+import phone from '@tabler/icons/outline/phone.svg?raw';
+import pin from '@tabler/icons/outline/map-pin.svg?raw';
+import people from '@tabler/icons/outline/users.svg?raw';
+import search from '@tabler/icons/outline/search.svg?raw';
+import shield from '@tabler/icons/outline/shield-check.svg?raw';
+import user from '@tabler/icons/outline/user.svg?raw';
+import video from '@tabler/icons/outline/video.svg?raw';
+import world from '@tabler/icons/outline/world.svg?raw';
+
+const icons = { alert, back, accessible, book, briefcase, calendar, check, chevron, clipboard, clock, close, download, external, eye, file, flask, heart, home, info, keyboard, mail, menu, message, phone, pin, people, search, shield, user, video, world };
+interface Props { name: keyof typeof icons; class?: string }
+const { name, class: className } = Astro.props;
+const shapes = icons[name].replace(/^[\s\S]*?<svg[\s\S]*?>|<\/svg>\s*$|<path stroke="none"[^>]*>/g, '').trim();
+---
+<svg class={className ?? 'w-5 h-5'} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={shapes} />

@@ -53,9 +53,9 @@ const ProviderMap: React.FC<Props> = ({ providers, filteredProviders }) => {
 
           // Determine service type and marker color
           const getMarkerColor = (provider: Provider) => {
-            if (provider.services.medical_care.hiv_treatment) return '#0D9488'; // Teal for treatment
+            if (provider.services.medical_care.hiv_treatment) return '#5B2A73'; // Plum for treatment
             if (provider.services.prevention.hiv_testing) return '#4A7AC0'; // Blue for testing
-            if (provider.services.support_services.case_management) return '#16a34a'; // Green for support
+            if (provider.services.support_services.case_management) return '#B45F00'; // Amber for support
             return '#6b7280'; // Gray for general services
           };
 
@@ -85,7 +85,7 @@ const ProviderMap: React.FC<Props> = ({ providers, filteredProviders }) => {
           <h3 className="text-lg font-semibold text-gray-900 mb-2">Provider Locations</h3>
           <div className="flex flex-wrap gap-4 text-sm">
             <div className="flex items-center space-x-2">
-              <div className="w-3 h-3 rounded-full" style={{ backgroundColor: '#0D9488' }}></div>
+              <div className="w-3 h-3 rounded-full" style={{ backgroundColor: '#5B2A73' }}></div>
               <span className="text-gray-700">HIV Treatment</span>
             </div>
             <div className="flex items-center space-x-2">
@@ -93,7 +93,7 @@ const ProviderMap: React.FC<Props> = ({ providers, filteredProviders }) => {
               <span className="text-gray-700">HIV Testing</span>
             </div>
             <div className="flex items-center space-x-2">
-              <div className="w-3 h-3 rounded-full" style={{ backgroundColor: '#16a34a' }}></div>
+              <div className="w-3 h-3 rounded-full" style={{ backgroundColor: '#B45F00' }}></div>
               <span className="text-gray-700">Support Services</span>
             </div>
             <div className="flex items-center space-x-2">
@@ -127,7 +127,7 @@ const ProviderMap: React.FC<Props> = ({ providers, filteredProviders }) => {
     }
   }
   const pins = [...places.values()];
-  const colors = ['#0D9488', '#4A7AC0', '#16a34a', '#6b7280'];
+  const colors = ['#5B2A73', '#4A7AC0', '#B45F00', '#6b7280'];
   const pinColor = (here: Provider[]) => colors.find((c) => here.some((p) => getMarkerColor(p) === c));
 
   const view = pins.length > 1
@@ -140,7 +140,7 @@ const ProviderMap: React.FC<Props> = ({ providers, filteredProviders }) => {
         <h3 className="text-lg font-semibold text-gray-900 mb-2">Provider Locations</h3>
         <div className="flex flex-wrap gap-4 text-sm">
           <div className="flex items-center space-x-2">
-            <div className="w-3 h-3 rounded-full" style={{ backgroundColor: '#0D9488' }}></div>
+            <div className="w-3 h-3 rounded-full" style={{ backgroundColor: '#5B2A73' }}></div>
             <span className="text-gray-700">HIV Treatment</span>
           </div>
           <div className="flex items-center space-x-2">
@@ -148,7 +148,7 @@ const ProviderMap: React.FC<Props> = ({ providers, filteredProviders }) => {
             <span className="text-gray-700">HIV Testing</span>
           </div>
           <div className="flex items-center space-x-2">
-            <div className="w-3 h-3 rounded-full bg-green-600"></div>
+            <div className="w-3 h-3 rounded-full" style={{ backgroundColor: '#B45F00' }}></div>
             <span className="text-gray-700">Support Services</span>
           </div>
           <div className="flex items-center space-x-2">

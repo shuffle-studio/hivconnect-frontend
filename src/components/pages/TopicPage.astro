@@ -15,7 +15,7 @@ const places = t.places ? (await fetchProviders()).filter(t.places.match) : [];
 ---
 <BaseLayout title={t.title} description={t.lead} calm>
   <Header />
-  <main id="main-content" class="pg topic" style={`--tint:${t.tint};--accent:${t.color}`}>
+  <main id="main-content" class="pg topic" style={`--accent:${t.color}`}>
     <p class="draft">Preview for the Planning Council. The wording, photo and listings still need the Council's review.</p>
     <section class="open" aria-labelledby="open-h">
       <div class="wrap open-grid">
@@ -68,9 +68,8 @@ const places = t.places ? (await fetchProviders()).filter(t.places.match) : [];
 </BaseLayout>
 
 <style>
-  .topic .open { background: var(--tint); }
   .crumb { margin-bottom: .75rem; font-weight: 600; }
-  .now { background: #fff; border-left: 6px solid #B0402F; padding: 1rem 1.25rem; font-size: 1.1875rem; max-width: 36rem; }
+  .now { background: var(--butter); border-left: 6px solid var(--marigold); padding: 1rem 1.25rem; font-size: 1.1875rem; max-width: 36rem; }
   .note { max-width: 20rem; }
   .folds { margin-top: 1.5rem; }
   .points { display: grid; gap: .875rem; font-size: 1.1875rem; }

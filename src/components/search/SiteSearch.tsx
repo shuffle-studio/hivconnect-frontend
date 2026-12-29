@@ -1,3 +1,4 @@
+import searchIcon from '@tabler/icons/outline/search.svg?raw';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { TYPE_LABELS, scoreDoc, type SearchDoc, type SearchType } from '../../lib/searchScore';
 
@@ -13,7 +14,7 @@ import { TYPE_LABELS, scoreDoc, type SearchDoc, type SearchType } from '../../li
 const TYPE_STYLES: Record<SearchType, string> = {
   provider: 'bg-primary-100 text-primary-800',
   event: 'bg-emerald-100 text-emerald-800',
-  faq: 'bg-indigo-100 text-indigo-800',
+  faq: 'bg-primary-100 text-primary-800',
   resource: 'bg-amber-100 text-amber-900',
   page: 'bg-gray-100 text-gray-700',
   document: 'bg-violet-100 text-violet-800',
@@ -105,20 +106,7 @@ export default function SiteSearch({ initialQuery = '' }: { initialQuery?: strin
           autoComplete="off"
           className="w-full rounded-lg border border-gray-300 py-3 pl-11 pr-4 text-lg focus:border-primary-500 focus:ring-primary-500"
         />
-        <svg
-          className="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-          aria-hidden="true"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={2}
-            d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"
-          />
-        </svg>
+        <span className="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400 [&>svg]:w-full [&>svg]:h-full" aria-hidden="true" dangerouslySetInnerHTML={{ __html: searchIcon }} />
       </div>
 
       {failed && (
@@ -199,7 +187,7 @@ export default function SiteSearch({ initialQuery = '' }: { initialQuery?: strin
       )}
 
       {!searching && !failed && (
-        <p className="mt-4 text-sm text-gray-500">
+        <p className="mt-4 text-sm text-gray-600">
           Start typing to search providers, events, resources, FAQs, and posted documents.
         </p>
       )}

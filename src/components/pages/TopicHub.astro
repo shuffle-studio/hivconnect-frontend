@@ -35,7 +35,7 @@ const { title, lead, ask, base, topics, slot, photo, moved } = Astro.props;
         <ul class="tiles">
           {topics.map((t) => (
             <li>
-              <a href={`${base}${t.slug}/`} style={`--tint:${t.tint}`}>
+              <a href={`${base}${t.slug}/`}>
                 <Person color={t.color} class="tile-person" />
                 <span><strong>{t.title}</strong><span>{t.next}</span></span>
               </a>
@@ -56,8 +56,8 @@ const { title, lead, ask, base, topics, slot, photo, moved } = Astro.props;
 
 <style>
   .tiles { display: grid; gap: .875rem; margin-top: 1.25rem; }
-  .pg .tiles a { display: grid; grid-template-columns: 4rem 1fr; gap: 1rem; align-items: center; height: 100%; padding: 1.125rem 1.25rem; background: var(--tint); border-radius: .75rem; color: var(--ink); text-decoration: none; }
-  .tiles strong { display: block; font-family: 'Source Serif 4', Georgia, serif; font-size: 1.375rem; line-height: 1.25; }
+  .pg .tiles a { display: grid; grid-template-columns: 4rem 1fr; gap: 1rem; align-items: center; height: 100%; padding: 1.125rem 1.25rem; background: var(--paper); border-radius: .75rem; color: var(--ink); text-decoration: none; }
+  .tiles strong { display: block; font-size: 1.375rem; line-height: 1.25; }
   .tiles a:hover strong, .tiles a:focus-visible strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
   .hub :global(.tile-person) { width: 4rem; height: auto; }
   .hub-help { margin-top: 2rem; }

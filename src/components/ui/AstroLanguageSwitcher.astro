@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 import { getCurrentLanguage, getAvailableLanguages } from '../../i18n/astro-utils';
 
 // Get current language from Astro's built-in locale detection
@@ -19,15 +20,7 @@ const availableLanguages = getAvailableLanguages();
     aria-haspopup="true"
   >
     {currentLanguage === 'en' ? 'EN | ES' : 'ES | EN'}
-    <svg 
-      class="inline-block ml-1 w-4 h-4 transition-transform"
-      fill="none" 
-      stroke="currentColor" 
-      viewBox="0 0 24 24"
-      id="dropdown-arrow"
-    >
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-    </svg>
+    <Icon name="chevron" class="lang-arrow inline-block ml-1 w-4 h-4 transition-transform" />
   </button>
 
   <div 
@@ -56,7 +49,7 @@ const availableLanguages = getAvailableLanguages();
   // Language switcher functionality
   const languageToggle = document.getElementById('language-toggle');
   const languageDropdown = document.getElementById('language-dropdown');
-  const dropdownArrow = document.getElementById('dropdown-arrow');
+  const dropdownArrow = document.querySelector('.lang-arrow');
   
   // Toggle dropdown
   languageToggle?.addEventListener('click', () => {

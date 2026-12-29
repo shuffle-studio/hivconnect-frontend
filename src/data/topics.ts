@@ -8,7 +8,6 @@ export interface Topic {
   title: string;
   next: string; // the line under its name on the section page
   lead: string;
-  tint: string;
   color: string;
   photo: StandardPhoto;
   call?: { label: string; href: string; note: string };
@@ -21,11 +20,11 @@ export interface Topic {
 }
 
 const C = {
-  orange: { color: '#F2962E', tint: '#FDEFDC' },
-  red: { color: '#D05545', tint: '#FCE8E4' },
-  yellow: { color: '#D3C36C', tint: '#F8F3D6' },
-  blue: { color: '#4A7AC0', tint: '#E6EFFA' },
-  purple: { color: '#8A5FA6', tint: '#F1E9F6' },
+  orange: { color: '#F2962E' },
+  red: { color: '#D05545' },
+  yellow: { color: '#D3C36C' },
+  blue: { color: '#4A7AC0' },
+  purple: { color: '#8A5FA6' },
 };
 const cdc = {
   treat: ['CDC: Treating HIV', 'https://www.cdc.gov/hiv/treatment/index.html'],
