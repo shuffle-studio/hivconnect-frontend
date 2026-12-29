@@ -170,6 +170,23 @@ const sources = [
     e.preventDefault();
     window.location.replace('https://www.weather.gov');
   });
+
+  // Each step lights one more person as it comes into view, once. Without
+  // scripts, or with reduced motion on, every circle is simply already lit.
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const seen = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.remove('waiting');
+        seen.unobserve(entry.target);
+      }
+    }, { threshold: 0.6 });
+    document.querySelectorAll('.step-circle').forEach((circle) => {
+      if (circle.getBoundingClientRect().top < window.innerHeight) return;
+      circle.classList.add('waiting');
+      seen.observe(circle);
+    });
+  }
 </script>
 
 <style>
@@ -196,6 +213,14 @@ const sources = [
   .step > div { max-width: 38rem; }
   .step h2 { font-size: clamp(1.75rem, 5vw, 2.375rem); font-weight: 700; margin-bottom: .875rem; }
   .first-day :global(.step-circle) { width: 5.5rem; height: auto; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .first-day :global(.step-circle .newest) { transform-origin: 100px 40px; transition: opacity .5s ease-out .15s, transform .7s cubic-bezier(.3, 1.5, .5, 1) .15s; }
+    .first-day :global(.step-circle.waiting .newest) { opacity: 0; transform: scale(.82); transition: none; }
+    /* The last circle is full, so everyone moves up one place together. */
+    .step:last-of-type :global(.ring-turn) { transform-origin: 100px 100px; transform: rotate(72deg); transition: transform 1.4s ease-in-out .9s; }
+    .step:last-of-type :global(.waiting .ring-turn) { transform: rotate(0deg); transition: none; }
+  }
 
   .ways { margin: 1rem 0; font-size: 1.25rem; font-weight: 600; }
   .ways li { padding: .375rem 0; }
