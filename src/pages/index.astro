@@ -23,7 +23,7 @@ const doors = [
 let dates: EventOccurrence[] = [];
 try {
   const now = new Date();
-  dates = (await fetchEvents())
+  dates = (await fetchEvents(true, true)) // all of them: a series that began months ago still has dates ahead
     .flatMap((e) => upcomingOccurrences(e, now, 8))
     .sort((a, b) => a.start.getTime() - b.start.getTime())
     .slice(0, 12);
