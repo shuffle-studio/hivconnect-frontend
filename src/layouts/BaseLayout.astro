@@ -11,6 +11,9 @@ export interface Props {
 
 const { title, description, type = 'website', image } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+// Link previews need a full address. Pages without their own image share the
+// branded one (public/share-image.png, 1200x630).
+const shareImage = new URL(image || '/share-image.png', Astro.site).href;
 const currentLanguage = getCurrentLanguage(Astro.currentLocale);
 ---
 
@@ -19,7 +22,9 @@ const currentLanguage = getCurrentLanguage(Astro.currentLocale);
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+  <link rel="icon" type="image/png" href="/favicon-192.png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta name="generator" content={Astro.generator} />
   
   <!-- SEO Meta Tags -->
@@ -33,14 +38,17 @@ const currentLanguage = getCurrentLanguage(Astro.currentLocale);
   <meta property="og:title" content={`${title} | HIV Connect Central NJ`} />
   <meta property="og:description" content={description} />
   <meta property="og:site_name" content="HIV Connect Central NJ" />
-  {image && <meta property="og:image" content={image} />}
+  <meta property="og:image" content={shareImage} />
+  {!image && <meta property="og:image:width" content="1200" />}
+  {!image && <meta property="og:image:height" content="630" />}
+  {!image && <meta property="og:image:alt" content="HIV Connect Central NJ. Middlesex, Somerset and Hunterdon counties." />}
   
   <!-- Twitter -->
   <meta property="twitter:card" content="summary_large_image" />
   <meta property="twitter:url" content={canonicalURL} />
   <meta property="twitter:title" content={`${title} | HIV Connect Central NJ`} />
   <meta property="twitter:description" content={description} />
-  {image && <meta property="twitter:image" content={image} />}
+  <meta property="twitter:image" content={shareImage} />
   
   <!-- Accessibility -->
   <meta name="theme-color" content="#0D9488" />
@@ -60,7 +68,7 @@ const currentLanguage = getCurrentLanguage(Astro.currentLocale);
       "@type": "MedicalOrganization",
       "name": "HIV Connect Central NJ",
       "description": "Comprehensive HIV care coordination and resources for Middlesex, Somerset, and Hunterdon counties in New Jersey",
-      "url": "https://hivconnectcnj.org",
+      "url": "https://hivconnectcentralnj.com",
       "areaServed": [
         {
           "@type": "AdministrativeArea",

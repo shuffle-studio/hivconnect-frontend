@@ -29,10 +29,10 @@ if (!page) {
 // Use meta title if provided, otherwise use page title
 const title = page.meta?.title || page.title;
 const description = page.meta?.description || page.excerpt || `${page.title} - HIV Connect Central NJ`;
-const ogImage = page.meta?.image?.url || page.featuredImage?.url || '/HIV Treatment Website/MSHTGA Logo v2.png';
+const ogImage = page.meta?.image?.url || page.featuredImage?.url;
 ---
 
-<BaseLayout title={title} description={description} ogImage={ogImage}>
+<BaseLayout title={title} description={description} image={ogImage}>
   <Header />
 
   <main id="main-content" class="flex-1">
