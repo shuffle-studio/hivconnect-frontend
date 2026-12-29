@@ -3,6 +3,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/ui/Header.astro';
 import Footer from '../components/ui/Footer.astro';
 import Person from '../components/first-day/Person.astro';
+import Circle from '../components/first-day/Circle.astro';
+import { pagePhoto } from '../lib/photos';
 import { fetchEvents } from '../lib/api';
 import { upcomingOccurrences, formatEventDate, formatTime, type EventOccurrence } from '../lib/eventsCalendar';
 
@@ -17,6 +19,9 @@ const doors = [
   { say: 'I want to prevent HIV', next: 'PrEP, and who can prescribe it', href: '/treatment-care/#prep-services', color: '#4A7AC0' },
   { say: "I'm helping someone", next: 'Find a clinic or service for them', href: '/find-services/', color: '#8A5FA6' },
 ];
+
+// The Council's own circle stands here until staff choose a photo.
+const photo = await pagePhoto('home');
 
 // More dates than we show: the script below drops any that have passed since
 // the last build, so the list never opens with a meeting that already happened.
@@ -53,7 +58,12 @@ try {
             ))}
           </ul>
         </div>
-        <img class="hands" src="/images/hands-circle-960.webp" srcset="/images/hands-circle-480.webp 480w, /images/hands-circle-960.webp 960w" sizes="(min-width: 64rem) 26rem, 16rem" width="960" height="960" alt="A circle of open hands, each holding a red ribbon." />
+        {photo ? (
+          <figure class="hands-fig">
+            <img class="hands" src={photo.src} srcset={photo.srcset} sizes="(min-width: 64rem) 26rem, 16rem" width={photo.width} height={photo.height} alt={photo.alt} />
+            {photo.credit && <figcaption>{photo.credit}</figcaption>}
+          </figure>
+        ) : <Circle lit={5} class="home-circle" />}
       </div>
     </section>
 
@@ -119,7 +129,10 @@ try {
   .open-grid { display: grid; gap: 2.5rem; }
   .open h1 { font-size: clamp(2.375rem, 7vw, 4rem); font-weight: 700; line-height: 1.05; letter-spacing: -.015em; margin-bottom: 1rem; }
   .lead { max-width: 38rem; font-size: 1.1875rem; }
-  .hands { width: 16rem; height: auto; border-radius: 50%; justify-self: center; }
+  .hands-fig { justify-self: center; text-align: center; font-size: .875rem; }
+  .hands { width: 16rem; height: 16rem; object-fit: cover; border-radius: 50%; }
+  .hands-fig figcaption { margin-top: .5rem; }
+  .home :global(.home-circle) { width: 16rem; height: auto; justify-self: center; }
 
   .doors { margin-top: 1.75rem; border-top: 2px solid var(--ink); }
   .doors li { border-bottom: 1px solid #9FB0CC; }
@@ -171,7 +184,8 @@ try {
   @media (min-width: 64rem) {
     .open { padding: 4rem 0 4.5rem; }
     .open-grid { grid-template-columns: 1fr 26rem; gap: 4.5rem; align-items: center; }
-    .hands { width: 100%; }
+    .hands { width: 26rem; height: 26rem; }
+    .home :global(.home-circle) { width: 100%; }
     .talk-grid { grid-template-columns: 1fr auto; align-items: center; }
     .meet { padding: 5rem 0; }
     .meet-grid { grid-template-columns: 1fr 1.4fr; gap: 4.5rem; }

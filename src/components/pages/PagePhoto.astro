@@ -1,0 +1,12 @@
+---
+import { pagePhoto, type PhotoSlot, type StandardPhoto } from '../../lib/photos';
+interface Props { slot: PhotoSlot; standard?: StandardPhoto; sizes: string; class?: string }
+const { slot, standard, sizes, class: className } = Astro.props;
+const photo = await pagePhoto(slot, standard);
+---
+{photo && (
+  <figure class:list={['page-photo', className]}>
+    <img src={photo.src} srcset={photo.srcset} sizes={sizes} width={photo.width} height={photo.height} alt={photo.alt} />
+    {photo.credit && <figcaption>{photo.credit}</figcaption>}
+  </figure>
+)}

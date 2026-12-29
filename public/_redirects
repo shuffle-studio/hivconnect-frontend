@@ -13,6 +13,8 @@ https://www.hivconnectcentralnj.com/* https://hivconnectcentralnj.com/:splat 301
 /blog/* /resources/ 301
 /services/* /find-services/ 301
 /testing/* /get-tested/ 301
+/provider-types /find-services/ 301
+/provider-types/ /find-services/ 301
 
 # --- Search Console "Not found (404)" report, Oct 25 2026 (SHU-1189) ---
 # 76 URLs, every one WordPress-era. Three families.
@@ -23,7 +25,7 @@ https://www.hivconnectcentralnj.com/* https://hivconnectcentralnj.com/:splat 301
 # keyed by id now, so the old slugs land on the directory.
 /es/providers/* /find-services/ 301
 /es/location/* /find-services/ 301
-/es/provider-types/ /provider-types/ 301
+/es/provider-types/ /find-services/ 301
 /es/preguntas-frecuentes/ /faq/ 301
 /es/eventos/* /events/ 301
 /es/centro-de-salud-eric-b-chandler/ /find-services/ 301

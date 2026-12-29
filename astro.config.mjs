@@ -18,6 +18,8 @@ export default defineConfig({
   ],
   site: 'https://hivconnectcentralnj.com',
   output: 'static',
+  // Photos staff choose in the admin are resized here, at build time.
+  image: { domains: ['login.hivconnectcentralnj.com', 'localhost'] },
   build: {
     inlineStylesheets: 'auto'
   },
