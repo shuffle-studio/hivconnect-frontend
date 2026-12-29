@@ -5,6 +5,7 @@ declare global {
     turnstile: {
       render: (container: HTMLElement, options: { sitekey: string; callback: (token: string) => void }) => string;
       remove: (widgetId: string) => void;
+      reset: (widgetId: string) => void;
     };
   }
 }
@@ -136,13 +137,21 @@ export default function ContactForm() {
       } else {
         const errorData = await response.json().catch(() => ({}));
         console.error('Contact API Error:', errorData);
-        setErrors({ form: 'Something went wrong sending your message. Please try again or call us.' });
+        const badEmail = errorData?.errors?.some((e: any) => e?.data?.field === 'email');
+        setErrors(badEmail
+          ? { email: "Mail can't be delivered to this address. Check the spelling.", form: 'Check your email address above, then send again.' }
+          : { form: 'Something went wrong sending your message. Please try again or call us.' });
       }
     } catch (error) {
       console.error('Error submitting contact form:', error);
       setErrors({ form: 'Something went wrong sending your message. Please try again or call us.' });
     } finally {
       setSubmitting(false);
+      // A security check works once, so a second try needs a new one.
+      if (turnstileWidgetId.current) {
+        window.turnstile?.reset(turnstileWidgetId.current);
+        setTurnstileToken('');
+      }
     }
   };
 

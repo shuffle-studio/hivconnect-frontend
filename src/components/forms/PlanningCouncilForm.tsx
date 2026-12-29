@@ -5,6 +5,7 @@ declare global {
     turnstile: {
       render: (container: HTMLElement, options: { sitekey: string; callback: (token: string) => void }) => string;
       remove: (widgetId: string) => void;
+      reset: (widgetId: string) => void;
     };
   }
 }
@@ -322,13 +323,24 @@ export default function PlanningCouncilForm() {
           // Redirect to success page
           window.location.href = '/success';
         } else {
-          const errorData = await response.json();
+          const errorData = await response.json().catch(() => ({}));
           console.error('API Error:', errorData);
+          // Going back to step 1 also gives the last step a new security check.
+          if (errorData?.errors?.some((e: any) => e?.data?.field === 'email')) {
+            setTurnstileToken('');
+            setErrors({ email: "Mail can't be delivered to this address. Check the spelling." });
+            setCurrentStep(1);
+            window.scrollTo(0, 0);
+            return;
+          }
           throw new Error(`Server responded with status ${response.status}`);
         }
       } catch (error) {
         console.error('Error submitting form:', error);
         alert('Error submitting application. Please try again or contact support.');
+        // A security check works once, so a second try needs a new one.
+        if (turnstileWidgetId.current) window.turnstile?.reset(turnstileWidgetId.current);
+        setTurnstileToken('');
       }
     }
   };
