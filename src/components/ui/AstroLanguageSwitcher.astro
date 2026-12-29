@@ -11,8 +11,8 @@ const availableLanguages = getAvailableLanguages();
 <div class="relative language-switcher">
   <button 
     id="language-toggle" 
-    class="text-gray-700 hover:text-primary-600 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 rounded-md px-2 py-1"
-    aria-label="Change language"
+    class="whitespace-nowrap text-gray-700 hover:text-primary-600 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 rounded-md px-2 py-1"
+    aria-label={currentLanguage === 'en' ? 'EN | ES, change language' : 'ES | EN, cambiar idioma'}
     aria-expanded="false"
     aria-haspopup="true"
   >

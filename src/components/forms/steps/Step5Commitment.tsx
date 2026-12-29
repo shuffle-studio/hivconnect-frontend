@@ -58,11 +58,11 @@ export default function Step5Commitment({ formData, updateFormData, errors }: St
             />
             <span className="text-sm font-medium text-gray-700">
               I have read and agree to all the commitments listed above. I understand that these are the requirements for Planning Council membership.
-              <span className="text-red-500 ml-1">*</span>
+              <span className="text-red-700 ml-1">*</span>
             </span>
           </label>
           {errors.agreedToCommitments && (
-            <p className="text-red-500 text-sm mt-2 ml-6">{errors.agreedToCommitments}</p>
+            <p className="text-red-700 text-sm mt-2 ml-6">{errors.agreedToCommitments}</p>
           )}
         </div>
       </div>
@@ -89,11 +89,11 @@ export default function Step5Commitment({ formData, updateFormData, errors }: St
             />
             <span className="text-sm font-medium text-gray-700">
               I provide my consent for the information sharing described above.
-              <span className="text-red-500 ml-1">*</span>
+              <span className="text-red-700 ml-1">*</span>
             </span>
           </label>
           {errors.consentGiven && (
-            <p className="text-red-500 text-sm mt-2 ml-6">{errors.consentGiven}</p>
+            <p className="text-red-700 text-sm mt-2 ml-6">{errors.consentGiven}</p>
           )}
         </div>
       </div>

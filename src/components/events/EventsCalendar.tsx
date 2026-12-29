@@ -178,7 +178,7 @@ export default function EventsCalendar({ events, today }: Props) {
         <p className="mt-3 text-sm text-gray-500" aria-live="polite">
           {filtered.length} {filtered.length === 1 ? 'event' : 'events'}
           {hasFilters ? ' match your filters' : ''}
-          <span className="text-gray-400"> · all times Eastern</span>
+          <span className="text-gray-600"> · all times Eastern</span>
         </p>
       </div>
 
@@ -242,7 +242,6 @@ export default function EventsCalendar({ events, today }: Props) {
                   type="button"
                   onClick={() => setSelectedDay(dayEvents.length ? day : null)}
                   disabled={!dayEvents.length}
-                  aria-label={`${day.toDateString()}, ${dayEvents.length} events`}
                   aria-current={isToday ? 'date' : undefined}
                   className={`min-h-[72px] border-b border-r border-gray-100 p-1.5 text-left align-top transition-colors sm:min-h-[104px] sm:p-2 ${
                     inMonth ? 'bg-white' : 'bg-gray-50/60'
@@ -256,10 +255,13 @@ export default function EventsCalendar({ events, today }: Props) {
                         ? 'bg-primary-600 font-bold text-white'
                         : inMonth
                           ? 'text-gray-900'
-                          : 'text-gray-400'
+                          : 'text-gray-600'
                     }`}
                   >
                     {day.getDate()}
+                  </span>
+                  <span className="sr-only">
+                    {day.toLocaleDateString('en-US', { weekday: 'long', month: 'long', year: 'numeric' })}, {dayEvents.length} {dayEvents.length === 1 ? 'event' : 'events'}
                   </span>
 
                   <div className="mt-1 space-y-1">
