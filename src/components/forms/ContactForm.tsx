@@ -73,6 +73,8 @@ export default function ContactForm() {
     const found = check(data);
     if (siteKey && !token) found.turnstile = 'Finish the security check, then send.';
     if (Object.keys(found).length) return show(found);
+    // The admin turns away messages without a security check, and preview copies have none.
+    if (!siteKey && location.hostname.endsWith('.pages.dev')) return show({ form: 'This is a preview, so sending is off. Your answers look complete.' });
     setSending(true);
     try {
       const response = await fetch(`${PAYLOAD_URL}/api/contact-submissions`, {

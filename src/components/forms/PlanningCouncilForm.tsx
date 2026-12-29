@@ -316,7 +316,9 @@ export default function PlanningCouncilForm() {
         } else {
           const errorData = await response.json().catch(() => ({}));
           if (errorData?.errors?.some((e: any) => e?.data?.field === 'email')) {
+            setTurnstileToken('');
             setCurrentStep(1);
+            window.scrollTo(0, 0);
             setErrors({ email: "Mail can't be delivered to this address. Check the spelling." });
             return;
           }
@@ -325,6 +327,9 @@ export default function PlanningCouncilForm() {
       } catch (error) {
         console.error('Error submitting form:', error);
         setErrors({ form: "Your application didn't send. Try again, or call Jennifer at (848) 202-6131." });
+        // A security check works once, so a second try needs a new one.
+        if (turnstileWidgetId.current) window.turnstile?.reset(turnstileWidgetId.current);
+        setTurnstileToken('');
       }
     }
   };
