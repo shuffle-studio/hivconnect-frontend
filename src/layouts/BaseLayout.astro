@@ -7,9 +7,11 @@ export interface Props {
   description: string;
   type?: 'website' | 'article';
   image?: string;
+  /** Quieter crisis bar, same numbers, for pages read in a hard moment. */
+  calm?: boolean;
 }
 
-const { title, description, type = 'website', image } = Astro.props;
+const { title, description, type = 'website', image, calm = false } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 // Link previews need a full address. Pages without their own image share the
 // branded one (public/share-image.png, 1200x630).
@@ -110,7 +112,7 @@ const currentLanguage = getCurrentLanguage(Astro.currentLocale);
   </div>
   
   <!-- Crisis/Emergency Quick Access -->
-  <div id="crisis-banner" class="bg-error-600 text-white text-center py-2 px-4 text-sm" role="banner" aria-label="Emergency crisis support information">
+  <div id="crisis-banner" class:list={[calm ? 'bg-primary-900' : 'bg-error-600', 'text-white text-center py-2 px-4 text-sm']} role="banner" aria-label="Emergency crisis support information">
     <span class="font-medium">Crisis Support:</span>
     <a href="tel:988" class="underline hover:no-underline ml-2 font-bold">Call 988</a>
     <span class="mx-2">|</span>
