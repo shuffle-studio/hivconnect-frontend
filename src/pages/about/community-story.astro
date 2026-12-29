@@ -1,0 +1,37 @@
+---
+import '../../styles/pages.css';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/ui/Header.astro';
+import Footer from '../../components/ui/Footer.astro';
+import PageHero from '../../components/pages/PageHero.astro';
+import { photos } from '../../data/photos';
+import More from '../../components/pages/More.astro';
+const title = 'One woman\u2019s story';
+const description = 'A mother with HIV tells how the Ryan White Program helped her get back into care.';
+---
+<BaseLayout title={title} description={description} calm>
+  <Header />
+  <main id="main-content" class="pg">
+    <p class="draft">Preview for the Planning Council. The wording and photos still need the Council's review.</p>
+    <PageHero title="One woman's story" lead="She left care, then came back for her son. This is how she tells it." photo={photos.canal} slotName="community-story" tint="#F1E9F6" />
+    <div class="wrap">
+      <section class="part read story" aria-label="Her story">
+        <blockquote><p>"However, life has a way of reminding us of what's essential. The passing of my son's father was a wake-up call. I realized I needed to get back into care, not just for me but for my son. That's when I discovered RWJ and the Ryan White Program. The support I received was unparalleled. From a doctor who genuinely cared about my well-being to a nurse who helped me navigate my appointments and introduced me to a women's support group."</p></blockquote>
+        <More label="Read her whole story">
+          <p>"When I was first diagnosed, I started with a private doctor. The journey wasn't easy. Switching to a clinic, having appointments in a temporary trailer, and feeling like just another number were all challenges I faced. But the hardest part was the side effects of the medications, which made it difficult for me to work and support my son."</p><p>"However, life has a way of reminding us of what's essential. The passing of my son's father was a wake-up call. I realized I needed to get back into care, not just for me but for my son. That's when I discovered RWJ and the Ryan White Program. The support I received was unparalleled. From a doctor who genuinely cared about my well-being to a nurse who helped me navigate my appointments and introduced me to a women's support group."</p><p>"Through the Ryan White Program, I found more than just medical assistance. I found a community. I became a board member with the Ryan White Part D Program, made friends, and felt empowered in my care. The program also assisted me with legal services, ensuring I had a living will and power of attorney in place."</p><p>"Today, I see the relentless efforts of the Ryan White Program in ensuring HIV patients have everything they need. From care to education, the program is making a difference, and I'm a living testament to that."</p>
+        </More>
+      </section>
+      <section class="part" aria-labelledby="video-h">
+        <h2 id="video-h">Watch the video</h2>
+        <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/_l1zfzRHuDY" title="The Ryan White Program in Middlesex, Somerset and Hunterdon counties" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      </section>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .story blockquote { font-family: 'Source Serif 4', Georgia, serif; font-size: 1.375rem; line-height: 1.5; border-left: 5px solid #8A5FA6; padding-left: 1.25rem; margin-bottom: 1.5rem; }
+  .video { max-width: 48rem; aspect-ratio: 16 / 9; }
+  .video iframe { width: 100%; height: 100%; border: 0; border-radius: .75rem; }
+</style>

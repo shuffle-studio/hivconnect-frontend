@@ -49,7 +49,7 @@ https://www.hivconnectcentralnj.com/* https://hivconnectcentralnj.com/:splat 301
 /events/planning-council-december-2025/ /events/ 301
 
 # 3. WordPress pages that exist under a new name.
-/planning-council/ /about/ 301
+/planning-council/ /about/planning-council/ 301
 /planning-council-membership/ /planning-council-application/ 301
 /universal-service-standards/ /service-standards/ 301
 /join-support-group/ /support-resources/ 301

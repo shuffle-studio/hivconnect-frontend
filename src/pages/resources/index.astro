@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/ui/Header.astro';
+import { photos } from '../../data/photos';
 import PageHero from '../../components/pages/PageHero.astro';
 import Footer from '../../components/ui/Footer.astro';
 import { fetchResourcesByCategory, renderLexicalToHTML } from '../../lib/api';
@@ -91,7 +92,7 @@ const categoryInfo: Record<string, { label: string; icon: string; description: s
 
   <main id="main-content" class="flex-1">
     <!-- Hero Section -->
-    <PageHero title="Other places to turn" lead="HIV organizations and information we trust, outside this site." />
+    <PageHero title="Other places to turn" lead="HIV organizations and information we trust, outside this site." photo={photos.clinton} tint="#E6EFFA" />
 
     <!-- Resources Content -->
     <section class="py-16 bg-stone-50">

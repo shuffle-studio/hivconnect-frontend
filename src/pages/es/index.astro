@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/ui/Header.astro';
+import { photos } from '../../data/photos';
 import PageHero from '../../components/pages/PageHero.astro';
 import Footer from '../../components/ui/Footer.astro';
 
@@ -13,7 +14,7 @@ const description = "Atención integral del VIH, apoyo y recursos en el centro d
   
   <main id="main-content" class="flex-1">
     <!-- Hero Section -->
-    <PageHero title="Encuentra tu camino hacia la salud y el bienestar" lead="Atención, apoyo y recursos sobre el VIH en el centro de Nueva Jersey."><a href="/find-services/" class="btn-primary">Encontrar atención cerca</a><a href="/get-tested/">Programar prueba</a><a href="tel:988">Hablar con alguien ahora: 988</a></PageHero>
+    <PageHero title="Encuentra tu camino hacia la salud y el bienestar" lead="Atención, apoyo y recursos sobre el VIH en el centro de Nueva Jersey." photo={photos.somerville} tint="#FDEFDC"><a href="/find-services/" class="btn-primary">Encontrar atención cerca</a><a href="/get-tested/">Programar prueba</a><a href="tel:988">Hablar con alguien ahora: 988</a></PageHero>
 
     <!-- Simple message for now -->
     <section class="py-16 bg-white">

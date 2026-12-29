@@ -1,0 +1,46 @@
+---
+import '../../styles/pages.css';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/ui/Header.astro';
+import Footer from '../../components/ui/Footer.astro';
+import PageHero from '../../components/pages/PageHero.astro';
+import More from '../../components/pages/More.astro';
+import { photos } from '../../data/photos';
+
+const title = 'Test for HIV at home';
+const description = 'How to test yourself for HIV at home, where to get a free or low-cost kit, and what your result means.';
+---
+<BaseLayout title={title} description={description} calm>
+  <Header />
+  <main id="main-content" class="pg">
+    <p class="draft">Preview for the Planning Council. The wording and photos still need the Council's review.</p>
+    <PageHero title="Test at home" lead="You swab your gums and read the result within 20 minutes." photo={photos.homes} slotName="at-home" tint="#E6EFFA">
+      <a href="https://gettested.cdc.gov" class="btn-primary">Find a free or low-cost kit</a><a href="/get-tested/">Go to a test site instead</a>
+    </PageHero>
+    <div class="wrap">
+      <section class="part read" aria-labelledby="do-h">
+        <h2 id="do-h">What to do</h2>
+        <ol class="steps">
+          <li>Get a kit from a drugstore, a website or the CDC's link above.</li>
+          <li>Read the directions first, and follow them closely.</li>
+          <li>Stuck? Call the phone number inside the kit.</li>
+        </ol>
+      </section>
+      <section class="part read" aria-labelledby="mean-h">
+        <h2 id="mean-h">What your result means</h2>
+        <More label="It's negative"><p>Home tests can start to find HIV 23 to 90 days after contact. If you might have been exposed in the last 90 days, test again when they're up.</p></More>
+        <More label="It's positive"><p>You need a second test to be sure. A clinic can do it. <a href="/just-diagnosed/">What to do on the first day</a></p></More>
+        <More label="It's not clear"><p>The test didn't work. Use another kit or <a href="/get-tested/">go to a test site</a>.</p></More>
+      </section>
+      <details class="sources"><summary>Where this information comes from</summary><ul><li><a href="https://cdc.gov/stophivtogether/hiv-testing/self-testing.html">CDC: Self-testing</a></li><li><a href="https://www.cdc.gov/hiv/testing/index.html">CDC: HIV testing</a></li></ul></details>
+      
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .steps { list-style: decimal; padding-left: 1.5rem; display: grid; gap: .75rem; font-size: 1.1875rem; }
+  .steps li::marker { font-weight: 700; color: #B0402F; }
+  .sources { margin-bottom: 3rem; }
+</style>

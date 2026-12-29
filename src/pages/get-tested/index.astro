@@ -5,22 +5,16 @@ import Header from '../../components/ui/Header.astro';
 import Footer from '../../components/ui/Footer.astro';
 import More from '../../components/pages/More.astro';
 import PagePhoto from '../../components/pages/PagePhoto.astro';
-import testPhoto from '../../assets/photos/rapid-test-elizabeth-nj.jpg';
+import PlaceList from '../../components/pages/PlaceList.astro';
+import { photos } from '../../data/photos';
 import { fetchProviders } from '../../lib/api';
-import { telHref, prettyPhone } from '../../lib/phone';
 
 const title = 'Get an HIV test';
 const description =
   'Where to get an HIV test in Middlesex, Somerset and Hunterdon counties, what happens when you go, and how to test at home.';
 
 const sites = (await fetchProviders())
-  .filter((p) => p.services.prevention.hiv_testing)
-  .sort((a, b) => a.locations[0].city.localeCompare(b.locations[0].city));
-
-// Five to start with. The rest stay folded under the names of their towns.
-const first = sites.slice(0, 5);
-const rest = sites.slice(5);
-const restTowns = [...new Set(rest.map((p) => p.locations[0].city.trim()))].map((c) => (c === 'Various' ? 'several locations' : c)).join(', ');
+  .filter((p) => p.services.prevention.hiv_testing);
 
 // Days after contact when each test can start to find HIV, and when it can
 // rule HIV out. From the CDC testing page listed in the sources.
@@ -51,20 +45,20 @@ const sources = [
           <p class="lead">It's a finger stick, a mouth swab or a blood draw. The CDC says everyone from 13 to 64 should have at least one, so you don't need a reason to ask.</p>
           <p class="actions">
             <a class="call" href="#testing-locations">See where to go</a>
-            <a href="#at-home-testing">Test at home instead</a>
+            <a href="/get-tested/at-home/">Test at home instead</a>
           </p>
         </div>
         <PagePhoto
           slot="getTested"
           sizes="(min-width: 64rem) 28rem, 100vw"
-          standard={{ image: testPhoto, alt: 'A counselor in blue gloves sits at a table with a rapid HIV test while two other people reach toward it.', credit: "A mobile testing van in Elizabeth, New Jersey. Photo: CDC, Gabrielle O'Meara." }}
+          standard={photos.rapidTest}
         />
       </div>
     </section>
 
     <div class="urgent">
       <div class="wrap">
-        <p class="read"><strong>Could you have been exposed in the last 72 hours?</strong> Don't wait for a test. A medicine called PEP can keep you from getting HIV, and every hour counts. Go to an emergency room, urgent care or doctor right away.</p>
+        <p class="read"><strong>Could you have been exposed in the last 72 hours?</strong> Don't wait for a test. A medicine called PEP can keep you from getting HIV, and every hour counts. Go to an emergency room, urgent care or doctor right away. <a href="/treatment-care/pep/">About PEP</a></p>
       </div>
     </div>
 
@@ -74,38 +68,7 @@ const sources = [
           <h2 id="where-h">Where to go</h2>
           <p>Call first. Ask what the test costs, if you need an appointment, and how you'll get your result.</p>
         </div>
-        <ul class="places">
-          {first.map((p) => (
-            <li>
-              <div>
-                <h3>{p.name}</h3>
-                <p>{p.locations[0].city.trim() === 'Various' ? 'Several locations' : `${p.locations[0].address.trim()}, ${p.locations[0].city.trim()}`}{p.walk_in_accepted && '. Walk-ins welcome'}</p>
-              </div>
-              <div class="reach">
-                <a class="phone" href={telHref(p.contact.phone)} aria-label={`Call ${p.name}, ${prettyPhone(p.contact.phone)}`}>{prettyPhone(p.contact.phone)}</a>
-                <a href={`/providers/${p.id}/`} aria-label={`Hours and details for ${p.name}`}>Hours and details</a>
-              </div>
-            </li>
-          ))}
-        </ul>
-        {rest.length > 0 && (
-          <More label={`${rest.length} more: ${restTowns}`}>
-        <ul class="places">
-          {rest.map((p) => (
-            <li>
-              <div>
-                <h3>{p.name}</h3>
-                <p>{p.locations[0].city.trim() === 'Various' ? 'Several locations' : `${p.locations[0].address.trim()}, ${p.locations[0].city.trim()}`}{p.walk_in_accepted && '. Walk-ins welcome'}</p>
-              </div>
-              <div class="reach">
-                <a class="phone" href={telHref(p.contact.phone)} aria-label={`Call ${p.name}, ${prettyPhone(p.contact.phone)}`}>{prettyPhone(p.contact.phone)}</a>
-                <a href={`/providers/${p.id}/`} aria-label={`Hours and details for ${p.name}`}>Hours and details</a>
-              </div>
-            </li>
-          ))}
-        </ul>
-          </More>
-        )}
+        <PlaceList places={sites} />
         <p class="read after-list">In Hunterdon County, or anywhere else in New Jersey? Call <a href="tel:18006242377">1-800-624-2377</a>, day or night, and ask for the closest test site.</p>
       </section>
 
@@ -136,13 +99,6 @@ const sources = [
         </dl>
       </More>
 
-      <More big label="Test at home" id="at-home-testing">
-        <div class="read">
-          <p>You swab your gums and read the result within 20 minutes. Follow the kit's directions closely. There's a phone number inside if you get stuck.</p>
-          <p>Drugstores and websites sell kits. The CDC's <a href="https://gettested.cdc.gov">GetTested site</a> can point you to free or low-cost ones.</p>
-          <p>If the kit doesn't give a clear result, the test didn't work. Use another one or go to a test site.</p>
-        </div>
-      </More>
 
       <More big label="After your test">
 
@@ -150,7 +106,7 @@ const sources = [
           <div>
             <h3>It's negative</h3>
             <p>If you've had no possible contact with HIV within your test's time above, you don't have HIV. If you might have, test again when that time is up.</p>
-            <p>Want to stay negative? <a href="/treatment-care/#prep-services">PrEP is medicine that prevents HIV</a>.</p>
+            <p>Want to stay negative? <a href="/treatment-care/prep/">PrEP is medicine that prevents HIV</a>.</p>
           </div>
           <div>
             <h3>It's positive</h3>
@@ -201,3 +157,6 @@ const sources = [
   }
 </style>
 
+<script is:inline>
+  if (location.hash === '#at-home-testing') location.replace('/get-tested/at-home/');
+</script>

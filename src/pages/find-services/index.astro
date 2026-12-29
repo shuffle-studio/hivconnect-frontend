@@ -6,7 +6,7 @@ import Footer from '../../components/ui/Footer.astro';
 import More from '../../components/pages/More.astro';
 import PagePhoto from '../../components/pages/PagePhoto.astro';
 import ProviderMap from '../../components/providers/ProviderMap';
-import streetPhoto from '../../assets/photos/george-street-new-brunswick.jpg';
+import { photos } from '../../data/photos';
 import { fetchProviders } from '../../lib/api';
 import { telHref, prettyPhone } from '../../lib/phone';
 import type { Provider } from '../../types/provider';
@@ -65,7 +65,7 @@ const places = providers.map((p) => {
         <PagePhoto
           slot="findServices"
           sizes="(min-width: 64rem) 28rem, 100vw"
-          standard={{ image: streetPhoto, alt: 'Buses and cars on George Street in downtown New Brunswick.', credit: 'George Street, New Brunswick. Photo: Tomwsulcer, Wikimedia Commons.' }}
+          standard={photos.georgeStreet}
         />
       </div>
     </section>

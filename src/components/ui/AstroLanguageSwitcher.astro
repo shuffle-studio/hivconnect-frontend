@@ -1,10 +1,12 @@
 ---
-import { getCurrentLanguage, getAlternateLanguageUrls, getAvailableLanguages } from '../../i18n/astro-utils';
+import { getCurrentLanguage, getAvailableLanguages } from '../../i18n/astro-utils';
 
 // Get current language from Astro's built-in locale detection
 const currentLanguage = getCurrentLanguage(Astro.currentLocale);
 const currentPath = Astro.url.pathname;
-const alternateUrls = getAlternateLanguageUrls(currentPath);
+// Only the home page is in Spanish so far. Every page used to link to its own
+// /es/ address, which was a dead end. Go back to per-page links as pages are translated.
+const alternateUrls = { en: currentPath.startsWith('/es') ? '/' : currentPath, es: '/es/' };
 const availableLanguages = getAvailableLanguages();
 ---
 

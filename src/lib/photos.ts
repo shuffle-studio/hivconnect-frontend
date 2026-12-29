@@ -5,6 +5,7 @@ const PAYLOAD_URL = import.meta.env.PUBLIC_PAYLOAD_URL || 'https://login.hivconn
 
 // The slots in the admin under Page Photos.
 export type PhotoSlot = 'home' | 'getTested' | 'findServices' | 'treatmentCare' | 'supportResources' | 'about';
+// Subpages are rows in the same screen's Subpages list, named by their slug.
 
 export interface Photo {
   src: string;
@@ -13,12 +14,14 @@ export interface Photo {
   height: number;
   alt: string;
   credit?: string;
+  source?: string;
 }
 
 export interface StandardPhoto {
   image: ImageMetadata;
   alt: string;
   credit?: string;
+  source?: string; // the page the photo came from
 }
 
 // What the build can resize. A phone's HEIC file, for one, is not here.
@@ -48,8 +51,9 @@ async function resize(image: ImageMetadata | string, size: { width: number; heig
  * missing or unreadable falls back too, so a bad upload never stops the site
  * from building.
  */
-export async function pagePhoto(slot: PhotoSlot, standard?: StandardPhoto): Promise<Photo | null> {
-  const chosen = (await loadSlots())[slot];
+export async function pagePhoto(slot: PhotoSlot | (string & {}), standard?: StandardPhoto): Promise<Photo | null> {
+  const all = await loadSlots();
+  const chosen = all[slot] ?? all.subpages?.find((row: any) => row.page === slot);
   const media = chosen?.photo;
   if (media?.url && READABLE.includes(media.mimeType)) {
     try {
@@ -67,6 +71,6 @@ export async function pagePhoto(slot: PhotoSlot, standard?: StandardPhoto): Prom
     }
   }
   if (!standard) return null;
-  const { image, alt, credit } = standard;
-  return { ...(await resize(image, image)), width: image.width, height: image.height, alt, credit };
+  const { image, alt, credit, source } = standard;
+  return { ...(await resize(image, image)), width: image.width, height: image.height, alt, credit, source };
 }

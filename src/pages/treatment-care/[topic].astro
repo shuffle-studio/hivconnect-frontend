@@ -1,0 +1,8 @@
+---
+import TopicPage from '../../components/pages/TopicPage.astro';
+import { treatmentTopics as topics } from '../../data/topics';
+export function getStaticPaths() {
+  return topics.map((topic) => ({ params: { topic: topic.slug }, props: { topic } }));
+}
+---
+<TopicPage topic={Astro.props.topic} section={{ name: 'Treatment & Care', href: '/treatment-care/' }} />

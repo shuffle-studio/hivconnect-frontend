@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/ui/Header.astro';
+import { photos } from '../../data/photos';
 import PageHero from '../../components/pages/PageHero.astro';
 import Footer from '../../components/ui/Footer.astro';
 import { fetchFAQsByCategory, extractTextFromLexical, renderLexicalToHTML } from '../../lib/api';
@@ -37,7 +38,7 @@ const categoryLabels: Record<string, string> = {
 
   <main id="main-content" class="flex-1">
     <!-- Hero Section -->
-    <PageHero title="Questions people ask" lead="Answers about testing, treatment, services and support." />
+    <PageHero title="Questions people ask" lead="Answers about testing, treatment, services and support." photo={photos.canal} tint="#F1E9F6" />
 
     <!-- FAQ Content -->
     <section class="py-16 bg-stone-50">

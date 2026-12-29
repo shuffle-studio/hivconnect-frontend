@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/ui/Header.astro';
+import { photos } from '../../data/photos';
 import PageHero from '../../components/pages/PageHero.astro';
 import Footer from '../../components/ui/Footer.astro';
 import EventsCalendar from '../../components/events/EventsCalendar';
@@ -35,7 +36,7 @@ const today = new Date().toISOString();
 <BaseLayout title={title} description={description}>
   <Header />
   <main id="main-content">
-    <PageHero title="Events" lead="Meetings, health fairs, support groups and community events." />
+    <PageHero title="Events" lead="Meetings, health fairs, support groups and community events." photo={photos.woodbridge} tint="#FDEFDC" />
     <div class="min-h-screen bg-stone-50 py-12">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <!-- Header -->

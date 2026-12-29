@@ -1,0 +1,31 @@
+---
+import '../../styles/pages.css';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/ui/Header.astro';
+import Footer from '../../components/ui/Footer.astro';
+import PageHero from '../../components/pages/PageHero.astro';
+import { photos } from '../../data/photos';
+import More from '../../components/pages/More.astro';
+const title = 'The Ryan White Program';
+const description = 'The federal program that helps pay for HIV care for people with low incomes.';
+---
+<BaseLayout title={title} description={description} calm>
+  <Header />
+  <main id="main-content" class="pg">
+    <p class="draft">Preview for the Planning Council. The wording and photos still need the Council's review.</p>
+    <PageHero title="The Ryan White Program" lead="It's the federal program that helps pay for HIV care and support for people with low incomes. It pays for services you'll find on this site." photo={photos.somerville} slotName="ryan-white">
+      <a href="/find-services/" class="btn-primary">Find a service</a>
+    </PageHero>
+    <div class="wrap">
+      <section class="part read" aria-label="More about the program">
+        <More label="What it can pay for"><p>Testing and counseling, regular checkups, HIV treatment, and referrals to other care and support.</p></More>
+        <More label="How it began"><p>Congress passed the Ryan White CARE Act in 1990. It was renewed in 1996, 2000, 2006 and 2009.</p></More>
+        <More label="How to use it"><p>Call a clinic or service and ask about the Ryan White Program. They may ask about your HIV status, income and insurance to see if you qualify.</p></More>
+        <p class="out"><a href="https://ryanwhite.hrsa.gov/">Read more at HRSA, the agency that runs it</a></p>
+      </section>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>.out { margin-top: 1.5rem; }</style>
