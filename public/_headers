@@ -25,7 +25,13 @@
   Cache-Control: public, max-age=2592000
 
 # Favicon
-/favicon.svg
+/favicon.ico
+  Cache-Control: public, max-age=604800
+
+/favicon-192.png
+  Cache-Control: public, max-age=604800
+
+/apple-touch-icon.png
   Cache-Control: public, max-age=604800
 
 # HTML pages - no cache for fresh content
