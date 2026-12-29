@@ -19,6 +19,11 @@
 - **Languages:** English and Spanish, equal in depth. A fluent speaker reviews all Spanish.
 - **Reading level:** short sentences a tired person can follow. One idea in each.
 
+## How much to show
+
+- Lead with one or two sentences and the next step. Fold the rest behind a heading that says what's inside.
+- Always in view: phone numbers to call, 988, and anything with a time limit, like PEP within 72 hours.
+
 ## Words
 
 | Use | Instead of |

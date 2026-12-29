@@ -3,6 +3,7 @@ import '../../styles/pages.css';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/ui/Header.astro';
 import Footer from '../../components/ui/Footer.astro';
+import More from '../../components/pages/More.astro';
 import PagePhoto from '../../components/pages/PagePhoto.astro';
 import ProviderMap from '../../components/providers/ProviderMap';
 import streetPhoto from '../../assets/photos/george-street-new-brunswick.jpg';
@@ -95,29 +96,32 @@ const places = providers.map((p) => {
               <div>
                 <h3>{p.name}</h3>
                 <p>{where}</p>
-                {helps && <p class="helps">{helps}</p>}
               </div>
               <div class="reach">
                 <a class="phone" href={telHref(p.contact.phone)} aria-label={`Call ${p.name}, ${prettyPhone(p.contact.phone)}`}>{prettyPhone(p.contact.phone)}</a>
-                <a href={`/providers/${p.id}/`} aria-label={`Hours and details for ${p.name}`}>Hours and details</a>
-                {!roaming && <a href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${where}, NJ`)}`} rel="noreferrer" aria-label={`Directions to ${p.name}`}>Directions</a>}
               </div>
+              <details class="place-more">
+                <summary aria-label={`More about ${p.name}`}>More</summary>
+                {helps && <p>Helps with: {helps}.</p>}
+                <p class="links">
+                  <a href={`/providers/${p.id}/`} aria-label={`Hours and details for ${p.name}`}>Hours and details</a>
+                  {!roaming && <a href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${where}, NJ`)}`} rel="noreferrer" aria-label={`Directions to ${p.name}`}>Directions</a>}
+                </p>
+              </details>
             </li>
           ))}
         </ul>
+        <button id="all" type="button" hidden>Show all {places.length}</button>
         <p id="none" class="read" hidden>We don't list that here yet. Call <a href="tel:18006242377">1-800-624-2377</a>, day or night, and ask for the closest one.</p>
       </section>
 
-      <section class="part" aria-labelledby="map-h">
-        <h2 id="map-h">On a map</h2>
-        <ProviderMap client:visible providers={providers} filteredProviders={providers} />
-      </section>
-
-      <section class="part" aria-labelledby="else-h">
-        <div class="read">
-          <h2 id="else-h">Live somewhere else?</h2>
+      <section class="part" aria-label="More ways to look">
+        <More big label="See them on a map">
+          <ProviderMap client:visible providers={providers} filteredProviders={providers} />
+        </More>
+        <More big label="Live somewhere else?">
           <p>Call <a href="tel:18006242377">1-800-624-2377</a> for help anywhere in New Jersey. For the rest of the country, use the <a href="https://locator.hiv.gov">HIV.gov clinic finder</a>.</p>
-        </div>
+        </More>
       </section>
     </div>
   </main>
@@ -137,13 +141,22 @@ const places = providers.map((p) => {
   .county select { font: inherit; color: inherit; padding: .5rem 2.25rem .5rem .75rem; border: 2px solid var(--ink); border-radius: .5rem; background-color: #fff; }
   #count { margin-top: 1.5rem; font-weight: 600; }
   .pg #list .places { margin-top: .5rem; }
-  .pg .helps { margin-top: .25rem; font-size: 1rem; }
+  .place-more { grid-column: 1 / -1; }
+  .place-more summary { display: inline-block; cursor: pointer; padding: .375rem 0; font-weight: 600; color: var(--teal); }
+  .place-more summary::before { content: '+'; display: inline-block; width: 1.125rem; }
+  .place-more[open] summary::before { content: '\2212'; }
+  .place-more .links { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin-top: .5rem; }
+  #all { margin-top: 1.5rem; padding: .75rem 1.5rem; border: 2px solid var(--ink); border-radius: .5rem; font-weight: 600; }
+  #all:hover { background: var(--sky); }
   #none { padding-top: 1rem; }
 </style>
 
 <script>
   const form = document.querySelector<HTMLFormElement>('#filters')!;
   const items = [...document.querySelectorAll<HTMLLIElement>('#list .places > li')];
+  const all = document.getElementById('all')!;
+  const FIRST = 5;
+  let opened = false; // the full list stays folded until someone picks a need or asks for all
   const show = () => {
     const pick = new FormData(form);
     const need = pick.get('need') as string;
@@ -151,14 +164,20 @@ const places = providers.map((p) => {
     let n = 0;
     for (const li of items) {
       const on = (!need || li.dataset.needs!.split(' ').includes(need)) && (!county || li.dataset.county === county);
-      li.hidden = !on;
       if (on) n++;
+      li.hidden = !on || (!opened && !need && !county && n > FIRST);
     }
     document.getElementById('count')!.textContent = n === 1 ? '1 place' : `${n} places`;
+    all.hidden = opened || !!need || !!county;
     document.getElementById('none')!.hidden = n > 0;
   };
   // Choices stay on this page and never go into the web address.
   form.addEventListener('change', show);
+  all.addEventListener('click', () => {
+    opened = true;
+    show();
+    items[FIRST]?.querySelector('a')?.focus();
+  });
   form.addEventListener('submit', (e) => e.preventDefault());
   form.hidden = false;
   show();

@@ -1,0 +1,33 @@
+---
+/** Detail that stays folded until someone asks for it. Works without scripts. */
+interface Props { label: string; id?: string; big?: boolean }
+const { label, id, big = false } = Astro.props;
+---
+<details class:list={['more', big && 'more-big']} id={id}>
+  <summary>{big ? <h2>{label}</h2> : label}</summary>
+  <div class="more-body"><slot /></div>
+</details>
+
+<script>
+  // A link to a folded part opens it first.
+  const openTarget = () => {
+    const el = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (el instanceof HTMLDetailsElement) { el.open = true; el.scrollIntoView(); }
+  };
+  addEventListener('hashchange', openTarget);
+  openTarget();
+</script>
+
+<style is:global>
+  .more { border-bottom: 1px solid #C3CBD9; scroll-margin-top: 5rem; }
+  .more > summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .875rem 0; cursor: pointer; font-weight: 600; list-style: none; }
+  .more > summary::-webkit-details-marker { display: none; }
+  .more > summary::after { content: ''; flex: none; width: .65rem; height: .65rem; margin-right: .25rem; border: solid #0F766E; border-width: 0 3px 3px 0; transform: translateY(-25%) rotate(45deg); }
+  .more[open] > summary::after { transform: translateY(25%) rotate(225deg); }
+  .more > summary:hover { color: #0F766E; }
+  .more > summary:focus-visible { outline: 3px solid #4A7AC0; outline-offset: 2px; }
+  .more-body { padding: .25rem 0 1.5rem; }
+  .more-big > summary { padding: 1.25rem 0; }
+  .more-big > summary h2 { margin: 0; font-size: clamp(1.375rem, 3.5vw, 1.75rem); }
+  @media (prefers-reduced-motion: no-preference) { .more > summary::after { transition: transform .2s ease-out; } }
+</style>

@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/ui/Header.astro';
 import Footer from '../../components/ui/Footer.astro';
+import More from '../../components/pages/More.astro';
 import Circle from '../../components/first-day/Circle.astro';
 import { fetchProviders } from '../../lib/api';
 import type { Provider } from '../../types/provider';
@@ -75,13 +76,13 @@ const sources = [
         </div>
       </section>
 
-      <section class="step" id="clinics" aria-labelledby="s2">
+      <section class="step" aria-labelledby="s2">
         <Circle lit={2} class="step-circle" />
         <div>
           <h2 id="s2">Make one appointment</h2>
-          <p>Starting treatment soon protects your health. Call a clinic and say:</p>
-          <blockquote>"I just tested positive for HIV. I'd like the first appointment you have."</blockquote>
-          <p>Ask if you can start treatment at that visit. Some clinics can do it the same day. Ask for a case manager too. They can help with insurance, rides and housing.</p>
+          <p>Starting treatment soon protects your health. Call a clinic and ask for the first appointment they have.</p>
+          <div class="folds">
+          <More label="Clinics you can call" id="clinics">
           {clinics.length > 0 ? (
             <ul class="clinics">
               {clinics.map((c) => (
@@ -97,10 +98,17 @@ const sources = [
           ) : (
             <p>Call the hotline at <a href="tel:18006242377">1-800-624-2377</a> and ask for a clinic near you.</p>
           )}
-          <p><strong>Worried about cost?</strong> Call anyway and say so. Programs can help pay for care and medicine, based on income.</p>
-          <div class="elsewhere">
-            <h3>Live somewhere else?</h3>
+          </More>
+          <More label="What to say when you call">
+            <blockquote>"I just tested positive for HIV. I'd like the first appointment you have."</blockquote>
+            <p>Ask if you can start treatment at that visit. Some clinics can do it the same day. Ask for a case manager too. They can help with insurance, rides and housing.</p>
+          </More>
+          <More label="Worried about cost?">
+            <p>Call anyway and say so. Programs can help pay for care and medicine, based on income.</p>
+          </More>
+          <More label="Live somewhere else?">
             <p>These clinics are in Middlesex and Somerset counties. If you live in Hunterdon County or anywhere else in New Jersey, call the hotline and ask for the closest clinic. For the rest of the country, use the <a href="https://locator.hiv.gov">HIV.gov clinic finder</a>.</p>
+          </More>
           </div>
         </div>
       </section>
@@ -109,14 +117,11 @@ const sources = [
         <Circle lit={3} class="step-circle" />
         <div>
           <h2 id="s3">Know three things</h2>
-          <dl>
-            <dt>Treatment works.</dt>
-            <dd>It's pills or shots. There is no cure yet, but most people get HIV under control within six months.</dd>
-            <dt>Treatment protects the people you love.</dt>
-            <dd>When medicine keeps the virus so low that a test can't find it, you won't pass HIV through sex.</dd>
-            <dt>Everyday life is safe.</dt>
-            <dd>You can't pass HIV by hugging, sharing dishes or using the same bathroom.</dd>
-          </dl>
+          <div class="folds">
+            <More label="Treatment works."><p>It's pills or shots. There is no cure yet, but most people get HIV under control within six months.</p></More>
+            <More label="Treatment protects the people you love."><p>When medicine keeps the virus so low that a test can't find it, you won't pass HIV through sex.</p></More>
+            <More label="Everyday life is safe."><p>You can't pass HIV by hugging, sharing dishes or using the same bathroom.</p></More>
+          </div>
         </div>
       </section>
 
@@ -125,9 +130,13 @@ const sources = [
         <div>
           <h2 id="s4">Think about who needs to know</h2>
           <p>Friends, family and work can wait until you're ready.</p>
-          <p>People you've had sex with or shared needles with should hear soon, so they can get tested. You don't have to do it alone. The health department can tell them without giving your name.</p>
-          <p class="urgent"><strong>Was it in the last 72 hours?</strong> A medicine called PEP can keep the other person from getting HIV, and every hour counts. They should go to an emergency room, urgent care or doctor right away.</p>
-          <p>If telling someone could put you in danger, talk to the hotline or your case manager first.</p>
+          <p class="urgent"><strong>Did you have sex or share needles with someone in the last 72 hours?</strong> A medicine called PEP can keep them from getting HIV, and every hour counts. They should go to an emergency room, urgent care or doctor right away.</p>
+          <div class="folds">
+          <More label="Telling partners, with help">
+            <p>People you've had sex with or shared needles with should hear soon, so they can get tested. You don't have to do it alone. The health department can tell them without giving your name.</p>
+            <p>If telling someone could put you in danger, talk to the hotline or your case manager first.</p>
+          </More>
+          </div>
         </div>
       </section>
 
@@ -135,14 +144,18 @@ const sources = [
         <Circle lit={5} class="step-circle" />
         <div>
           <h2 id="s5">Keep tomorrow small</h2>
-          <p>Eat something. Sleep if you can. Before your first visit, put these in one place:</p>
-          <ul class="bring">
-            <li>Your test result, if you have it</li>
-            <li>Any medicine you take</li>
-            <li>Your insurance card, if you have one</li>
-            <li>The questions that keep coming back</li>
-          </ul>
-          <p>You can bring someone with you. If you don't have anyone, ask for your case manager.</p>
+          <p>Eat something. Sleep if you can.</p>
+          <div class="folds">
+          <More label="What to bring to your first visit">
+            <ul class="bring">
+              <li>Your test result, if you have it</li>
+              <li>Any medicine you take</li>
+              <li>Your insurance card, if you have one</li>
+              <li>The questions that keep coming back</li>
+            </ul>
+            <p>You can bring someone with you. If you don't have anyone, ask for your case manager.</p>
+          </More>
+          </div>
           <p class="close">You opened this page as one person. There's a circle of people here, and you're in it.</p>
           <p class="actions"><a class="call" href="tel:18006242377">Call 1-800-624-2377</a></p>
         </div>
@@ -229,11 +242,8 @@ const sources = [
   .clinics li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .25rem 1.5rem; padding: .875rem 0; border-bottom: 1px solid var(--line); }
   .clinics span { display: block; font-size: 1rem; }
   .clinics a { font-weight: 600; white-space: nowrap; padding: .5rem 0; }
-  .elsewhere { margin-top: 1.5rem; }
-  .elsewhere h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: .25rem; }
+  .folds { margin-top: 1rem; border-top: 1px solid var(--line); }
 
-  dt { font-weight: 600; font-size: 1.25rem; }
-  dd { margin: .125rem 0 1.25rem; }
   .urgent { background: #FDECE9; border-radius: .5rem; padding: 1rem 1.25rem; }
   .bring { list-style: disc; padding-left: 1.25rem; margin: 1rem 0; }
   .close { font-family: 'Source Serif 4', Georgia, serif; font-size: 1.5rem; line-height: 1.35; }
