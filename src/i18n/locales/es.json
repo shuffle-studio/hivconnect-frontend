@@ -70,7 +70,7 @@
     "crisis": {
       "title": "¿Necesitas Ayuda Ahora Mismo?",
       "crisisSupport": "Apoyo en Crisis: Llama al 988",
-      "hivHotline": "Línea Directa VIH/SIDA: 1-800-HIV-INFO",
+      "hivHotline": "Línea Directa VIH/SIDA: 1-800-624-2377",
       "crisisText": "Texto de Crisis: Envía HOME al 741741",
       "available": "Disponible 24/7. Importas. La ayuda está disponible."
     }
@@ -153,7 +153,7 @@
     "needHelpNow": {
       "title": "¿Necesitas Ayuda Ahora Mismo?",
       "crisis": "Crisis: 988",
-      "hivHotline": "Línea VIH: 1-800-HIV-INFO"
+      "hivHotline": "Línea VIH: 1-800-624-2377"
     }
   },
   "common": {
