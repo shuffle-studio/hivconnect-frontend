@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/ui/Header.astro';
+import Footer from '../../components/ui/Footer.astro';
 import { fetchEventBySlug, extractTextFromLexical } from '../../lib/api';
 import type { Event } from '../../lib/api';
 import EventMap from '../../components/events/EventMap';
@@ -186,7 +188,8 @@ const eventSchema = finalEvent ? buildEventSchema(finalEvent) : null;
       set:html={JSON.stringify(eventSchema)}
     />
   )}
-  <div class="min-h-screen bg-stone-50 py-12">
+  <Header />
+  <main id="main-content" class="min-h-screen bg-stone-50 py-12">
     <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
       <!-- Back Link -->
       <div class="mb-6">
@@ -462,5 +465,6 @@ const eventSchema = finalEvent ? buildEventSchema(finalEvent) : null;
         </a>
       </div>
     </div>
-  </div>
+  </main>
+  <Footer />
 </BaseLayout>

@@ -70,7 +70,7 @@ export default function Step4Experience({ formData, updateFormData, errors }: St
       {/* Why Join Planning Council */}
       <div>
         <label className="block text-sm font-medium text-gray-700 mb-2">
-          Please explain why you would like to become a member of the Planning Council <span className="text-red-500">*</span>
+          Please explain why you would like to become a member of the Planning Council <span className="text-red-700">*</span>
         </label>
         <textarea
           value={formData.whyJoinPlanningCouncil}
@@ -83,7 +83,7 @@ export default function Step4Experience({ formData, updateFormData, errors }: St
           }`}
         />
         <div className="flex justify-between text-sm text-gray-500 mt-1">
-          <span>{errors.whyJoinPlanningCouncil && <span className="text-red-500">{errors.whyJoinPlanningCouncil}</span>}</span>
+          <span>{errors.whyJoinPlanningCouncil && <span className="text-red-700">{errors.whyJoinPlanningCouncil}</span>}</span>
           <span>{formData.whyJoinPlanningCouncil.length} of 500 max characters</span>
         </div>
       </div>
@@ -102,7 +102,7 @@ export default function Step4Experience({ formData, updateFormData, errors }: St
             errors.hivAidsExperience ? 'border-red-500' : 'border-gray-300'
           }`}
         />
-        {errors.hivAidsExperience && <p className="text-red-500 text-sm mt-1">{errors.hivAidsExperience}</p>}
+        {errors.hivAidsExperience && <p className="text-red-700 text-sm mt-1">{errors.hivAidsExperience}</p>}
       </div>
 
       {/* Background Experience */}
@@ -136,7 +136,7 @@ export default function Step4Experience({ formData, updateFormData, errors }: St
       {/* Membership Categories */}
       <div>
         <label className="block text-sm font-medium text-gray-700 mb-3">
-          The Planning Council, by mandate of the Ryan White Act HIV/AIDS Treatment Extension Act of 2009, must include persons representing specific membership categories. Please check all categories of which you are qualified to represent <span className="text-red-500">*</span>
+          The Planning Council, by mandate of the Ryan White Act HIV/AIDS Treatment Extension Act of 2009, must include persons representing specific membership categories. Please check all categories of which you are qualified to represent <span className="text-red-700">*</span>
         </label>
         <div className="space-y-2 max-h-60 overflow-y-auto border border-gray-200 rounded-lg p-4">
           {membershipCategories.map((category) => (
@@ -151,7 +151,7 @@ export default function Step4Experience({ formData, updateFormData, errors }: St
             </label>
           ))}
         </div>
-        {errors.membershipCategories && <p className="text-red-500 text-sm mt-1">{errors.membershipCategories}</p>}
+        {errors.membershipCategories && <p className="text-red-700 text-sm mt-1">{errors.membershipCategories}</p>}
       </div>
 
       {/* Experience and Interests */}

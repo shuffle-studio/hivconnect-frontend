@@ -1,15 +1,18 @@
 ---
 // Accessibility Statement page for HIV Connect Central NJ
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/ui/Header.astro';
+import Footer from '../../components/ui/Footer.astro';
 
 const title = 'Accessibility Statement | HIV Connect Central NJ';
 const description = 'HIV Connect Central NJ is committed to ensuring digital accessibility for people with disabilities. Learn about our accessibility features, compliance efforts, and how to request accommodations.';
 ---
 
 <BaseLayout title={title} description={description}>
+  <Header />
   <main id="main-content" class="flex-1">
     <!-- Hero Section -->
-    <section class="bg-gradient-to-br from-primary-600 to-primary-800 text-white py-16" role="banner">
+    <section class="bg-gradient-to-br from-primary-600 to-primary-800 text-white py-16">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <h1 class="text-4xl md:text-5xl font-bold mb-6">Accessibility Statement</h1>
         <p class="text-xl text-primary-100 leading-relaxed">
@@ -245,4 +248,5 @@ const description = 'HIV Connect Central NJ is committed to ensuring digital acc
       </div>
     </section>
   </main>
+  <Footer />
 </BaseLayout>

@@ -55,7 +55,7 @@ export default function Step1PersonalInfo({ formData, updateFormData, errors, ma
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
           <label htmlFor="firstName" className="block text-sm font-medium text-gray-700 mb-1">
-            First Name <span className="text-red-500">*</span>
+            First Name <span className="text-red-700">*</span>
           </label>
           <input
             id="firstName"
@@ -66,12 +66,12 @@ export default function Step1PersonalInfo({ formData, updateFormData, errors, ma
               errors.firstName ? 'border-red-500' : 'border-gray-300'
             }`}
           />
-          {errors.firstName && <p className="text-red-500 text-sm mt-1">{errors.firstName}</p>}
+          {errors.firstName && <p className="text-red-700 text-sm mt-1">{errors.firstName}</p>}
         </div>
         
         <div>
           <label htmlFor="lastName" className="block text-sm font-medium text-gray-700 mb-1">
-            Last Name <span className="text-red-500">*</span>
+            Last Name <span className="text-red-700">*</span>
           </label>
           <input
             id="lastName"
@@ -82,7 +82,7 @@ export default function Step1PersonalInfo({ formData, updateFormData, errors, ma
               errors.lastName ? 'border-red-500' : 'border-gray-300'
             }`}
           />
-          {errors.lastName && <p className="text-red-500 text-sm mt-1">{errors.lastName}</p>}
+          {errors.lastName && <p className="text-red-700 text-sm mt-1">{errors.lastName}</p>}
         </div>
       </div>
 
@@ -130,25 +130,25 @@ export default function Step1PersonalInfo({ formData, updateFormData, errors, ma
 
       {/* Address */}
       <div className="space-y-4">
-        <label className="block text-sm font-medium text-gray-700">Address</label>
+        <p className="block text-sm font-medium text-gray-700">Address</p>
         
         <div>
           <input
             type="text"
-            placeholder="Street Address"
+            placeholder="Street Address" aria-label="Street Address" autoComplete="address-line1"
             value={formData.streetAddress}
             onChange={(e) => handleInputChange('streetAddress', e.target.value)}
             className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${
               errors.streetAddress ? 'border-red-500' : 'border-gray-300'
             }`}
           />
-          {errors.streetAddress && <p className="text-red-500 text-sm mt-1">{errors.streetAddress}</p>}
+          {errors.streetAddress && <p className="text-red-700 text-sm mt-1">{errors.streetAddress}</p>}
         </div>
         
         <div>
           <input
             type="text"
-            placeholder="Address Line 2"
+            placeholder="Address Line 2" aria-label="Address Line 2" autoComplete="address-line2"
             value={formData.addressLine2}
             onChange={(e) => handleInputChange('addressLine2', e.target.value)}
             className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
@@ -159,14 +159,14 @@ export default function Step1PersonalInfo({ formData, updateFormData, errors, ma
           <div className="md:col-span-2">
             <input
               type="text"
-              placeholder="City"
+              placeholder="City" aria-label="City" autoComplete="address-level2"
               value={formData.city}
               onChange={(e) => handleInputChange('city', e.target.value)}
               className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${
                 errors.city ? 'border-red-500' : 'border-gray-300'
               }`}
             />
-            {errors.city && <p className="text-red-500 text-sm mt-1">{errors.city}</p>}
+            {errors.city && <p className="text-red-700 text-sm mt-1">{errors.city}</p>}
           </div>
           
           <div>
@@ -183,27 +183,27 @@ export default function Step1PersonalInfo({ formData, updateFormData, errors, ma
                 <option key={state} value={state}>{state}</option>
               ))}
             </select>
-            {errors.state && <p className="text-red-500 text-sm mt-1">{errors.state}</p>}
+            {errors.state && <p className="text-red-700 text-sm mt-1">{errors.state}</p>}
           </div>
           
           <div>
             <input
               type="text"
-              placeholder="ZIP Code"
+              placeholder="ZIP Code" aria-label="ZIP Code" autoComplete="postal-code"
               value={formData.zipCode}
               onChange={(e) => handleInputChange('zipCode', e.target.value)}
               className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${
                 errors.zipCode ? 'border-red-500' : 'border-gray-300'
               }`}
             />
-            {errors.zipCode && <p className="text-red-500 text-sm mt-1">{errors.zipCode}</p>}
+            {errors.zipCode && <p className="text-red-700 text-sm mt-1">{errors.zipCode}</p>}
           </div>
         </div>
         
         <div>
           <input
             type="text"
-            placeholder="Country"
+            placeholder="Country" aria-label="Country" autoComplete="country-name"
             value={formData.country}
             onChange={(e) => handleInputChange('country', e.target.value)}
             className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
@@ -215,7 +215,7 @@ export default function Step1PersonalInfo({ formData, updateFormData, errors, ma
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
           <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
-            Email <span className="text-red-500">*</span>
+            Email <span className="text-red-700">*</span>
           </label>
           <input
             id="email"
@@ -226,12 +226,12 @@ export default function Step1PersonalInfo({ formData, updateFormData, errors, ma
               errors.email ? 'border-red-500' : 'border-gray-300'
             }`}
           />
-          {errors.email && <p className="text-red-500 text-sm mt-1">{errors.email}</p>}
+          {errors.email && <p className="text-red-700 text-sm mt-1">{errors.email}</p>}
         </div>
         
         <div>
           <label htmlFor="confirmEmail" className="block text-sm font-medium text-gray-700 mb-1">
-            Confirm Email <span className="text-red-500">*</span>
+            Confirm Email <span className="text-red-700">*</span>
           </label>
           <input
             id="confirmEmail"
@@ -242,7 +242,7 @@ export default function Step1PersonalInfo({ formData, updateFormData, errors, ma
               errors.confirmEmail ? 'border-red-500' : 'border-gray-300'
             }`}
           />
-          {errors.confirmEmail && <p className="text-red-500 text-sm mt-1">{errors.confirmEmail}</p>}
+          {errors.confirmEmail && <p className="text-red-700 text-sm mt-1">{errors.confirmEmail}</p>}
         </div>
       </div>
 
@@ -339,17 +339,17 @@ export default function Step1PersonalInfo({ formData, updateFormData, errors, ma
             </div>
             
             <div className="space-y-2">
-              <label className="block text-sm font-medium text-gray-700">Company Address</label>
+              <p className="block text-sm font-medium text-gray-700">Company Address</p>
               <input
                 type="text"
-                placeholder="Street Address"
+                placeholder="Street Address" aria-label="Company street address"
                 value={formData.companyAddress}
                 onChange={(e) => handleInputChange('companyAddress', e.target.value)}
                 className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
               <input
                 type="text"
-                placeholder="Address Line 2"
+                placeholder="Address Line 2" aria-label="Company address line 2"
                 value={formData.companyAddressLine2}
                 onChange={(e) => handleInputChange('companyAddressLine2', e.target.value)}
                 className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
@@ -357,7 +357,7 @@ export default function Step1PersonalInfo({ formData, updateFormData, errors, ma
               <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
                 <input
                   type="text"
-                  placeholder="City"
+                  placeholder="City" aria-label="Company city"
                   value={formData.companyCity}
                   onChange={(e) => handleInputChange('companyCity', e.target.value)}
                   className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
@@ -375,7 +375,7 @@ export default function Step1PersonalInfo({ formData, updateFormData, errors, ma
                 </select>
                 <input
                   type="text"
-                  placeholder="ZIP Code"
+                  placeholder="ZIP Code" aria-label="Company ZIP Code"
                   value={formData.companyZipCode}
                   onChange={(e) => handleInputChange('companyZipCode', e.target.value)}
                   className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"

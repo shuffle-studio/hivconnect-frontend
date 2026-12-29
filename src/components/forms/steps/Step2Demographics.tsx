@@ -120,7 +120,7 @@ export default function Step2Demographics({ formData, updateFormData, errors }: 
       {/* Gender */}
       <div>
         <label className="block text-sm font-medium text-gray-700 mb-2">
-          Gender <span className="text-red-500">*</span>
+          Gender <span className="text-red-700">*</span>
         </label>
         <select
           value={formData.gender}
@@ -135,13 +135,13 @@ export default function Step2Demographics({ formData, updateFormData, errors }: 
             <option key={option} value={option}>{option}</option>
           ))}
         </select>
-        {errors.gender && <p className="text-red-500 text-sm mt-1">{errors.gender}</p>}
+        {errors.gender && <p className="text-red-700 text-sm mt-1">{errors.gender}</p>}
       </div>
 
       {/* Age */}
       <div>
         <label className="block text-sm font-medium text-gray-700 mb-2">
-          Age <span className="text-red-500">*</span>
+          Age <span className="text-red-700">*</span>
         </label>
         <select
           value={formData.age}
@@ -156,13 +156,13 @@ export default function Step2Demographics({ formData, updateFormData, errors }: 
             <option key={option} value={option}>{option}</option>
           ))}
         </select>
-        {errors.age && <p className="text-red-500 text-sm mt-1">{errors.age}</p>}
+        {errors.age && <p className="text-red-700 text-sm mt-1">{errors.age}</p>}
       </div>
 
       {/* Race/Ethnicity */}
       <div>
         <label className="block text-sm font-medium text-gray-700 mb-2">
-          Race/Ethnicity <span className="text-red-500">*</span>
+          Race/Ethnicity <span className="text-red-700">*</span>
         </label>
         <select
           value={formData.raceEthnicity}
@@ -177,13 +177,13 @@ export default function Step2Demographics({ formData, updateFormData, errors }: 
             <option key={option} value={option}>{option}</option>
           ))}
         </select>
-        {errors.raceEthnicity && <p className="text-red-500 text-sm mt-1">{errors.raceEthnicity}</p>}
+        {errors.raceEthnicity && <p className="text-red-700 text-sm mt-1">{errors.raceEthnicity}</p>}
       </div>
 
       {/* Languages */}
       <div>
         <label className="block text-sm font-medium text-gray-700 mb-2">
-          Which languages are you proficient in? <span className="text-red-500">*</span>
+          Which languages are you proficient in? <span className="text-red-700">*</span>
         </label>
         <div className="space-y-2 mb-4">
           {languageOptions.map((language) => (
@@ -209,7 +209,7 @@ export default function Step2Demographics({ formData, updateFormData, errors }: 
             className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
         </div>
-        {errors.languages && <p className="text-red-500 text-sm mt-1">{errors.languages}</p>}
+        {errors.languages && <p className="text-red-700 text-sm mt-1">{errors.languages}</p>}
       </div>
 
       {/* Diverse Experience */}
