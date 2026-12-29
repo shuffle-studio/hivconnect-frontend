@@ -41,7 +41,7 @@ async function resize(image: ImageMetadata | string, size: { width: number; heig
     height: size.width > 1600 ? Math.round((size.height * 1600) / size.width) : size.height,
     widths,
     format: 'webp',
-    quality: 78,
+    quality: 84,
   });
   return { src: out.src, srcset: out.srcSet.attribute };
 }

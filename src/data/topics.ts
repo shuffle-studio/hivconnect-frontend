@@ -38,7 +38,7 @@ const firstCall = 'Call first. Ask who can see you soonest and what to bring.';
 
 export const treatmentTopics: Topic[] = [
   {
-    slug: 'hiv-treatment', title: 'HIV treatment', next: 'What it is, and clinics that treat HIV', ...C.orange, photo: photos.woodbridge,
+    slug: 'hiv-treatment', title: 'HIV treatment', next: 'What it is, and clinics that treat HIV', ...C.orange, photo: photos.canal,
     lead: 'Treatment is medicine that keeps HIV under control. Start as soon as you can. It works however long you have had HIV.',
     points: ['Most people start with pills.', 'Most people get HIV under control within six months.', "When a test can't find the virus, you won't pass HIV through sex."],
     folds: [
@@ -52,7 +52,7 @@ export const treatmentTopics: Topic[] = [
     sources: [cdc.treat],
   },
   {
-    slug: 'prep', title: 'PrEP', next: 'Medicine that prevents HIV', ...C.blue, photo: photos.canal,
+    slug: 'prep', title: 'PrEP', next: 'Medicine that prevents HIV', ...C.blue, photo: photos.clinton,
     lead: "PrEP is medicine that keeps you from getting HIV. It comes as pills or shots, and you don't need a special reason to ask for it.",
     points: ['You need an HIV test before you start.', 'Most health plans and Medicaid cover it.', 'You come back for regular visits and tests.'],
     folds: [
@@ -67,7 +67,7 @@ export const treatmentTopics: Topic[] = [
     sources: [cdc.prep],
   },
   {
-    slug: 'pep', title: 'PEP', next: 'If you were exposed in the last 72 hours', ...C.red, photo: photos.waterfront,
+    slug: 'pep', title: 'PEP', next: 'If you were exposed in the last 72 hours', ...C.red, photo: photos.georgeStreet,
     lead: 'PEP is medicine that can stop HIV after a possible exposure. It has to start within 72 hours.',
     urgent: '<strong>Go now, and say "I need PEP."</strong> An emergency room, urgent care or doctor can start it. Every hour counts.',
     points: ['Take it every day for 28 days.', "It's for emergencies, like a broken condom, a shared needle or a sexual assault."],
@@ -80,7 +80,7 @@ export const treatmentTopics: Topic[] = [
     sources: [cdc.pep],
   },
   {
-    slug: 'paying-for-care', title: 'Help paying for care', next: 'Medicine, insurance and bills', ...C.yellow, photo: photos.somerville,
+    slug: 'paying-for-care', title: 'Help paying for care', next: 'Medicine, insurance and bills', ...C.yellow, photo: photos.woodbridge,
     lead: "Worried about cost? Don't put off care. New Jersey has programs that pay for HIV medicine, based on income.",
     call: { label: 'Call 1-877-613-4533', href: 'tel:18776134533', note: "That's the state's AIDS Drug Distribution Program, called ADDP." },
     points: ['ADDP covers HIV medicine if your household income is up to 5 times the federal poverty level.', 'You need to have lived in New Jersey for 30 days.', "You need a doctor's letter."],
@@ -97,7 +97,7 @@ export const treatmentTopics: Topic[] = [
 
 export const supportTopics: Topic[] = [
   {
-    slug: 'case-management', title: 'A case manager', next: 'One person who helps you sort it all out', ...C.orange, photo: photos.ferry,
+    slug: 'case-management', title: 'A case manager', next: 'One person who helps you sort it all out', ...C.orange, photo: photos.library,
     lead: 'A case manager is your person. They help you find a doctor, sign up for insurance and get help with rides, housing and bills.',
     points: ["If you're not sure where to start, start here.", 'You can ask for one at your first clinic visit.'],
     folds: [
@@ -135,7 +135,7 @@ export const supportTopics: Topic[] = [
     sources: [hyacinth],
   },
   {
-    slug: 'rides', title: 'Rides', next: 'Getting to your appointments', ...C.yellow, photo: photos.georgeStreet,
+    slug: 'rides', title: 'Rides', next: 'Getting to your appointments', ...C.yellow, photo: photos.station,
     lead: "Don't miss a visit because you can't get there. Your clinic or case manager can often set up a ride.",
     points: ['Tell the clinic you need a ride when you book.', 'Call a few days ahead if you can.'],
     folds: [
@@ -147,7 +147,7 @@ export const supportTopics: Topic[] = [
     sources: [['Middlesex County RIDE', 'https://www.middlesexcountynj.gov/Home/Components/Calendar/Event/3897/472'], hyacinth],
   },
   {
-    slug: 'food', title: 'Food', next: 'Meals and groceries', ...C.red, photo: photos.clinton,
+    slug: 'food', title: 'Food', next: 'Meals and groceries', ...C.red, photo: photos.apples,
     lead: 'You can get a meal today, and help with groceries every month.',
     call: { label: 'Call 211', href: 'tel:211', note: 'They can tell you which food pantry near you is open.' },
     points: ["Elijah's Promise serves free meals in New Brunswick, with no papers to show."],
@@ -173,7 +173,7 @@ export const supportTopics: Topic[] = [
     sources: [['Legal Services of New Jersey: hotline', 'https://www.lsnj.org/get-legal-help/free-lsnjlaw-hotline']],
   },
   {
-    slug: 'drug-and-alcohol-help', title: 'Drug and alcohol help', next: 'Treatment, whenever you want it', ...C.orange, photo: photos.waterfront,
+    slug: 'drug-and-alcohol-help', title: 'Drug and alcohol help', next: 'Treatment, whenever you want it', ...C.orange, photo: photos.rooseveltPark,
     lead: "Help is here whether you want to stop, cut back or stay safer. You don't have to have it figured out first.",
     call: { label: 'Call 1-844-732-2465', href: 'tel:18447322465', note: 'ReachNJ answers day and night, with or without insurance.' },
     points: ['If someone may be overdosing, call 911 right away.', 'You can call for yourself or for someone you love.'],
