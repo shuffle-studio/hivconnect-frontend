@@ -125,7 +125,7 @@ export default function Step2Demographics({ formData, updateFormData, errors }: 
         <select
           value={formData.gender}
           onChange={(e) => handleInputChange('gender', e.target.value)}
-          className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+          className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500 ${
             errors.gender ? 'border-red-500' : 'border-gray-300'
           }`}
           aria-label="Gender selection"
@@ -146,7 +146,7 @@ export default function Step2Demographics({ formData, updateFormData, errors }: 
         <select
           value={formData.age}
           onChange={(e) => handleInputChange('age', e.target.value)}
-          className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+          className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500 ${
             errors.age ? 'border-red-500' : 'border-gray-300'
           }`}
           aria-label="Age range selection"
@@ -167,7 +167,7 @@ export default function Step2Demographics({ formData, updateFormData, errors }: 
         <select
           value={formData.raceEthnicity}
           onChange={(e) => handleInputChange('raceEthnicity', e.target.value)}
-          className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+          className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500 ${
             errors.raceEthnicity ? 'border-red-500' : 'border-gray-300'
           }`}
           aria-label="Race and ethnicity selection"
@@ -206,7 +206,7 @@ export default function Step2Demographics({ formData, updateFormData, errors }: 
             placeholder="Please specify"
             value={formData.languages.find(lang => !languageOptions.includes(lang)) || ''}
             onChange={(e) => handleOtherLanguage(e.target.value)}
-            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500"
           />
         </div>
         {errors.languages && <p className="text-red-700 text-sm mt-1">{errors.languages}</p>}
@@ -232,8 +232,8 @@ export default function Step2Demographics({ formData, updateFormData, errors }: 
         </div>
       </div>
 
-      <div className="bg-blue-50 p-4 rounded-lg">
-        <p className="text-sm text-blue-800">
+      <div className="bg-primary-50 p-4 rounded-lg">
+        <p className="text-sm text-primary-800">
           <strong>Note:</strong> The Council must report certain information about the makeup of the membership. 
           All demographic information is collected for federal reporting requirements and will remain confidential.
         </p>

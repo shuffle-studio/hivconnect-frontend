@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/ui/Header.astro';
+import PageHero from '../components/pages/PageHero.astro';
 import Footer from '../components/ui/Footer.astro';
 import { fetchPages, fetchPageBySlug, renderLexicalToHTML, type Page } from '../lib/api';
 
@@ -37,41 +38,15 @@ const ogImage = page.meta?.image?.url || page.featuredImage?.url;
 
   <main id="main-content" class="flex-1">
     <!-- Hero Section (if featured image exists) -->
-    {page.featuredImage && (
-      <section class="relative bg-gradient-to-br from-primary-600 to-secondary-600 py-16">
-        <div class="absolute inset-0 opacity-30">
-          <img
-            src={page.featuredImage.url}
-            alt={page.featuredImage.alt || ''}
-            class="w-full h-full object-cover"
-            loading="eager"
-          />
-        </div>
-        <div class="absolute inset-0 bg-black bg-opacity-40"></div>
-        <div class="absolute inset-0 bg-gradient-to-b from-black/20 via-black/30 to-black/40"></div>
-
-        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="text-center max-w-4xl mx-auto">
-            <h1 class="text-4xl lg:text-5xl font-bold text-white mb-6 drop-shadow-lg">
-              {page.title}
-            </h1>
-            {page.excerpt && (
-              <p class="text-xl lg:text-2xl text-white mb-8 drop-shadow-md">
-                {page.excerpt}
-              </p>
-            )}
-          </div>
-        </div>
-      </section>
-    )}
+    {page.featuredImage && <PageHero title={page.title} lead={page.excerpt} />}
 
     <!-- Content Section -->
-    <section class="py-16 bg-stone-50">
+    <section class="py-9 bg-primary-50">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <!-- Title (if no featured image) -->
         {!page.featuredImage && (
-          <div class="text-center mb-12">
-            <h1 class="text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
+          <div class="text-center mb-7">
+            <h1 class="text-4xl font-bold text-gray-900 mb-4">
               {page.title}
             </h1>
             {page.excerpt && (
@@ -109,7 +84,7 @@ const ogImage = page.meta?.image?.url || page.featuredImage?.url;
     </section>
 
     <!-- CTA Section (optional - can be customized per page) -->
-    <section class="bg-white py-16">
+    <section class="bg-white py-9">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <h2 class="text-3xl font-bold text-gray-900 mb-4">
           Need Help or Have Questions?
@@ -121,7 +96,7 @@ const ogImage = page.meta?.image?.url || page.featuredImage?.url;
           <a href="/find-services" class="btn-primary">
             Find Services
           </a>
-          <a href="/contact" class="btn-secondary">
+          <a href="/contact" class="btn-outline">
             Contact Us
           </a>
           <a href="tel:732-937-5288" class="btn-outline">
@@ -186,13 +161,13 @@ const ogImage = page.meta?.image?.url || page.featuredImage?.url;
   }
 
   .prose a {
-    color: #0F766E; /* primary-700 teal */
+    color: var(--plum); /* primary-700 teal */
     text-decoration: underline;
     font-weight: 500;
   }
 
   .prose a:hover {
-    color: #115E59; /* primary-800 */
+    color: var(--plum-dark); /* primary-800 */
   }
 
   .prose strong {
@@ -201,7 +176,7 @@ const ogImage = page.meta?.image?.url || page.featuredImage?.url;
   }
 
   .prose blockquote {
-    border-left: 4px solid #0D9488; /* primary-600 teal */
+    border-left: 4px solid var(--plum);
     padding-left: 1rem;
     font-style: italic;
     color: #57534E; /* stone-600 */

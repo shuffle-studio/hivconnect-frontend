@@ -1,0 +1,32 @@
+---
+/** The calm header the simpler pages share. Buttons and links go in the slot. */
+import PagePhoto from './PagePhoto.astro';
+import type { StandardPhoto } from '../../lib/photos';
+interface Props { title: string; lead?: string; photo?: StandardPhoto; slotName?: string }
+const { title, lead, photo, slotName = '' } = Astro.props;
+---
+<section class:list={['page-hero', photo && 'has-photo']}>
+  <div class="page-hero-in">
+    <div>
+      <h1>{title}</h1>
+      {lead && <p>{lead}</p>}
+      {Astro.slots.has('default') && <div class="page-hero-links"><slot /></div>}
+    </div>
+    {photo && <PagePhoto slot={slotName} standard={photo} sizes="(min-width: 64rem) 20rem, 100vw" />}
+  </div>
+</section>
+
+<style is:global>
+  .page-hero { background: var(--paper); color: var(--ink); padding: 1.75rem 0 2rem; }
+  .page-hero-in { max-width: 70rem; margin: 0 auto; padding: 0 1.25rem; display: grid; gap: 1.75rem; }
+  .page-hero h1 { color: #14213D; font-size: clamp(2.25rem, 5vw, 3.25rem); font-weight: 700; line-height: 1.08; letter-spacing: -.02em; text-wrap: balance; }
+  .page-hero p { font-size: 1.25rem; line-height: 1.5; max-width: 42rem; margin-top: .875rem; }
+  .page-hero-links { display: flex; flex-wrap: wrap; align-items: center; gap: .875rem 1.75rem; margin-top: 1.5rem; font-size: 1.125rem; }
+  .page-hero a:not(.btn-primary) { color: var(--plum); text-decoration: underline; text-underline-offset: .2em; }
+  .page-hero .page-photo img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: .75rem; }
+  .page-hero .page-photo figcaption { font-size: .875rem; margin-top: .5rem; }
+  @media (min-width: 64rem) {
+    .page-hero { padding: 2.25rem 0 2.5rem; }
+    .page-hero.has-photo .page-hero-in { grid-template-columns: 1fr 20rem; gap: 4rem; align-items: center; }
+  }
+</style>

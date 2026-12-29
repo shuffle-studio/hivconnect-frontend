@@ -1,0 +1,34 @@
+---
+import '../../styles/pages.css';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/ui/Header.astro';
+import Footer from '../../components/ui/Footer.astro';
+import PageHero from '../../components/pages/PageHero.astro';
+import { photos } from '../../data/photos';
+import More from '../../components/pages/More.astro';
+const title = 'The Planning Council';
+const description = 'What the HIV Health Services Planning Council does, when it meets, and how to join.';
+---
+<BaseLayout title={title} description={description} calm>
+  <Header />
+  <main id="main-content" class="pg">
+    <p class="draft">Preview for the Planning Council. The wording and photos still need the Council's review.</p>
+    <PageHero title="The Planning Council" lead="We decide which services people with HIV need here, and how federal money pays for them." photo={photos.ferry} slotName="planning-council">
+      <a href="/planning-council-application/" class="btn-primary">Apply to join</a><a href="/events/">See the next meeting</a>
+    </PageHero>
+    <div class="wrap">
+      <section class="part read" aria-labelledby="come-h">
+        <h2 id="come-h">Come to a meeting</h2>
+        <p>Meetings are open to everyone. Jennifer Pypiak hosts them and can answer your questions.</p>
+        <p><a href="tel:8482026131">Call or text (848) 202-6131</a></p>
+        <p><a href="mailto:mshtga.planning.council.fcc@gmail.com">mshtga.planning.council.fcc@gmail.com</a></p>
+      </section>
+      <section class="part read" aria-label="More about the Council">
+        <More label="Who can join"><p>We welcome new members, especially people living with HIV. Members serve two-year terms. <a href="/planning-council-application/">Apply here</a>.</p></More>
+        <More label="Who appoints members"><p>The Middlesex County Commission appoints the Council. It covers Middlesex, Somerset and Hunterdon counties.</p></More>
+        <More label="The Council's rules and standards"><p><a href="/bylaws/">Read the bylaws</a></p><p><a href="/service-standards/">Read the service standards</a></p></More>
+      </section>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>

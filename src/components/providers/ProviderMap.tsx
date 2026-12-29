@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import type { Provider } from '../../types/provider';
+import { telHref, prettyPhone } from '../../lib/phone';
 
 interface Props {
   providers: Provider[];
@@ -52,9 +53,9 @@ const ProviderMap: React.FC<Props> = ({ providers, filteredProviders }) => {
 
           // Determine service type and marker color
           const getMarkerColor = (provider: Provider) => {
-            if (provider.services.medical_care.hiv_treatment) return '#0D9488'; // Teal for treatment
-            if (provider.services.prevention.hiv_testing) return '#EA580C'; // Coral/orange for testing
-            if (provider.services.support_services.case_management) return '#16a34a'; // Green for support
+            if (provider.services.medical_care.hiv_treatment) return '#5B2A73'; // Plum for treatment
+            if (provider.services.prevention.hiv_testing) return '#4A7AC0'; // Blue for testing
+            if (provider.services.support_services.case_management) return '#B45F00'; // Amber for support
             return '#6b7280'; // Gray for general services
           };
 
@@ -84,16 +85,20 @@ const ProviderMap: React.FC<Props> = ({ providers, filteredProviders }) => {
           <h3 className="text-lg font-semibold text-gray-900 mb-2">Provider Locations</h3>
           <div className="flex flex-wrap gap-4 text-sm">
             <div className="flex items-center space-x-2">
-              <div className="w-3 h-3 rounded-full bg-teal-600"></div>
+              <div className="w-3 h-3 rounded-full" style={{ backgroundColor: '#5B2A73' }}></div>
               <span className="text-gray-700">HIV Treatment</span>
             </div>
             <div className="flex items-center space-x-2">
-              <div className="w-3 h-3 rounded-full bg-orange-600"></div>
+              <div className="w-3 h-3 rounded-full" style={{ backgroundColor: '#4A7AC0' }}></div>
               <span className="text-gray-700">HIV Testing</span>
             </div>
             <div className="flex items-center space-x-2">
-              <div className="w-3 h-3 rounded-full bg-green-600"></div>
+              <div className="w-3 h-3 rounded-full" style={{ backgroundColor: '#B45F00' }}></div>
               <span className="text-gray-700">Support Services</span>
+            </div>
+            <div className="flex items-center space-x-2">
+              <div className="w-3 h-3 rounded-full" style={{ backgroundColor: '#6b7280' }}></div>
+              <span className="text-gray-700">Other help</span>
             </div>
           </div>
         </div>
@@ -109,13 +114,25 @@ const ProviderMap: React.FC<Props> = ({ providers, filteredProviders }) => {
 
   const { MapContainer, TileLayer, Marker, Popup, createCustomIcon, getMarkerColor } = mapComponents;
 
-  // Calculate map bounds based on filtered providers
-  const locations = filteredProviders.flatMap(provider => 
-    provider.locations.map(location => [location.coordinates.lat, location.coordinates.lng])
-  );
+  // One pin per building. Groups that share an address share a pin, and its popup
+  // links to each profile. Listings with no fixed address stay off the map.
+  const places = new Map<string, { position: [number, number]; providers: Provider[] }>();
+  for (const provider of filteredProviders) {
+    for (const { city, coordinates } of provider.locations) {
+      if (city.trim() === 'Various' || !coordinates?.lat || !coordinates?.lng) continue;
+      const key = `${coordinates.lat.toFixed(4)},${coordinates.lng.toFixed(4)}`;
+      const place = places.get(key) ?? { position: [coordinates.lat, coordinates.lng], providers: [] };
+      place.providers.push(provider);
+      places.set(key, place);
+    }
+  }
+  const pins = [...places.values()];
+  const colors = ['#5B2A73', '#4A7AC0', '#B45F00', '#6b7280'];
+  const pinColor = (here: Provider[]) => colors.find((c) => here.some((p) => getMarkerColor(p) === c));
 
-  const defaultCenter = [40.4637, -74.5409]; // Central NJ
-  const defaultZoom = 10;
+  const view = pins.length > 1
+    ? { bounds: pins.map((pin) => pin.position), boundsOptions: { padding: [24, 24] } }
+    : { center: pins[0]?.position ?? [40.4637, -74.5409], zoom: 10 };
 
   return (
     <div className="bg-white rounded-lg shadow-md overflow-hidden">
@@ -123,24 +140,28 @@ const ProviderMap: React.FC<Props> = ({ providers, filteredProviders }) => {
         <h3 className="text-lg font-semibold text-gray-900 mb-2">Provider Locations</h3>
         <div className="flex flex-wrap gap-4 text-sm">
           <div className="flex items-center space-x-2">
-            <div className="w-3 h-3 rounded-full bg-red-600"></div>
+            <div className="w-3 h-3 rounded-full" style={{ backgroundColor: '#5B2A73' }}></div>
             <span className="text-gray-700">HIV Treatment</span>
           </div>
           <div className="flex items-center space-x-2">
-            <div className="w-3 h-3 rounded-full bg-blue-600"></div>
+            <div className="w-3 h-3 rounded-full" style={{ backgroundColor: '#4A7AC0' }}></div>
             <span className="text-gray-700">HIV Testing</span>
           </div>
           <div className="flex items-center space-x-2">
-            <div className="w-3 h-3 rounded-full bg-green-600"></div>
+            <div className="w-3 h-3 rounded-full" style={{ backgroundColor: '#B45F00' }}></div>
             <span className="text-gray-700">Support Services</span>
           </div>
+          <div className="flex items-center space-x-2">
+            <div className="w-3 h-3 rounded-full" style={{ backgroundColor: '#6b7280' }}></div>
+            <span className="text-gray-700">Other help</span>
+          </div>
         </div>
+        <p className="mt-2 text-sm text-gray-700">Tap a pin for the phone number and details. Zoom in where pins sit close together.</p>
       </div>
       
       <div className="w-full h-96 min-h-[400px]">
         <MapContainer
-          center={defaultCenter}
-          zoom={defaultZoom}
+          {...view}
           style={{ height: '100%', width: '100%' }}
           className="leaflet-container"
         >
@@ -149,55 +170,38 @@ const ProviderMap: React.FC<Props> = ({ providers, filteredProviders }) => {
             url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
           />
           
-          {filteredProviders.map(provider => 
-            provider.locations.map((location, locationIndex) => (
+          {pins.map(({ position, providers: here }) => {
+            const label = here.map((p) => p.name).join(', ');
+            return (
               <Marker
-                key={`${provider.id}-${locationIndex}`}
-                position={[location.coordinates.lat, location.coordinates.lng]}
-                icon={createCustomIcon(getMarkerColor(provider))}
-                title={provider.name}
-                alt={provider.name}
-                eventHandlers={{ add: (e: any) => e.target.getElement()?.setAttribute('aria-label', provider.name) }}
+                key={position.join()}
+                position={position}
+                icon={createCustomIcon(pinColor(here))}
+                title={label}
+                alt={label}
+                eventHandlers={{ add: (e: any) => e.target.getElement()?.setAttribute('aria-label', label) }}
               >
-                <Popup>
-                  <div className="p-2 min-w-[200px]">
-                    <h4 className="font-semibold text-gray-900 mb-2">{provider.name}</h4>
-                    <div className="text-sm text-gray-600 space-y-1 mb-3">
-                      <p><strong>Address:</strong> {location.address}, {location.city}</p>
-                      <p><strong>Phone:</strong> {provider.contact.phone}</p>
-                      <p><strong>Hours:</strong> Call for hours</p>
-                    </div>
-                    
-                    {/* Services offered */}
-                    <div className="text-sm mb-3">
-                      <p className="font-medium text-gray-900 mb-1">Services:</p>
-                      <div className="flex flex-wrap gap-1">
-                        {provider.services.medical_care.hiv_treatment && (
-                          <span className="px-2 py-1 bg-teal-100 text-teal-800 rounded text-xs">HIV Treatment</span>
-                        )}
-                        {provider.services.medical_care.hiv_testing && (
-                          <span className="px-2 py-1 bg-blue-100 text-blue-800 rounded text-xs">HIV Testing</span>
-                        )}
-                        {provider.services.medical_care.prep_services && (
-                          <span className="px-2 py-1 bg-purple-100 text-purple-800 rounded text-xs">PrEP</span>
-                        )}
-                        {provider.services.support_services.case_management && (
-                          <span className="px-2 py-1 bg-green-100 text-green-800 rounded text-xs">Case Management</span>
-                        )}
+                <Popup maxHeight={230} maxWidth={210} autoPanPaddingTopLeft={[50, 10]}>
+                  {here.map((provider) => (
+                    <div key={provider.id} className="py-2">
+                      <h4 className="font-semibold text-gray-900 text-base">{provider.name}</h4>
+                      <div className="text-sm text-gray-700 my-1">
+                        {provider.locations[0].address}, {provider.locations[0].city.trim()}
+                      </div>
+                      <div className="flex flex-wrap gap-x-4 text-sm">
+                        <a className="inline-block py-1.5 underline" href={telHref(provider.contact.phone)} aria-label={`Call ${provider.name}`}>
+                          {prettyPhone(provider.contact.phone)}
+                        </a>
+                        <a className="inline-block py-1.5 underline" href={`/providers/${provider.id}/`} aria-label={`Hours and details for ${provider.name}`}>
+                          Hours and details
+                        </a>
                       </div>
                     </div>
-                    
-                    <a 
-                      href={`/providers/${provider.id}`}
-                      className="inline-block bg-primary-600 text-white px-3 py-1 rounded text-xs hover:bg-primary-700 transition-colors"
-                    >
-                      View Details
-                    </a>
-                  </div>
+                  ))}
                 </Popup>
               </Marker>
-            ))
-          )}
+            );
+          })}
         </MapContainer>
       </div>
     </div>

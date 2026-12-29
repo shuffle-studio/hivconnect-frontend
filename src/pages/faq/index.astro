@@ -1,6 +1,9 @@
 ---
+import Icon from '../../components/ui/Icon.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/ui/Header.astro';
+import { photos } from '../../data/photos';
+import PageHero from '../../components/pages/PageHero.astro';
 import Footer from '../../components/ui/Footer.astro';
 import { fetchFAQsByCategory, extractTextFromLexical, renderLexicalToHTML } from '../../lib/api';
 
@@ -36,42 +39,20 @@ const categoryLabels: Record<string, string> = {
 
   <main id="main-content" class="flex-1">
     <!-- Hero Section -->
-    <section class="relative bg-gradient-to-br from-primary-600 to-secondary-600 py-16">
-      <div class="absolute inset-0 opacity-30">
-        <img
-          src="/HIV Treatment Website/Shutterstock Pictures/shutterstock_576882187.jpg"
-          alt=""
-          class="w-full h-full object-cover"
-          loading="eager"
-        />
-      </div>
-      <div class="absolute inset-0 bg-black bg-opacity-40"></div>
-      <div class="absolute inset-0 bg-gradient-to-b from-black/20 via-black/30 to-black/40"></div>
-
-      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-4xl mx-auto">
-          <h1 class="text-4xl lg:text-5xl font-bold text-white mb-6 drop-shadow-lg">
-            Frequently Asked Questions
-          </h1>
-          <p class="text-xl lg:text-2xl text-white mb-8 drop-shadow-md">
-            Get answers to common questions about HIV/AIDS services, testing, treatment, and support resources.
-          </p>
-        </div>
-      </div>
-    </section>
+    <PageHero title="Questions people ask" lead="Answers about testing, treatment, services and support." photo={photos.library} />
 
     <!-- FAQ Content -->
-    <section class="py-16 bg-stone-50">
+    <section class="py-9 bg-primary-50">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {Object.keys(faqsByCategory).length === 0 ? (
-          <div class="text-center py-12">
+          <div class="text-center py-8">
             <p class="text-xl text-gray-600">
               No FAQs available at this time. Please check back soon or <a href="/contact" class="text-primary-600 hover:text-primary-700 underline">contact us</a> with your questions.
             </p>
           </div>
         ) : (
           Object.entries(faqsByCategory).map(([category, faqs]) => (
-            <div class="mb-12">
+            <div class="mb-7">
               <h2 class="text-2xl lg:text-3xl font-bold text-gray-900 mb-6 pb-3 border-b-2 border-primary-600">
                 {categoryLabels[category] || category}
               </h2>
@@ -84,15 +65,7 @@ const categoryLabels: Record<string, string> = {
                   >
                     <summary class="faq-question cursor-pointer p-6 font-semibold text-gray-900 text-lg flex items-center justify-between hover:bg-gray-50 transition-colors duration-200">
                       <span class="pr-8">{faq.question}</span>
-                      <svg
-                        class="faq-icon w-6 h-6 text-primary-600 flex-shrink-0 transition-transform duration-300"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                        aria-hidden="true"
-                      >
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                      </svg>
+                      <Icon name="chevron" class="faq-icon w-6 h-6 text-primary-600 flex-shrink-0 transition-transform duration-300" />
                     </summary>
 
                     <div class="faq-answer p-6 pt-0 text-gray-700 prose prose-sm max-w-none">
@@ -183,12 +156,12 @@ const categoryLabels: Record<string, string> = {
   }
 
   .prose a {
-    color: #0F766E;
+    color: var(--plum);
     text-decoration: underline;
   }
 
   .prose a:hover {
-    color: #115E59;
+    color: var(--plum-dark);
   }
 
   .prose strong {

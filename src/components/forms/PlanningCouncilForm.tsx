@@ -1,14 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
 
-declare global {
-  interface Window {
-    turnstile: {
-      render: (container: HTMLElement, options: { sitekey: string; callback: (token: string) => void }) => string;
-      remove: (widgetId: string) => void;
-      reset: (widgetId: string) => void;
-    };
-  }
-}
 import Step1PersonalInfo from './steps/Step1PersonalInfo';
 import Step2Demographics from './steps/Step2Demographics';
 import Step3Services from './steps/Step3Services';
@@ -324,20 +315,18 @@ export default function PlanningCouncilForm() {
           window.location.href = '/success';
         } else {
           const errorData = await response.json().catch(() => ({}));
-          console.error('API Error:', errorData);
-          // Going back to step 1 also gives the last step a new security check.
           if (errorData?.errors?.some((e: any) => e?.data?.field === 'email')) {
             setTurnstileToken('');
-            setErrors({ email: "Mail can't be delivered to this address. Check the spelling." });
             setCurrentStep(1);
             window.scrollTo(0, 0);
+            setErrors({ email: "Mail can't be delivered to this address. Check the spelling." });
             return;
           }
           throw new Error(`Server responded with status ${response.status}`);
         }
       } catch (error) {
         console.error('Error submitting form:', error);
-        alert('Error submitting application. Please try again or contact support.');
+        setErrors({ form: "Your application didn't send. Try again, or call Jennifer at (848) 202-6131." });
         // A security check works once, so a second try needs a new one.
         if (turnstileWidgetId.current) window.turnstile?.reset(turnstileWidgetId.current);
         setTurnstileToken('');
@@ -408,7 +397,7 @@ export default function PlanningCouncilForm() {
 
       <div className="bg-white rounded-lg shadow-md p-8">
         <div className="mb-6">
-          <p className="text-sm text-gray-600 bg-blue-50 p-4 rounded-lg">
+          <p className="text-sm text-gray-600 bg-primary-50 p-4 rounded-lg">
             To the greatest extent possible, all information that is provided in this application will be kept confidential. It will be viewed by the Recipient, Ryan White Program Staff, and the Membership & Bylaws Committee of the Planning Council as needed during the nomination/selection process. Directions: Please read this form carefully and complete all information with the best of your knowledge.
           </p>
         </div>
@@ -424,6 +413,7 @@ export default function PlanningCouncilForm() {
           </div>
         )}
 
+        {errors.form && <p role="alert" className="text-red-700 font-semibold mt-4">{errors.form}</p>}
         <div className="flex justify-between mt-8 pt-6 border-t">
           <button
             type="button"
@@ -442,7 +432,7 @@ export default function PlanningCouncilForm() {
             <button
               type="button"
               onClick={nextStep}
-              className="px-6 py-2 bg-blue-600 text-white rounded-md text-sm font-medium hover:bg-blue-700"
+              className="px-6 py-2 bg-primary-600 text-white rounded-md text-sm font-medium hover:bg-primary-700"
             >
               Next
             </button>
@@ -450,7 +440,7 @@ export default function PlanningCouncilForm() {
             <button
               type="button"
               onClick={handleSubmit}
-              className="px-6 py-2 bg-green-600 text-white rounded-md text-sm font-medium hover:bg-green-700"
+              className="px-6 py-2 bg-primary-600 text-white rounded-md text-sm font-medium hover:bg-primary-700"
             >
               Submit Application
             </button>

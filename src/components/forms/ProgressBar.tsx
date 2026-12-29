@@ -21,7 +21,7 @@ export default function ProgressBar({ currentStep, totalSteps, progress }: Progr
       
       <div className="w-full bg-gray-200 rounded-full h-2">
         <div
-          className={`bg-blue-600 h-2 rounded-full transition-all duration-300 ease-out ${progressWidthClass}`}
+          className={`bg-primary-600 h-2 rounded-full transition-all duration-300 ease-out ${progressWidthClass}`}
         />
       </div>
       
@@ -36,9 +36,9 @@ export default function ProgressBar({ currentStep, totalSteps, progress }: Progr
               key={stepNumber}
               className={`flex items-center justify-center w-8 h-8 rounded-full text-sm font-medium ${
                 isCompleted
-                  ? 'bg-green-600 text-white'
+                  ? 'bg-primary-600 text-white'
                   : isCurrent
-                  ? 'bg-blue-600 text-white'
+                  ? 'bg-primary-600 text-white'
                   : 'bg-gray-200 text-gray-600'
               }`}
             >

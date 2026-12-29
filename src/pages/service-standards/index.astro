@@ -1,6 +1,8 @@
 ---
+import Icon from '../../components/ui/Icon.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/ui/Header.astro';
+import PageHero from '../../components/pages/PageHero.astro';
 import Footer from '../../components/ui/Footer.astro';
 
 // Fetch service standards from Payload API
@@ -64,17 +66,10 @@ const categoryLabels: Record<string, string> = {
 >
   <Header />
   <main id="main-content">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <PageHero title="Service standards" lead="What the Ryan White Program expects from HIV services in Middlesex, Somerset and Hunterdon counties." />
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
     <!-- Header -->
-    <div class="mb-8">
-      <h1 class="text-4xl font-bold text-gray-900 mb-4">
-        Service Standards
-      </h1>
-      <p class="text-lg text-gray-700 max-w-3xl">
-        View the Ryan White Service Standards and quality guidelines that govern HIV/AIDS care and support services
-        in Middlesex, Somerset, and Hunterdon counties.
-      </p>
-    </div>
+    
 
     {error && (
       <div class="bg-primary-50 border border-primary-200 text-primary-800 px-4 py-3 rounded-lg mb-8" role="alert">
@@ -136,9 +131,7 @@ const categoryLabels: Record<string, string> = {
                           download
                           class="inline-flex items-center justify-center px-4 py-2 bg-primary-600 text-white text-sm font-semibold rounded-lg hover:bg-primary-700 transition-colors whitespace-nowrap"
                         >
-                          <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                          </svg>
+                          <Icon name="download" class="w-4 h-4 mr-2" />
                           Download {getFileLabel(standard.document)}
                         </a>
 
@@ -148,9 +141,7 @@ const categoryLabels: Record<string, string> = {
                           rel="noopener noreferrer"
                           class="inline-flex items-center justify-center px-4 py-2 bg-gray-600 text-white text-sm font-semibold rounded-lg hover:bg-gray-700 transition-colors whitespace-nowrap"
                         >
-                          <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                          </svg>
+                          <Icon name="external" class="w-4 h-4 mr-2" />
                           View
                         </a>
                       </div>

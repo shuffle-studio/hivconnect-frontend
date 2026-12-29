@@ -13,11 +13,14 @@ export default defineConfig({
       filter: (page) =>
         !page.includes('/404') &&
         !page.includes('/500') &&
-        !page.includes('/success'),
+        !page.includes('/success') &&
+        !page.includes('/page-photos-preview'),
     }),
   ],
   site: 'https://hivconnectcentralnj.com',
   output: 'static',
+  // Photos staff choose in the admin are resized here, at build time.
+  image: { domains: ['login.hivconnectcentralnj.com', 'localhost'] },
   build: {
     inlineStylesheets: 'auto'
   },

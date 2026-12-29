@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/ui/Header.astro';
+import PageHero from '../../components/pages/PageHero.astro';
 import Footer from '../../components/ui/Footer.astro';
 
 const title = "Privacy Policy - HIV Connect Central NJ";
@@ -12,25 +13,16 @@ const description = "Learn how HIV Connect Central NJ protects your privacy and 
   
   <main id="main-content" class="flex-1">
     <!-- Hero Section -->
-    <section class="bg-gradient-to-br from-primary-50 to-secondary-50 py-12">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-4xl mx-auto text-center">
-          <h1 class="text-4xl lg:text-5xl font-bold text-gray-900 mb-6">Privacy Policy</h1>
-          <p class="text-xl text-gray-700">
-            Your privacy and confidentiality are our highest priorities. Learn how we protect your personal health information.
-          </p>
-        </div>
-      </div>
-    </section>
+    <PageHero title="Privacy Policy" lead="Your privacy and confidentiality are our highest priorities. Learn how we protect your personal health information." />
 
     <!-- Content Section -->
-    <section class="py-16">
+    <section class="py-9">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="prose prose-lg max-w-none">
           
           <!-- Last Updated -->
-          <div class="bg-blue-50 border-l-4 border-blue-400 p-4 mb-8">
-            <p class="text-sm text-blue-700">
+          <div class="bg-primary-50 border-l-4 border-primary-400 p-4 mb-8">
+            <p class="text-sm text-primary-700">
               <strong>Last Updated:</strong> January 2025
             </p>
           </div>
@@ -141,7 +133,7 @@ const description = "Learn how HIV Connect Central NJ protects your privacy and 
           <p>
             If you have questions about this Privacy Policy or wish to exercise your privacy rights, please contact us:
           </p>
-          <div class="bg-stone-50 p-6 rounded-lg">
+          <div class="bg-primary-50 p-6 rounded-lg">
             <p class="mb-2"><strong>Privacy Officer</strong></p>
             <p class="mb-2">HIV Connect Central NJ</p>
             <p class="mb-2">Email: <a href="mailto:privacy@hivconnectcnj.org" class="text-primary-600 hover:text-primary-700">privacy@hivconnectcnj.org</a></p>
@@ -152,9 +144,9 @@ const description = "Learn how HIV Connect Central NJ protects your privacy and 
           </div>
 
           <!-- Emergency Notice -->
-          <div class="bg-error-50 border border-error-200 rounded-lg p-6 mt-8">
-            <h3 class="text-error-900 font-semibold mb-2">Emergency Situations</h3>
-            <p class="text-error-800">
+          <div class="bg-warning-50 border border-warning-200 rounded-lg p-6 mt-8">
+            <h3 class="text-warning-900 font-semibold mb-2">Emergency Situations</h3>
+            <p class="text-warning-800">
               If you are experiencing a medical emergency or are in crisis, please call 911 or go to your nearest emergency room. 
               For mental health crisis support, call 988 (Suicide & Crisis Lifeline).
             </p>

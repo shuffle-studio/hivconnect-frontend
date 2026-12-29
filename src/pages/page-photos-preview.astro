@@ -1,0 +1,60 @@
+---
+/**
+ * Every photo on the site beside the name of its page, for the preview pane on
+ * the admin's Page Photos screen. Nothing links here and search engines are
+ * told to skip it. It starts with the standard photos; the admin sends the rest.
+ */
+import { getImage } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { photos } from '../data/photos';
+import { treatmentTopics, supportTopics } from '../data/topics';
+import type { StandardPhoto } from '../lib/photos';
+
+const pages: [string, string, StandardPhoto | null][] = [
+  ['home', 'Home', null],
+  ['getTested', 'Get Tested', photos.rapidTest],
+  ['at-home', 'Test at home', photos.homes],
+  ['findServices', 'Find Services', photos.georgeStreet],
+  ['treatmentCare', 'Treatment & Care', photos.waterfront],
+  ...treatmentTopics.map((t) => [t.slug, t.title, t.photo] as [string, string, StandardPhoto]),
+  ['supportResources', 'Support & Resources', photos.somerville],
+  ...supportTopics.map((t) => [t.slug, t.title, t.photo] as [string, string, StandardPhoto]),
+  ['about', 'About', photos.waterfront],
+  ['planning-council', 'The Planning Council', photos.ferry],
+  ['ryan-white', 'The Ryan White Program', photos.somerville],
+  ['community-story', "One woman's story", photos.canal],
+  ['county-middlesex', 'Middlesex County', photos.ferry],
+  ['county-somerset', 'Somerset County', photos.colonialPark],
+  ['county-hunterdon', 'Hunterdon County', photos.clinton],
+];
+const cards = await Promise.all(pages.map(async ([slot, name, photo]) => ({
+  slot, name, alt: photo?.alt ?? "The Council's circle of figures", credit: photo?.credit ?? '',
+  src: photo ? (await getImage({ src: photo.image, width: 640, format: 'webp' })).src : '/favicon-192.png',
+})));
+---
+<BaseLayout title="Page photos" description="Preview of the photo on each page." noindex>
+  <main id="main-content" class="photos">
+    <h1>The photo on each page</h1>
+    <p data-preview-note hidden>This is a preview. Visitors see your changes after you press Save.</p>
+    <ul>
+      {cards.map((c) => (
+        <li data-photo-slot={c.slot} data-standard-credit={c.credit}>
+          <h2>{c.name}</h2>
+          <img src={c.src} alt={c.alt} data-standard={c.src} data-standard-alt={c.alt} class:list={[c.slot === 'home' && 'home']} />
+          <p data-which>Standard photo</p>
+          <p class="cap" data-credit>{c.credit}</p>
+        </li>
+      ))}
+    </ul>
+  </main>
+</BaseLayout>
+<style>
+  .photos { max-width: 70rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; color: #14213D; }
+  h1 { font-size: 2rem; font-weight: 700; }
+  ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr)); gap: 2rem 1.5rem; margin-top: 1.5rem; }
+  h2 { font-size: 1.125rem; font-weight: 600; margin-bottom: .5rem; }
+  img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: .75rem; background: var(--paper); }
+  img.home[src^='/favicon'] { object-fit: contain; }
+  [data-which] { font-size: .875rem; font-weight: 600; margin-top: .5rem; }
+  .cap { font-size: .875rem; }
+</style>

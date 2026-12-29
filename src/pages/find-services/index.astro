@@ -1,160 +1,184 @@
 ---
+import '../../styles/pages.css';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/ui/Header.astro';
 import Footer from '../../components/ui/Footer.astro';
-import ProviderCard from '../../components/providers/ProviderCard.astro';
-import ProviderSearch from '../../components/providers/ProviderSearch';
+import More from '../../components/pages/More.astro';
+import PagePhoto from '../../components/pages/PagePhoto.astro';
+import ProviderMap from '../../components/providers/ProviderMap';
+import { photos } from '../../data/photos';
 import { fetchProviders } from '../../lib/api';
+import { telHref, prettyPhone } from '../../lib/phone';
+import type { Provider } from '../../types/provider';
 
-const title = "Find HIV Care & Support Services";
-const description = "Discover comprehensive HIV testing, treatment, and support services across Middlesex, Somerset, and Hunterdon counties in Central New Jersey.";
+const title = 'Find a clinic or service';
+const description =
+  'Clinics and services for people with HIV in Middlesex, Somerset and Hunterdon counties: testing, treatment, PrEP, case managers, housing, food, rides and legal help.';
 
-// Fetch providers from PayloadCMS API
-const providers = await fetchProviders();
+// Plain names for what staff tick in the admin, in the order people ask.
+const needs: [string, string, (p: Provider) => boolean][] = [
+  ['test', 'HIV test', (p) => p.services.prevention.hiv_testing],
+  ['treat', 'HIV treatment', (p) => p.services.medical_care.hiv_treatment],
+  ['prep', 'PrEP', (p) => p.services.medical_care.prep_services],
+  ['case', 'Case manager', (p) => p.services.support_services.case_management],
+  ['mind', 'Mental health', (p) => p.services.support_services.mental_health || p.services.medical_care.mental_health_medical],
+  ['drug', 'Drug or alcohol help', (p) => p.services.support_services.substance_abuse],
+  ['home', 'Housing', (p) => p.services.support_services.housing_assistance],
+  ['food', 'Food', (p) => p.services.support_services.food_nutrition],
+  ['ride', 'Rides', (p) => p.services.support_services.transportation],
+  ['pay', 'Insurance help', (p) => p.services.support_services.insurance_help],
+  ['law', 'Legal help', (p) => p.services.support_services.legal_services],
+  ['teeth', 'Dentist', (p) => p.services.medical_care.dental_care],
+];
+const counties = [['middlesex', 'Middlesex'], ['somerset', 'Somerset'], ['hunterdon', 'Hunterdon']];
+
+const providers = (await fetchProviders()).sort((a, b) => a.name.localeCompare(b.name));
+const places = providers.map((p) => {
+  const has = needs.filter(([, , test]) => test(p));
+  const { address, city, county } = p.locations[0];
+  const roaming = city.trim() === 'Various';
+  return {
+    p, county, roaming,
+    keys: has.map(([k]) => k).join(' '),
+    helps: has.map(([, label]) => label).join(', '),
+    where: roaming ? 'Several locations' : `${address.trim()}, ${city.trim()}`,
+  };
+});
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout title={title} description={description} calm>
   <Header />
-  
-  <main id="main-content" class="flex-1">
-    <!-- Hero Section -->
-    <section class="relative bg-gradient-to-br from-primary-600 to-secondary-600 py-12 overflow-hidden">
-      <!-- Hero Background Image -->
-      <div class="absolute inset-0 opacity-30">
-        <img 
-          src="/HIV Treatment Website/Shutterstock Pictures/shutterstock_144206617.jpg" 
-          alt="" 
-          class="w-full h-full object-cover object-center"
-          loading="eager"
+  <main id="main-content" class="pg">
+    <p class="draft">Preview for the Planning Council. The wording, photo and listings still need the Council's review.</p>
+
+    <section class="open" aria-labelledby="open-h">
+      <div class="wrap open-grid">
+        <div>
+          <h1 id="open-h">Find a clinic or service</h1>
+          <p class="lead">Pick what you need and see who can help in Middlesex, Somerset and Hunterdon counties. You can call any of them yourself.</p>
+          <p>Not sure what you need? Ask for a case manager. They can help you work out the rest.</p>
+          <p class="actions">
+            <a class="call" href="#list">See the list</a>
+            <a href="tel:18006242377">Or call 1-800-624-2377, day or night</a>
+          </p>
+        </div>
+        <PagePhoto
+          slot="findServices"
+          sizes="(min-width: 64rem) 28rem, 100vw"
+          standard={photos.georgeStreet}
         />
       </div>
-      <!-- Strong dark overlay for white text contrast (WCAG compliance) -->
-      <div class="absolute inset-0 bg-black bg-opacity-40"></div>
-      <!-- Additional gradient overlay for enhanced readability -->
-      <div class="absolute inset-0 bg-gradient-to-b from-black/20 via-black/30 to-black/40"></div>
-      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-3xl mx-auto">
-          <h1 class="text-4xl lg:text-5xl font-bold text-white mb-4 drop-shadow-lg">
-            Find HIV Care & Support Services
-          </h1>
-          <p class="text-xl text-white mb-6 drop-shadow-md">
-            Connect with trusted providers offering comprehensive HIV care, testing, treatment, and support services across Central New Jersey.
-          </p>
-          <p class="text-lg text-gray-100 drop-shadow-md">
-            All services are confidential. Many are free regardless of insurance status.
-          </p>
-        </div>
-      </div>
     </section>
 
-    <!-- Search Interface -->
-    <section class="py-8 bg-stone-50">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <ProviderSearch client:load providers={providers} />
-      </div>
-    </section>
-
-    <!-- Provider Directory -->
-    <section class="py-12 bg-white">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="mb-8">
-          <h2 class="text-3xl font-bold text-gray-900 mb-4">Provider Directory</h2>
-          <p class="text-lg text-gray-600">
-            All providers listed are part of the Ryan White HIV/AIDS Program network, ensuring quality care and comprehensive services.
-          </p>
-        </div>
-
-        <!-- Featured Providers -->
-        <div class="mb-12">
-          <h3 class="text-2xl font-semibold text-gray-900 mb-6">Featured Providers</h3>
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {providers.filter(p => p.featured).map(provider => (
-              <ProviderCard provider={provider} />
-            ))}
-          </div>
-        </div>
-
-        <!-- All Providers -->
-        <div>
-          <h3 class="text-2xl font-semibold text-gray-900 mb-6">All Providers</h3>
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {providers.map(provider => (
-              <ProviderCard provider={provider} />
-            ))}
-          </div>
-        </div>
-
-        <!-- Emergency Resources -->
-        <div class="mt-12 bg-error-50 border border-error-200 rounded-lg p-6">
-          <h3 class="text-xl font-semibold text-error-900 mb-4">Need Immediate Help?</h3>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <a href="tel:988" class="emergency-button text-center">
-              Crisis Support: 988
-            </a>
-            <a href="tel:911" class="emergency-button text-center">
-              Medical Emergency: 911
-            </a>
-            <a href="tel:18006242377" class="btn-primary text-center">
-              HIV/AIDS Hotline: 1-800-624-2377
-            </a>
-          </div>
-          <p class="text-sm text-error-700 mt-4 text-center">
-            Available 24/7. You matter. Help is available.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Service Information -->
-    <section class="py-12 bg-stone-50">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-12">
-          <h2 class="text-3xl font-bold text-gray-900 mb-4">Understanding HIV Services</h2>
-          <p class="text-xl text-gray-600 max-w-3xl mx-auto">
-            Learn about the different types of HIV care and support services available to help you live your healthiest life.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          <!-- HIV Testing -->
-          <div class="card text-center">
-            <div class="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-4">
-              <svg class="w-8 h-8 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-              </svg>
+    <div class="wrap">
+      <section class="part" id="list" aria-labelledby="list-h">
+        <h2 id="list-h">Who can help</h2>
+        <form id="filters" hidden>
+          <fieldset>
+            <legend>What do you need?</legend>
+            <div class="chips">
+              <label><input type="radio" name="need" value="" checked /><span>Show everything</span></label>
+              {needs.map(([key, label]) => <label><input type="radio" name="need" value={key} /><span>{label}</span></label>)}
             </div>
-            <h3 class="text-xl font-semibold text-gray-900 mb-3">HIV Testing</h3>
-            <p class="text-gray-600 mb-4">Free, confidential testing with results in 20 minutes. Pre- and post-test counseling included.</p>
-            <a href="/get-tested" class="btn-outline text-sm">Find Testing Locations</a>
-          </div>
+          </fieldset>
+          <p class="county">
+            <label for="county">County</label>
+            <select id="county" name="county">
+              <option value="">All three</option>
+              {counties.map(([value, label]) => <option value={value}>{label}</option>)}
+            </select>
+          </p>
+        </form>
+        <p id="count" role="status">{places.length} places</p>
+        <ul class="places">
+          {places.map(({ p, county, roaming, keys, helps, where }) => (
+            <li data-needs={keys} data-county={county}>
+              <div>
+                <h3>{p.name}</h3>
+                <p>{where}</p>
+              </div>
+              <div class="reach">
+                <a class="phone" href={telHref(p.contact.phone)} aria-label={`Call ${p.name}, ${prettyPhone(p.contact.phone)}`}>{prettyPhone(p.contact.phone)}</a>
+              </div>
+              <details class="place-more">
+                <summary aria-label={`More about ${p.name}`}>More</summary>
+                {helps && <p>Helps with: {helps}.</p>}
+                <p class="links">
+                  <a href={`/providers/${p.id}/`} aria-label={`Hours and details for ${p.name}`}>Hours and details</a>
+                  {!roaming && <a href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${where}, NJ`)}`} rel="noreferrer" aria-label={`Directions to ${p.name}`}>Directions</a>}
+                </p>
+              </details>
+            </li>
+          ))}
+        </ul>
+        <button id="all" type="button" hidden>Show all {places.length}</button>
+        <p id="none" class="read" hidden>We don't list that here yet. Call <a href="tel:18006242377">1-800-624-2377</a>, day or night, and ask for the closest one.</p>
+      </section>
 
-          <!-- HIV Treatment -->
-          <div class="card text-center">
-            <div class="w-16 h-16 bg-secondary-100 rounded-full flex items-center justify-center mx-auto mb-4">
-              <svg class="w-8 h-8 text-secondary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
-              </svg>
-            </div>
-            <h3 class="text-xl font-semibold text-gray-900 mb-3">HIV Treatment</h3>
-            <p class="text-gray-600 mb-4">Modern HIV treatment helps you live a full, healthy life. Same-day treatment initiation available.</p>
-            <a href="/treatment-care" class="btn-outline text-sm">Find Treatment Centers</a>
-          </div>
-
-          <!-- Support Services -->
-          <div class="card text-center">
-            <div class="w-16 h-16 bg-success-100 rounded-full flex items-center justify-center mx-auto mb-4">
-              <svg class="w-8 h-8 text-success-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
-              </svg>
-            </div>
-            <h3 class="text-xl font-semibold text-gray-900 mb-3">Support Services</h3>
-            <p class="text-gray-600 mb-4">Case management, mental health support, housing assistance, and more comprehensive services.</p>
-            <a href="/support-resources" class="btn-outline text-sm">Browse Support Services</a>
-          </div>
-        </div>
-      </div>
-    </section>
+      <section class="part" aria-label="More ways to look">
+        <More big label="See them on a map">
+          <ProviderMap client:visible providers={providers} filteredProviders={providers} />
+        </More>
+        <More big label="Live somewhere else?">
+          <p>Call <a href="tel:18006242377">1-800-624-2377</a> for help anywhere in New Jersey. For the rest of the country, use the <a href="https://locator.hiv.gov">HIV.gov clinic finder</a>.</p>
+        </More>
+      </section>
+    </div>
   </main>
-  
   <Footer />
 </BaseLayout>
+
+<style>
+  legend, .county label { font-weight: 600; }
+  .chips { display: flex; flex-wrap: wrap; gap: .625rem; margin-top: .625rem; }
+  .chips label { position: relative; cursor: pointer; }
+  .chips input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+  .chips span { display: block; padding: .5rem 1rem; border: 2px solid var(--ink); border-radius: 2rem; font-size: 1.0625rem; }
+  .chips label:hover span { background: var(--paper); }
+  .chips input:checked + span { background: var(--ink); color: #fff; }
+  .chips input:focus-visible + span { outline: 3px solid #4A7AC0; outline-offset: 3px; }
+  .county { display: flex; align-items: center; gap: .75rem; margin-top: 1.25rem; }
+  .county select { font: inherit; color: inherit; padding: .5rem 2.25rem .5rem .75rem; border: 2px solid var(--ink); border-radius: .5rem; background-color: #fff; }
+  #count { margin-top: 1.5rem; font-weight: 600; }
+  .pg #list .places { margin-top: .5rem; }
+  .place-more { grid-column: 1 / -1; }
+  .place-more summary { display: inline-block; cursor: pointer; padding: .375rem 0; font-weight: 600; color: var(--plum); }
+  .place-more summary::before { content: '+'; display: inline-block; width: 1.125rem; }
+  .place-more[open] summary::before { content: '\2212'; }
+  .place-more .links { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin-top: .5rem; }
+  #all { margin-top: 1.5rem; padding: .75rem 1.5rem; border: 2px solid var(--ink); border-radius: .5rem; font-weight: 600; }
+  #all:hover { background: var(--paper); }
+  #none { padding-top: 1rem; }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#filters')!;
+  const items = [...document.querySelectorAll<HTMLLIElement>('#list .places > li')];
+  const all = document.getElementById('all')!;
+  const FIRST = 5;
+  let opened = false; // the full list stays folded until someone picks a need or asks for all
+  const show = () => {
+    const pick = new FormData(form);
+    const need = pick.get('need') as string;
+    const county = pick.get('county') as string;
+    let n = 0;
+    for (const li of items) {
+      const on = (!need || li.dataset.needs!.split(' ').includes(need)) && (!county || li.dataset.county === county);
+      if (on) n++;
+      li.hidden = !on || (!opened && !need && !county && n > FIRST);
+    }
+    document.getElementById('count')!.textContent = n === 1 ? '1 place' : `${n} places`;
+    all.hidden = opened || !!need || !!county;
+    document.getElementById('none')!.hidden = n > 0;
+  };
+  // Choices stay on this page and never go into the web address.
+  form.addEventListener('change', show);
+  all.addEventListener('click', () => {
+    opened = true;
+    show();
+    items[FIRST]?.querySelector('a')?.focus();
+  });
+  form.addEventListener('submit', (e) => e.preventDefault());
+  form.hidden = false;
+  show();
+</script>

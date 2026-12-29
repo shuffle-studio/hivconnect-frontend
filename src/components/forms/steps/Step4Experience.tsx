@@ -78,7 +78,7 @@ export default function Step4Experience({ formData, updateFormData, errors }: St
           placeholder="Please share your motivation for joining the Planning Council..."
           rows={4}
           maxLength={500}
-          className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+          className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500 ${
             errors.whyJoinPlanningCouncil ? 'border-red-500' : 'border-gray-300'
           }`}
         />
@@ -98,7 +98,7 @@ export default function Step4Experience({ formData, updateFormData, errors }: St
           onChange={(e) => handleInputChange('hivAidsExperience', e.target.value)}
           placeholder="Describe your relevant work or volunteer experience..."
           rows={4}
-          className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+          className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500 ${
             errors.hivAidsExperience ? 'border-red-500' : 'border-gray-300'
           }`}
         />
@@ -115,7 +115,7 @@ export default function Step4Experience({ formData, updateFormData, errors }: St
           onChange={(e) => handleInputChange('backgroundExperience', e.target.value)}
           placeholder="Explain how your background would contribute to planning HIV/AIDS care..."
           rows={4}
-          className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500"
         />
       </div>
 
@@ -129,7 +129,7 @@ export default function Step4Experience({ formData, updateFormData, errors }: St
           onChange={(e) => handleInputChange('eligibilityInfo', e.target.value)}
           placeholder="Please share any relevant information about your eligibility..."
           rows={3}
-          className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500"
         />
       </div>
 
@@ -174,9 +174,9 @@ export default function Step4Experience({ formData, updateFormData, errors }: St
         </div>
       </div>
 
-      <div className="bg-blue-50 p-4 rounded-lg">
-        <h3 className="font-medium text-blue-800 mb-2">About Membership Categories</h3>
-        <p className="text-sm text-blue-700">
+      <div className="bg-primary-50 p-4 rounded-lg">
+        <h3 className="font-medium text-primary-800 mb-2">About Membership Categories</h3>
+        <p className="text-sm text-primary-700">
           Federal regulations require that the Planning Council include representatives from specific categories. 
           Your selection helps us understand how you might contribute to the Council's mandated composition. 
           You may qualify for multiple categories based on your background and experience.

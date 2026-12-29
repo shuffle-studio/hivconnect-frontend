@@ -108,19 +108,19 @@ export default function Step3Services({ formData, updateFormData, errors, servic
                 onChange={(e) => handleInputChange('assistanceDescription', e.target.value)}
                 placeholder="Please describe the assistance or accommodations you would need..."
                 rows={4}
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500"
               />
             </div>
           )}
         </div>
       </div>
 
-      <div className="bg-green-50 p-4 rounded-lg">
-        <h3 className="font-medium text-green-800 mb-2">About Accommodations</h3>
-        <p className="text-sm text-green-700">
+      <div className="bg-primary-50 p-4 rounded-lg">
+        <h3 className="font-medium text-primary-800 mb-2">About Accommodations</h3>
+        <p className="text-sm text-primary-700">
           We are committed to ensuring that all Planning Council activities are accessible to everyone. Common accommodations we can provide include:
         </p>
-        <ul className="text-sm text-green-700 mt-2 ml-4 list-disc">
+        <ul className="text-sm text-primary-700 mt-2 ml-4 list-disc">
           <li>Transportation assistance or travel reimbursement</li>
           <li>Language interpretation services</li>
           <li>Sign language interpretation</li>

@@ -48,7 +48,7 @@ export default function EventMap({ coordinates, eventName, address }: EventMapPr
               href={`https://www.openstreetmap.org/?mlat=${coordinates.lat}&mlon=${coordinates.lng}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-blue-600 hover:underline"
+              className="text-primary-600 hover:underline"
             >
               View on OpenStreetMap →
             </a>

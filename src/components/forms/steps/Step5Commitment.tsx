@@ -41,7 +41,7 @@ export default function Step5Commitment({ formData, updateFormData, errors }: St
           <ul className="space-y-3">
             {commitments.map((commitment, index) => (
               <li key={index} className="flex items-start">
-                <span className="text-blue-600 mr-2 mt-1 flex-shrink-0">•</span>
+                <span className="text-primary-600 mr-2 mt-1 flex-shrink-0">•</span>
                 <span className="text-sm text-gray-700">{commitment}</span>
               </li>
             ))}
@@ -73,8 +73,8 @@ export default function Step5Commitment({ formData, updateFormData, errors }: St
           Information Sharing Consent
         </h3>
         
-        <div className="bg-blue-50 p-4 rounded-lg mb-4">
-          <p className="text-sm text-blue-800">
+        <div className="bg-primary-50 p-4 rounded-lg mb-4">
+          <p className="text-sm text-primary-800">
             <strong>Consent Statement:</strong> I hereby consent to have information about me as contained in this application become available to the entire Council and its staff, and the TGA's grantee, the County of Middlesex, and HRSA, the federal funding source of the Middlesex/Somerset/Hunterdon TGA, as part of my work on the Council.
           </p>
         </div>
@@ -114,9 +114,9 @@ export default function Step5Commitment({ formData, updateFormData, errors }: St
         </div>
       </div>
 
-      <div className="bg-green-50 border border-green-200 rounded-lg p-4">
-        <h4 className="font-medium text-green-800 mb-2">Thank You</h4>
-        <p className="text-sm text-green-700">
+      <div className="bg-primary-50 border border-primary-200 rounded-lg p-4">
+        <h4 className="font-medium text-primary-800 mb-2">Thank You</h4>
+        <p className="text-sm text-primary-700">
           Thank you for your interest in serving on the Middlesex-Somerset-Hunterdon Transitional Grant Area Planning Council. 
           Your commitment to improving HIV/AIDS services in our community is greatly appreciated.
         </p>

@@ -1,0 +1,276 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/ui/Header.astro';
+import Footer from '../../components/ui/Footer.astro';
+import More from '../../components/pages/More.astro';
+import Circle from '../../components/first-day/Circle.astro';
+import { fetchProviders } from '../../lib/api';
+import type { Provider } from '../../types/provider';
+
+const title = 'Just diagnosed? Start here';
+const description =
+  'You just found out you have HIV. Five things for the first day, and people in Central New Jersey you can call right now.';
+
+// Clinics that treat HIV, straight from the admin so staff keep them current.
+let clinics: Provider[] = [];
+try {
+  clinics = (await fetchProviders()).filter((p) => p.services.medical_care.hiv_treatment);
+} catch (e) {
+  console.error('First-day page: clinics unavailable', e);
+}
+clinics.sort((a, b) => a.locations[0].city.localeCompare(b.locations[0].city));
+
+const digits = (phone: string) => phone.replace(/\D/g, '').slice(-10);
+const pretty = (phone: string) => {
+  const d = digits(phone);
+  return d.length === 10 ? `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}` : phone;
+};
+
+const sources = [
+  ['CDC: Living with HIV', 'https://www.cdc.gov/hiv/living-with/index.html'],
+  ['CDC: Treating HIV', 'https://www.cdc.gov/hiv/treatment/index.html'],
+  ['CDC: Self-testing', 'https://www.cdc.gov/HIVSelftesting/'],
+  ['CDC: Ways HIV is not transmitted', 'https://www.cdc.gov/hiv/basics/hiv-transmission/not-transmitted.html'],
+  ['CDC: PEP', 'https://cdc.gov/stophivtogether/hiv-prevention/pep.html'],
+  ['HIV.gov: Living with HIV', 'https://www.hiv.gov/hiv-basics/hiv-testing/just-diagnosed-whats-next/living-with-hiv'],
+  ['New Jersey Department of Health: HIV services', 'https://www.nj.gov/health/hiv'],
+];
+---
+
+<BaseLayout title={title} description={description} calm>
+  <Header />
+  <main id="main-content" class="first-day">
+    <p class="draft">Preview for the Planning Council. The wording and clinic list still need the Council's review.</p>
+
+    <section class="open" aria-labelledby="open-h">
+      <div class="wrap open-grid">
+        <div>
+          <h1 id="open-h">You just found out you have HIV.</h1>
+          <p class="lead">Take a breath. HIV can be treated, and people who get treatment can live long, healthy lives.</p>
+          <p>You don't have to solve everything today. Here are five things for the first day. Stop whenever you need to and come back.</p>
+          <p class="actions">
+            <a class="call" href="tel:18006242377">Call 1-800-624-2377</a>
+            <a class="plain" href="#clinics">See clinics near you</a>
+          </p>
+          <p class="small">New Jersey's HIV hotline is free, and someone answers day and night.</p>
+        </div>
+        <Circle lit={1} class="open-circle" />
+      </div>
+    </section>
+
+    <div class="wrap">
+      <p class="aside">
+        <strong>Was it a rapid test or a home test?</strong> You need a second test to be sure. A clinic can do it. Tell them when you call.
+      </p>
+
+      <section class="step" aria-labelledby="s1">
+        <Circle lit={1} class="step-circle" />
+        <div>
+          <h2 id="s1">Talk to one person</h2>
+          <p>It can be a friend, or someone you'll never meet. The hotline takes calls, texts and chats, and you can ask anything.</p>
+          <ul class="ways">
+            <li><a href="tel:18006242377">Call 1-800-624-2377</a></li>
+            <li><a href="sms:9733390712">Text 973-339-0712</a></li>
+          </ul>
+          <p>If you're thinking about ending your life, call or text <a href="tel:988">988</a> now. Someone will talk with you.</p>
+        </div>
+      </section>
+
+      <section class="step" aria-labelledby="s2">
+        <Circle lit={2} class="step-circle" />
+        <div>
+          <h2 id="s2">Make one appointment</h2>
+          <p>Starting treatment soon protects your health. Call a clinic and ask for the first appointment they have.</p>
+          <div class="folds">
+          <More label="Clinics you can call" id="clinics">
+          {clinics.length > 0 ? (
+            <ul class="clinics">
+              {clinics.map((c) => (
+                <li>
+                  <div>
+                    <strong>{c.name}</strong>
+                    <span>{c.locations[0].address.trim()}, {c.locations[0].city.trim()}</span>
+                  </div>
+                  <a href={`tel:+1${digits(c.contact.phone)}`} aria-label={`Call ${c.name}, ${pretty(c.contact.phone)}`}>{pretty(c.contact.phone)}</a>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p>Call the hotline at <a href="tel:18006242377">1-800-624-2377</a> and ask for a clinic near you.</p>
+          )}
+          </More>
+          <More label="What to say when you call">
+            <blockquote>"I just tested positive for HIV. I'd like the first appointment you have."</blockquote>
+            <p>Ask if you can start treatment at that visit. Some clinics can do it the same day. Ask for a case manager too. They can help with insurance, rides and housing.</p>
+          </More>
+          <More label="Worried about cost?">
+            <p>Call anyway and say so. Programs can help pay for care and medicine, based on income.</p>
+          </More>
+          <More label="Live somewhere else?">
+            <p>These clinics are in Middlesex and Somerset counties. If you live in Hunterdon County or anywhere else in New Jersey, call the hotline and ask for the closest clinic. For the rest of the country, use the <a href="https://locator.hiv.gov">HIV.gov clinic finder</a>.</p>
+          </More>
+          </div>
+        </div>
+      </section>
+
+      <section class="step" aria-labelledby="s3">
+        <Circle lit={3} class="step-circle" />
+        <div>
+          <h2 id="s3">Know three things</h2>
+          <div class="folds">
+            <More label="Treatment works."><p>It's pills or shots. There is no cure yet, but most people get HIV under control within six months.</p></More>
+            <More label="Treatment protects the people you love."><p>When medicine keeps the virus so low that a test can't find it, you won't pass HIV through sex.</p></More>
+            <More label="Everyday life is safe."><p>You can't pass HIV by hugging, sharing dishes or using the same bathroom.</p></More>
+          </div>
+        </div>
+      </section>
+
+      <section class="step" aria-labelledby="s4">
+        <Circle lit={4} class="step-circle" />
+        <div>
+          <h2 id="s4">Think about who needs to know</h2>
+          <p>Friends, family and work can wait until you're ready.</p>
+          <p class="urgent"><strong>Did you have sex or share needles with someone in the last 72 hours?</strong> A medicine called PEP can keep them from getting HIV, and every hour counts. They should go to an emergency room, urgent care or doctor right away.</p>
+          <div class="folds">
+          <More label="Telling partners, with help">
+            <p>People you've had sex with or shared needles with should hear soon, so they can get tested. You don't have to do it alone. The health department can tell them without giving your name.</p>
+            <p>If telling someone could put you in danger, talk to the hotline or your case manager first.</p>
+          </More>
+          </div>
+        </div>
+      </section>
+
+      <section class="step" aria-labelledby="s5">
+        <Circle lit={5} class="step-circle" />
+        <div>
+          <h2 id="s5">Keep tomorrow small</h2>
+          <p>Eat something. Sleep if you can.</p>
+          <div class="folds">
+          <More label="What to bring to your first visit">
+            <ul class="bring">
+              <li>Your test result, if you have it</li>
+              <li>Any medicine you take</li>
+              <li>Your insurance card, if you have one</li>
+              <li>The questions that keep coming back</li>
+            </ul>
+            <p>You can bring someone with you. If you don't have anyone, ask for your case manager.</p>
+          </More>
+          </div>
+          <p class="close">You opened this page as one person. There's a circle of people here, and you're in it.</p>
+          <p class="actions"><a class="call" href="tel:18006242377">Call 1-800-624-2377</a></p>
+        </div>
+      </section>
+
+      <details class="sources">
+        <summary>Where this information comes from</summary>
+        <ul>{sources.map(([name, url]) => <li><a href={url}>{name}</a></li>)}</ul>
+        <p>This page gives general information. Your doctor or clinic can tell you what's right for you.</p>
+      </details>
+      <p class="small leave-note">"Leave page" opens a weather site. It doesn't erase your browser history.</p>
+    </div>
+
+    <div class="dock">
+      <a class="call" href="tel:18006242377">Call the hotline</a>
+      <a class="leave" id="leave" href="https://www.weather.gov" rel="noreferrer">Leave page</a>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<script>
+  // Swap this page out of the tab's history so Back doesn't return to it.
+  document.getElementById('leave')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    window.location.replace('https://www.weather.gov');
+  });
+
+  // Each step lights one more person as it comes into view, once. Without
+  // scripts, or with reduced motion on, every circle is simply already lit.
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const seen = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.remove('waiting');
+        seen.unobserve(entry.target);
+      }
+    }, { threshold: 0.6 });
+    document.querySelectorAll('.step-circle').forEach((circle) => {
+      if (circle.getBoundingClientRect().top < window.innerHeight) return;
+      circle.classList.add('waiting');
+      seen.observe(circle);
+    });
+  }
+</script>
+
+<style>
+  .first-day { color: var(--ink); font-size: 1.125rem; line-height: 1.65; }
+  .first-day h1, .first-day h2, .first-day h3 { color: var(--ink); text-wrap: balance; }
+  .wrap { max-width: 60rem; margin: 0 auto; padding: 0 1.25rem; }
+  .draft { background: var(--butter); text-align: center; font-size: .9375rem; padding: .5rem 1.25rem; }
+  .first-day p + p { margin-top: 1rem; }
+  .first-day a:not(.call):not(.leave) { color: var(--plum); text-decoration: underline; text-underline-offset: .2em; }
+  .small { font-size: 1rem; }
+
+  .open { background: var(--paper); padding: 3rem 0; }
+  .open-grid { display: grid; gap: 2rem; }
+  .open h1 { font-size: clamp(2.25rem, 7vw, 3.75rem); font-weight: 700; line-height: 1.08; letter-spacing: -.015em; margin-bottom: 1.25rem; }
+  .lead { font-size: 1.375rem; line-height: 1.45; }
+  .first-day :global(.open-circle) { display: none; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; }
+  .first-day .actions { margin-top: 1.75rem; }
+  .call { display: inline-block; background: var(--plum); color: #fff; font-weight: 600; padding: .875rem 1.5rem; border-radius: .5rem; }
+  .call:hover { background: var(--plum-dark); }
+
+  .aside { border-left: 4px solid #4A7AC0; padding-left: 1rem; margin: 2.5rem 0 0; max-width: 38rem; }
+  .step { display: grid; gap: 1rem; padding: 2.5rem 0 0; scroll-margin-top: 4rem; }
+  .step > div { max-width: 38rem; }
+  .step h2 { font-size: clamp(1.75rem, 5vw, 2.375rem); font-weight: 700; margin-bottom: .875rem; }
+  .first-day :global(.step-circle) { width: 5.5rem; height: auto; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .first-day :global(.step-circle .newest) { transform-origin: 100px 40px; transition: opacity .5s ease-out .15s, transform .7s cubic-bezier(.3, 1.5, .5, 1) .15s; }
+    .first-day :global(.step-circle.waiting .newest) { opacity: 0; transform: scale(.82); transition: none; }
+    /* The last circle is full, so everyone moves up one place together. */
+    .step:last-of-type :global(.ring-turn) { transform-origin: 100px 100px; transform: rotate(72deg); transition: transform 1.4s ease-in-out .9s; }
+    .step:last-of-type :global(.waiting .ring-turn) { transform: rotate(0deg); transition: none; }
+  }
+
+  .ways { margin: 1rem 0; font-size: 1.25rem; font-weight: 600; }
+  .ways li { padding: .375rem 0; }
+  blockquote { font-size: 1.5rem; line-height: 1.35; margin: 1rem 0; padding: 1.125rem 1.25rem; background: var(--paper); border-radius: 1rem 1rem 1rem 0; }
+  .clinics { margin: 1.5rem 0; border-top: 1px solid var(--line); }
+  .clinics li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .25rem 1.5rem; padding: .875rem 0; border-bottom: 1px solid var(--line); }
+  .clinics span { display: block; font-size: 1rem; }
+  .clinics a { font-weight: 600; white-space: nowrap; padding: .5rem 0; }
+  .folds { margin-top: 1rem; border-top: 1px solid var(--line); }
+
+  .urgent { background: var(--butter); border-radius: .5rem; padding: 1rem 1.25rem; }
+  .bring { list-style: disc; padding-left: 1.25rem; margin: 1rem 0; }
+  .close { font-size: 1.5rem; line-height: 1.35; }
+  .first-day .close { margin-top: 2rem; }
+
+  .sources { margin-top: 2.5rem; border-top: 1px solid var(--line); padding-top: 1.25rem; font-size: 1rem; }
+  .sources summary { cursor: pointer; font-weight: 600; padding: .5rem 0; }
+  .sources ul { margin: .5rem 0 1rem; }
+  .sources li { padding: .375rem 0; }
+  .first-day .leave-note { margin: 1rem 0 0; padding-bottom: 3rem; }
+
+  .dock { position: sticky; bottom: 0; z-index: 30; display: flex; gap: .75rem; padding: .625rem 1rem calc(.625rem + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--line); }
+  .dock a { flex: 1; text-align: center; padding: .75rem .5rem; font-size: 1rem; border-radius: .5rem; font-weight: 600; }
+  .leave { background: #fff; color: var(--ink); border: 2px solid var(--ink); }
+  .leave:hover { background: var(--ink); color: #fff; }
+
+  @media (min-width: 48rem) {
+    .open { padding: 3rem 0; }
+    .open-grid { grid-template-columns: 1fr 17rem; align-items: center; gap: 3.5rem; }
+    .first-day :global(.open-circle) { display: block; width: 100%; height: auto; }
+    .step { grid-template-columns: 9rem 1fr; gap: 3rem; padding-top: 3.25rem; }
+    .first-day :global(.step-circle) { width: 9rem; }
+    .aside, .sources, .leave-note { margin-left: 12rem !important; }
+  }
+  @media (min-width: 64rem) {
+    .dock { position: fixed; right: 1.25rem; bottom: 1.25rem; padding: 0; background: none; border: 0; }
+    .dock .call { display: none; }
+    .leave { padding: .75rem 1.25rem !important; box-shadow: 0 2px 8px rgb(20 33 61 / .25); }
+  }
+</style>

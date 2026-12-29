@@ -1,0 +1,69 @@
+---
+import '../../styles/pages.css';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../ui/Header.astro';
+import Footer from '../ui/Footer.astro';
+import Person from '../first-day/Person.astro';
+import PagePhoto from './PagePhoto.astro';
+import type { PhotoSlot, StandardPhoto } from '../../lib/photos';
+import type { Topic } from '../../data/topics';
+
+interface Props {
+  title: string; lead: string; ask: string; base: string; topics: Topic[];
+  slot: PhotoSlot; photo: StandardPhoto;
+  moved: Record<string, string>; // old #links to the page that has them now
+}
+const { title, lead, ask, base, topics, slot, photo, moved } = Astro.props;
+---
+<BaseLayout title={title} description={lead} calm>
+  <Header />
+  <main id="main-content" class="pg hub">
+    <p class="draft">Preview for the Planning Council. The wording and photos still need the Council's review.</p>
+    <section class="open" aria-labelledby="open-h">
+      <div class="wrap open-grid">
+        <div>
+          <h1 id="open-h">{title}</h1>
+          <p class="lead">{lead}</p>
+          <slot />
+        </div>
+        <PagePhoto slot={slot} standard={photo} sizes="(min-width: 64rem) 28rem, 100vw" />
+      </div>
+    </section>
+    <div class="wrap">
+      <section class="part" aria-labelledby="pick-h">
+        <h2 id="pick-h">{ask}</h2>
+        <ul class="tiles">
+          {topics.map((t) => (
+            <li>
+              <a href={`${base}${t.slug}/`}>
+                <Person color={t.color} class="tile-person" />
+                <span><strong>{t.title}</strong><span>{t.next}</span></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p class="read hub-help">Rather talk to someone? Call <a href="tel:18006242377">1-800-624-2377</a>, day or night.</p>
+      </section>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<script is:inline define:vars={{ moved }}>
+  var to = moved[location.hash.slice(1)];
+  if (to) location.replace(to);
+</script>
+
+<style>
+  .tiles { display: grid; gap: .875rem; margin-top: 1.25rem; }
+  .pg .tiles a { display: grid; grid-template-columns: 4rem 1fr; gap: 1rem; align-items: center; height: 100%; padding: 1.125rem 1.25rem; background: var(--paper); border-radius: .75rem; color: var(--ink); text-decoration: none; }
+  .tiles strong { display: block; font-size: 1.375rem; line-height: 1.25; }
+  .tiles a:hover strong, .tiles a:focus-visible strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
+  .hub :global(.tile-person) { width: 4rem; height: auto; }
+  .hub-help { margin-top: 2rem; }
+  @media (prefers-reduced-motion: no-preference) {
+    .tiles a:hover :global(.tile-person), .tiles a:focus-visible :global(.tile-person) { animation: hop .5s ease-out; }
+  }
+  @keyframes hop { 0%, 100% { transform: none; } 40% { transform: translateY(-9px) rotate(7deg); } 70% { transform: translateY(0) rotate(-5deg); } }
+  @media (min-width: 48rem) { .tiles { grid-template-columns: 1fr 1fr; gap: 1.125rem; } }
+</style>

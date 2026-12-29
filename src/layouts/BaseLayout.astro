@@ -7,9 +7,13 @@ export interface Props {
   description: string;
   type?: 'website' | 'article';
   image?: string;
+  /** Quieter crisis bar, same numbers, for pages read in a hard moment. */
+  calm?: boolean;
+  /** For pages only staff open. */
+  noindex?: boolean;
 }
 
-const { title, description, type = 'website', image } = Astro.props;
+const { title, description, type = 'website', image, calm = true, noindex = false } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 // Link previews need a full address. Pages without their own image share the
 // branded one (public/share-image.png, 1200x630).
@@ -31,6 +35,7 @@ const currentLanguage = getCurrentLanguage(Astro.currentLocale);
   <title>{title} | HIV Connect Central NJ</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonicalURL} />
+  {noindex && <meta name="robots" content="noindex" />}
   
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content={type} />
@@ -51,15 +56,12 @@ const currentLanguage = getCurrentLanguage(Astro.currentLocale);
   <meta property="twitter:image" content={shareImage} />
   
   <!-- Accessibility -->
-  <meta name="theme-color" content="#0D9488" />
+  <meta name="theme-color" content="#5B2A73" />
 
   <!-- Plausible Analytics (self-hosted, privacy-friendly) -->
   <script defer data-domain="hivconnectcentralnj.com" src="https://analytics.shufflestudio.io/js/script.js"></script>
 
   <!-- Preload critical fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet" />
   
   <!-- Schema.org structured data -->
   <script type="application/ld+json">
@@ -109,16 +111,18 @@ const currentLanguage = getCurrentLanguage(Astro.currentLocale);
     <a href="#footer" class="skip-link">Skip to footer</a>
   </div>
   
-  <!-- Crisis/Emergency Quick Access -->
-  <div id="crisis-banner" class="bg-error-600 text-white text-center py-2 px-4 text-sm" role="region" aria-label="Crisis support">
-    <span class="font-medium">Crisis Support:</span>
-    <a href="tel:988" class="underline hover:no-underline ml-2 font-bold">Call 988</a>
-    <span class="mx-2">|</span>
-    <a href="tel:18006242377" class="underline hover:no-underline">HIV/AIDS Hotline: 1-800-624-2377</a>
+  <!-- The two numbers that are always in reach. -->
+  <div id="crisis-banner" class="bg-primary-900 text-white text-center py-1.5 px-2 text-sm sm:text-base" role="region" aria-label="Help right now">
+    <a href="tel:988" class="inline-block py-0.5 underline underline-offset-2 font-bold">Crisis: 988</a>
+    <span class="mx-1.5" aria-hidden="true">|</span>
+    <a href="tel:18006242377" class="inline-block py-0.5 underline underline-offset-2">HIV hotline: 1-800-624-2377</a>
   </div>
   
   <slot />
-  
 
+  <script>
+    // Only inside the admin's preview pane.
+    if (window.parent !== window) import('../lib/live-preview');
+  </script>
 </body>
 </html>

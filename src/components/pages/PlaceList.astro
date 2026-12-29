@@ -1,0 +1,36 @@
+---
+/** Places to call: five in view, the rest folded under the names of their towns. */
+import More from './More.astro';
+import { telHref, prettyPhone } from '../../lib/phone';
+import type { Provider } from '../../types/provider';
+interface Props { places: Provider[] }
+const town = (p: Provider) => p.locations[0].city.trim();
+const places = [...Astro.props.places].sort((a, b) => town(a).localeCompare(town(b)));
+// Never fold a single leftover: the fold would take as much room as the row.
+const cut = places.length <= 6 ? places.length : 5;
+const groups = [places.slice(0, cut), places.slice(cut)].filter((g) => g.length);
+const towns = [...new Set((groups[1] ?? []).map(town))].map((c) => (c === 'Various' ? 'several locations' : c)).join(', ');
+const row = (p: Provider) => ({
+  p, phone: prettyPhone(p.contact.phone),
+  where: town(p) === 'Various' ? 'Several locations' : `${p.locations[0].address.trim()}, ${town(p)}`,
+});
+---
+{groups.map((group, i) => {
+  const list = (
+    <ul class="places">
+      {group.map(row).map(({ p, phone, where }) => (
+        <li>
+          <div>
+            <h3>{p.name}</h3>
+            <p>{where}{p.walk_in_accepted && '. Walk-ins welcome'}</p>
+          </div>
+          <div class="reach">
+            <a class="phone" href={telHref(p.contact.phone)} aria-label={`Call ${p.name}, ${phone}`}>{phone}</a>
+            <a href={`/providers/${p.id}/`} aria-label={`Hours and details for ${p.name}`}>Hours and details</a>
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+  return i === 0 ? list : <More label={`${group.length} more: ${towns}`}>{list}</More>;
+})}

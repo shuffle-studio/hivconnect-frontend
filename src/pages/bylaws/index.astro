@@ -1,6 +1,8 @@
 ---
+import Icon from '../../components/ui/Icon.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/ui/Header.astro';
+import PageHero from '../../components/pages/PageHero.astro';
 import Footer from '../../components/ui/Footer.astro';
 
 function getFileLabel(doc: any): string {
@@ -43,16 +45,10 @@ try {
 >
   <Header />
   <main id="main-content">
-  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <PageHero title="Planning Council bylaws" lead="The rules the Middlesex, Somerset and Hunterdon HIV Health Services Planning Council follows." />
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
     <!-- Header -->
-    <div class="mb-8">
-      <h1 class="text-4xl font-bold text-gray-900 mb-4">
-        Planning Council Bylaws
-      </h1>
-      <p class="text-lg text-gray-700">
-        View the current bylaws governing the Middlesex-Somerset-Hunterdon HIV Health Services Planning Council.
-      </p>
-    </div>
+    
 
     {error && (
       <div class="bg-primary-50 border border-primary-200 text-primary-800 px-4 py-3 rounded-lg mb-8" role="alert">
@@ -103,9 +99,7 @@ try {
                 download
                 class="inline-flex items-center justify-center px-6 py-3 bg-primary-600 text-white font-semibold rounded-lg hover:bg-primary-700 transition-colors"
               >
-                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                </svg>
+                <Icon name="download" class="w-5 h-5 mr-2" />
                 Download {getFileLabel(bylaws.document)}
               </a>
 
@@ -115,9 +109,7 @@ try {
                 rel="noopener noreferrer"
                 class="inline-flex items-center justify-center px-6 py-3 bg-gray-600 text-white font-semibold rounded-lg hover:bg-gray-700 transition-colors"
               >
-                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                </svg>
+                <Icon name="external" class="w-5 h-5 mr-2" />
                 Open in New Tab
               </a>
             </div>
@@ -134,7 +126,7 @@ try {
             )}
 
             {/* Non-PDF or mobile: Show download prompt */}
-            <div class={(bylaws.document.mimeType?.includes('pdf') || bylaws.document.filename?.endsWith('.pdf')) ? 'md:hidden bg-blue-50 border border-blue-200 text-blue-800 px-4 py-3 rounded-lg' : 'bg-blue-50 border border-blue-200 text-blue-800 px-4 py-3 rounded-lg'}>
+            <div class={(bylaws.document.mimeType?.includes('pdf') || bylaws.document.filename?.endsWith('.pdf')) ? 'md:hidden bg-primary-50 border border-primary-200 text-primary-800 px-4 py-3 rounded-lg' : 'bg-primary-50 border border-primary-200 text-primary-800 px-4 py-3 rounded-lg'}>
               <p class="text-sm">
                 Use the download or open buttons above to view this document.
               </p>
