@@ -22,7 +22,7 @@ const commons = (file: string) => `https://commons.wikimedia.org/wiki/File:${enc
 
 export const photos = {
   georgeStreet: { image: george, alt: 'Buses and cars on George Street in downtown New Brunswick.', credit: 'George Street, New Brunswick. Photo: Tomwsulcer, CC0.', source: commons('Rutgers University New Brunswick downtown George Street view street scene.jpg') },
-  rapidTest: { image: test, alt: 'A counselor in blue gloves sits at a table with a rapid HIV test while two other people reach toward it.', credit: "A mobile testing van in Elizabeth, New Jersey. Photo: CDC, Gabrielle O'Meara.", source: 'https://wwwn.cdc.gov/phil/Details.aspx?pid=24857' },
+  rapidTest: { image: test, alt: 'Three people\'s hands around a rapid HIV test on a table. One person wears blue gloves.', credit: "A mobile testing van in Elizabeth, New Jersey. Photo: CDC, Gabrielle O'Meara.", source: 'https://wwwn.cdc.gov/phil/Details.aspx?pid=24857' },
   somerville: { image: somerville, alt: 'Main Street in Somerville on a summer evening, lined with leafy trees and brick shops.', credit: 'Main Street, Somerville. Photo: Famartin, CC BY-SA 4.0.', source: commons('2018-05-29 19 13 00 View east along New Jersey State Route 28 (Main Street) at Union Street in Somerville, Somerset County, New Jersey.jpg') },
   clinton: { image: clinton, alt: 'The Red Mill beside a waterfall in Clinton, with trees in spring colors.', credit: 'The Red Mill, Clinton. Photo: Ian Dixon, CC0.', source: commons('Clinton New Jersey (207945583).jpeg') },
   woodbridge: { image: woodbridge, alt: 'Main Street in Woodbridge under a blue sky with bright clouds.', credit: 'Main Street, Woodbridge. Photo: Mr. Matté, CC BY-SA 4.0.', source: commons('CR 514 eb in downtown Woodbridge, NJ, Nov. 2025.jpg') },
