@@ -25,7 +25,7 @@ export interface StandardPhoto {
 const READABLE = ['image/jpeg', 'image/png', 'image/webp', 'image/avif'];
 
 let slots: Promise<Record<string, any>> | undefined;
-const loadSlots = () =>
+const loadSlots = (): Promise<Record<string, any>> =>
   (slots ??= fetch(`${PAYLOAD_URL}/api/globals/page-photos?depth=1`)
     .then((r) => (r.ok ? r.json() : {}))
     .catch(() => ({})));

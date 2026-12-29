@@ -123,11 +123,11 @@ const ProviderMap: React.FC<Props> = ({ providers, filteredProviders }) => {
         <h3 className="text-lg font-semibold text-gray-900 mb-2">Provider Locations</h3>
         <div className="flex flex-wrap gap-4 text-sm">
           <div className="flex items-center space-x-2">
-            <div className="w-3 h-3 rounded-full bg-red-600"></div>
+            <div className="w-3 h-3 rounded-full" style={{ backgroundColor: '#0D9488' }}></div>
             <span className="text-gray-700">HIV Treatment</span>
           </div>
           <div className="flex items-center space-x-2">
-            <div className="w-3 h-3 rounded-full bg-blue-600"></div>
+            <div className="w-3 h-3 rounded-full" style={{ backgroundColor: '#4A7AC0' }}></div>
             <span className="text-gray-700">HIV Testing</span>
           </div>
           <div className="flex items-center space-x-2">
@@ -175,7 +175,7 @@ const ProviderMap: React.FC<Props> = ({ providers, filteredProviders }) => {
                         {provider.services.medical_care.hiv_treatment && (
                           <span className="px-2 py-1 bg-teal-100 text-teal-800 rounded text-xs">HIV Treatment</span>
                         )}
-                        {provider.services.medical_care.hiv_testing && (
+                        {provider.services.prevention.hiv_testing && (
                           <span className="px-2 py-1 bg-blue-100 text-blue-800 rounded text-xs">HIV Testing</span>
                         )}
                         {provider.services.medical_care.prep_services && (
